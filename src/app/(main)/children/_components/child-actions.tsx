@@ -6,12 +6,12 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type { Child } from "@/types/child";
+import type { ChildWithFamily } from "@/services/children/get-children";
 import { EditIcon } from "lucide-react";
 import { useEditChild } from "../_context/edit-child-context";
 
 type ChildActionsProps = {
-  child: Child;
+  child: ChildWithFamily;
 };
 
 export function ChildActions({ child }: ChildActionsProps) {

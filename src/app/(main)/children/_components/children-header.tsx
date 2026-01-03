@@ -18,10 +18,15 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import type { FamilyOption } from "@/services/families/get-families-options";
 import { PlusCircleIcon } from "lucide-react";
 import { CreateChildForm } from "./create-child-form";
 
-export function ChildrenHeader() {
+interface ChildrenHeaderProps {
+  familiesOptions: FamilyOption[];
+}
+
+export function ChildrenHeader({ familiesOptions }: ChildrenHeaderProps) {
   return (
     <header className="flex flex-wrap gap-3 min-h-20 py-4 shrink-0 items-center transition-all ease-linear border-b">
       <div className="flex flex-1 items-center gap-2">
@@ -52,7 +57,7 @@ export function ChildrenHeader() {
             Agregar Niño
           </Button>
         </DialogTrigger>
-        <DialogContent>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Crear Nuevo Niño/Niña</DialogTitle>
             <DialogDescription>
@@ -60,7 +65,7 @@ export function ChildrenHeader() {
             </DialogDescription>
           </DialogHeader>
 
-          <CreateChildForm />
+          <CreateChildForm familiesOptions={familiesOptions} />
         </DialogContent>
       </Dialog>
     </header>
