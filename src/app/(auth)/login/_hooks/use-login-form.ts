@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { loginAction } from "../_lib/login.action";
-import { LoginFormData, loginSchema } from "../_lib/login.schema";
+import { type LoginFormData, loginSchema } from "../_lib/login.schema";
 
 export function useLoginForm() {
   const [showPassword, setShowPassword] = useState(false);
