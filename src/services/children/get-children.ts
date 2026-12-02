@@ -83,7 +83,8 @@ export async function getChildren(
   const direction = backwards ? "DESC" : "ASC";
   const result = await sql.query<ChildWithFamily & { penpal_sort: string }>(
     `
-    SELECT c.id, c.name, c.gender, c.birth_date, c.pamphlet_url,
+    SELECT c.id, c.name, c.gender,
+      to_char(c.birth_date, 'YYYY-MM-DD') AS birth_date, c.pamphlet_url,
       c.child_photo_url, c.created_at, c.updated_at, f.id AS family_id,
       ${isMentor ? "CASE WHEN membership.group_id IS NOT NULL THEN c.notes END" : "c.notes"} AS notes,
       f.penpal_code, f.family_biography_url, f.family_photo_url,

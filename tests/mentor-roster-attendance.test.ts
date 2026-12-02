@@ -74,6 +74,10 @@ test(
       );
       await client.query("UPDATE children SET notes = 'Nota privada'");
       await client.query(
+        "UPDATE children SET birth_date = DATE '2011-11-03' WHERE id = $1",
+        [id(11)],
+      );
+      await client.query(
         "INSERT INTO activities (id, name, is_recurring) VALUES ($1, 'Taller', true), ($2, 'Visita', false)",
         [id(20), id(21)],
       );
@@ -100,6 +104,7 @@ test(
             [id(11), id(15), id(13), id(14)],
           );
           assert.equal(visible.items[0].penpal_code, "0010");
+          assert.equal(visible.items[0].birth_date, "2011-11-03");
           assert.equal(visible.items[0].notes, "Nota privada");
           assert.equal(visible.items[1].group_id, id(6));
           for (const groupIds of [[id(4)], [id(5)], []]) {

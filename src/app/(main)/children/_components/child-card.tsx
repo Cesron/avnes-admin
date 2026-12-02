@@ -45,7 +45,10 @@ export function ChildCard({
 }) {
   const { openEditDialog } = useEditChild();
   const headingId = useId();
-  const age = calculateAge(child.birth_date);
+  const birthDate = child.birth_date
+    ? new Date(`${child.birth_date}T12:00:00`)
+    : null;
+  const age = calculateAge(birthDate);
   const photoUrl = convertGoogleDriveImageUrl(child.child_photo_url);
   const familyPhotoUrl = convertGoogleDriveImageUrl(child.family_photo_url);
   const quickLinks = [
@@ -125,9 +128,11 @@ export function ChildCard({
             </dd>
             <dt className="text-muted-foreground">Nacimiento</dt>
             <dd className="tabular-nums">
-              {child.birth_date
-                ? formatDate(child.birth_date)
-                : "Sin fecha registrada"}
+              {birthDate ? (
+                <time dateTime={child.birth_date}>{formatDate(birthDate)}</time>
+              ) : (
+                "Sin fecha registrada"
+              )}
             </dd>
             {child.penpal_code && (
               <>
