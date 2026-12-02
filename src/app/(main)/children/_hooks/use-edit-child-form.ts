@@ -32,12 +32,6 @@ export function useEditChildForm() {
   // Actualizar el formulario cuando cambie el niño a editar
   useEffect(() => {
     if (childToEdit) {
-      // Convertir la fecha a formato YYYY-MM-DD para el input type="date"
-      const birthDateStr =
-        childToEdit.birth_date instanceof Date
-          ? childToEdit.birth_date.toISOString().split("T")[0]
-          : new Date(childToEdit.birth_date).toISOString().split("T")[0];
-
       form.reset({
         id: childToEdit.id,
         familyId: childToEdit.family_id || "",
@@ -45,7 +39,7 @@ export function useEditChildForm() {
         previousGroupId: childToEdit.group_id,
         name: childToEdit.name,
         gender: childToEdit.gender,
-        birthDate: birthDateStr,
+        birthDate: childToEdit.birth_date ?? "",
         pamphletUrl: childToEdit.pamphlet_url || "",
         childPhotoUrl: childToEdit.child_photo_url || "",
         notes: childToEdit.notes ?? "",
