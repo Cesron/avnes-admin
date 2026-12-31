@@ -45,7 +45,7 @@ export default async function ChildProfilePage({
       <div className="space-y-8 py-6 sm:py-8">
         <section
           aria-labelledby="child-profile-name"
-          className="grid items-start gap-5 rounded-xl border bg-card p-5 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:p-6 lg:gap-8"
+          className="grid items-start gap-5 rounded-xl border bg-card p-5 sm:p-6 @xl:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] lg:gap-8"
         >
           <div className="relative aspect-square max-h-72 w-full overflow-hidden rounded-lg border bg-muted">
             {photoUrl ? (

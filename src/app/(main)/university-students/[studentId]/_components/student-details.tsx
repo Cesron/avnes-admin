@@ -23,7 +23,7 @@ export function StudentDetails({
 
   return (
     <div className="space-y-5">
-      <dl className="grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
+      <dl className="grid gap-x-6 gap-y-4 text-sm @3xl:grid-cols-2">
         <Detail label="Universidad">
           {student.university_name}
           {student.university_name !== student.university_acronym &&
@@ -32,7 +32,7 @@ export function StudentDetails({
         <Detail label="Carrera">{student.career}</Detail>
         <Detail
           label="Graduación esperada"
-          className={student.status_reason ? undefined : "sm:col-span-2"}
+          className={student.status_reason ? undefined : "@3xl:col-span-2"}
         >
           <span className="font-medium tabular-nums">
             {student.expected_graduation_year}

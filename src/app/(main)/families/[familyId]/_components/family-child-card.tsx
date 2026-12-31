@@ -12,9 +12,9 @@ export function FamilyChildCard({ child }: { child: ChildRecord }) {
   return (
     <article
       aria-labelledby={`child-${child.id}`}
-      className="grid gap-5 rounded-xl border bg-card p-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:p-6"
+      className="grid gap-5 rounded-xl border bg-card p-5 sm:p-6 @lg:grid-cols-[9rem_minmax(0,1fr)]"
     >
-      <Avatar className="h-48 w-full rounded-lg bg-muted sm:h-40">
+      <Avatar className="h-48 w-full rounded-lg bg-muted @lg:h-40">
         {photoUrl && (
           <AvatarImage
             src={photoUrl}
