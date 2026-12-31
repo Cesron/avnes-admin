@@ -37,7 +37,7 @@ export function AttendanceBars({ data }: AttendanceBarsProps) {
             </div>
             <div className="relative flex h-full w-full items-end">
               <div
-                className={cn("w-full rounded-t-md transition-all", colorClass)}
+                className={cn("w-full rounded-t-md", colorClass)}
                 style={{ height: `${heightPct}%` }}
               />
             </div>

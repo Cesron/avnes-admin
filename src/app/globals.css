@@ -307,13 +307,30 @@
   background: var(--primary);
   border-radius: 999px;
 }
+/* Reduced motion keeps the fade and drops every slide and zoom. */
 @media (prefers-reduced-motion: reduce) {
   [data-slot="dialog-content"],
-  [data-slot="dialog-overlay"],
   [data-slot="sheet-content"],
-  [data-slot="sheet-overlay"],
-  [data-slot="select-content"] {
-    animation: none;
-    transition: opacity 150ms;
+  [data-slot="sidebar"][data-mobile="true"],
+  [data-slot="select-content"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="combobox-content"],
+  [data-slot="hover-card-content"],
+  [data-slot="tooltip-content"] {
+    --tw-enter-opacity: 0;
+    --tw-enter-scale: 1;
+    --tw-enter-translate-x: 0;
+    --tw-enter-translate-y: 0;
+    --tw-exit-opacity: 0;
+    --tw-exit-scale: 1;
+    --tw-exit-translate-x: 0;
+    --tw-exit-translate-y: 0;
+  }
+
+  [data-slot="sidebar-gap"],
+  [data-slot="sidebar-container"],
+  [data-slot="sidebar-group-label"] {
+    transition: none;
   }
 }
