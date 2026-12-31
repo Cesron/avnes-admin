@@ -39,7 +39,9 @@ export default async function ProfilePage() {
       <div className="grid items-start gap-5 py-6 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
         <Card>
           <CardHeader>
-            <CardTitle>Datos personales</CardTitle>
+            <CardTitle asChild>
+              <h2>Datos personales</h2>
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <ProfileForm
@@ -64,7 +66,9 @@ export default async function ProfilePage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Cambiar contraseña</CardTitle>
+            <CardTitle asChild>
+              <h2>Cambiar contraseña</h2>
+            </CardTitle>
             <CardDescription>
               Al guardar, se cerrará tu sesión en los demás dispositivos.
             </CardDescription>

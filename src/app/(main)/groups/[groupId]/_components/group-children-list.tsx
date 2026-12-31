@@ -3,6 +3,7 @@
 import { BabyIcon, SearchIcon } from "lucide-react";
 import { useId } from "react";
 import { ChildrenCardsGrid } from "@/app/(main)/children/_components/children-cards-grid";
+import { EmptyList } from "@/components/empty-list";
 import { ListPagination } from "@/components/list-pagination";
 import { CardsSkeleton } from "@/components/loading-skeletons";
 import { Input } from "@/components/ui/input";
@@ -63,19 +64,12 @@ export function GroupChildrenList({
         ) : null}
       </div>
       {total === 0 ? (
-        <div className="flex flex-col items-center rounded-xl border border-dashed bg-muted/30 px-5 py-12 text-center">
-          <BabyIcon
-            aria-hidden="true"
-            className="mb-3 size-10 text-muted-foreground/50"
-          />
-          <h3 className="font-medium">
-            Este grupo aún no tiene niños asignados
-          </h3>
-          <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-            Asigna niños a este grupo desde su ficha en la lista general de
-            niños.
-          </p>
-        </div>
+        <EmptyList
+          icon={BabyIcon}
+          title="Este grupo aún no tiene niños asignados"
+        >
+          Asigna niños a este grupo desde su ficha en la lista general de niños.
+        </EmptyList>
       ) : navigation.busy ? (
         <CardsSkeleton kind="children" count={childrenPage.items.length} />
       ) : childrenPage.items.length === 0 && !navigation.search.trim() ? (

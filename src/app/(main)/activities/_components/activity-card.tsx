@@ -56,8 +56,8 @@ export function ActivityCard({ activity }: ActivityCardProps) {
     <Card>
       <CardHeader>
         <div className="min-w-0 flex-1 space-y-1">
-          <CardTitle className="text-base wrap-anywhere">
-            {activity.name}
+          <CardTitle asChild className="text-base wrap-anywhere">
+            <h2>{activity.name}</h2>
           </CardTitle>
           {activity.description && (
             <p className="text-sm text-muted-foreground line-clamp-2">

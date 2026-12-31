@@ -15,10 +15,15 @@ export async function UsersCardsGrid() {
   }
 
   return (
-    <div className="grid gap-3 sm:gap-4 grid-cols-1 @lg:grid-cols-2">
+    <ul
+      aria-label="Usuarios registrados"
+      className="grid gap-3 sm:gap-4 grid-cols-1 @lg:grid-cols-2"
+    >
       {users.map((user) => (
-        <UserCard key={user.id} user={user} />
+        <li key={user.id} className="min-w-0 *:h-full">
+          <UserCard user={user} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

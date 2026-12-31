@@ -45,8 +45,8 @@ export function MentorCard({ mentor }: MentorCardProps) {
           </Avatar>
 
           <div className="flex flex-col min-w-0 flex-1 gap-1">
-            <CardTitle className="text-base wrap-anywhere">
-              {mentor.name}
+            <CardTitle asChild className="text-base wrap-anywhere">
+              <h2>{mentor.name}</h2>
             </CardTitle>
           </div>
         </div>

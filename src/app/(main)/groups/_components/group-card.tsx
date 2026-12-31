@@ -50,13 +50,15 @@ export function GroupCard({ group }: GroupCardProps) {
           </Avatar>
 
           <div className="flex flex-col min-w-0 flex-1 gap-1.5">
-            <CardTitle className="text-base wrap-anywhere">
-              <Link
-                href={`/groups/${group.id}`}
-                className="rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-              >
-                {group.name}
-              </Link>
+            <CardTitle asChild className="text-base wrap-anywhere">
+              <h2>
+                <Link
+                  href={`/groups/${group.id}`}
+                  className="rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  {group.name}
+                </Link>
+              </h2>
             </CardTitle>
 
             <Badge

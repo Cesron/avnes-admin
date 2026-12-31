@@ -17,10 +17,15 @@ export function MentorsCardsGrid({ mentors }: MentorsCardsGridProps) {
   }
 
   return (
-    <div className="grid gap-3 sm:gap-4 grid-cols-1 @lg:grid-cols-2">
+    <ul
+      aria-label="Mentoras registradas"
+      className="grid gap-3 sm:gap-4 grid-cols-1 @lg:grid-cols-2"
+    >
       {mentors.map((mentor) => (
-        <MentorCard key={mentor.id} mentor={mentor} />
+        <li key={mentor.id} className="min-w-0 *:h-full">
+          <MentorCard mentor={mentor} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

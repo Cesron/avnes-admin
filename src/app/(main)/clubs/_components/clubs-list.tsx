@@ -22,11 +22,16 @@ export async function ClubsList() {
         </p>
       </div>
 
-      <div className="grid gap-3 sm:gap-4 grid-cols-1 @lg:grid-cols-2">
+      <ul
+        aria-label="Clubes registrados"
+        className="grid gap-3 sm:gap-4 grid-cols-1 @lg:grid-cols-2"
+      >
         {clubs.map((club) => (
-          <ClubCard key={club.id} club={club} />
+          <li key={club.id} className="min-w-0 *:h-full">
+            <ClubCard club={club} />
+          </li>
         ))}
-      </div>
+      </ul>
     </>
   );
 }

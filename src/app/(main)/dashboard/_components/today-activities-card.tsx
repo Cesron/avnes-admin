@@ -41,7 +41,9 @@ export async function TodayActivitiesCard({
   return (
     <Card className={cn("h-full", className)}>
       <CardHeader>
-        <CardTitle>Hoy</CardTitle>
+        <CardTitle asChild>
+          <h2>Hoy</h2>
+        </CardTitle>
         <CardDescription>
           Actividades programadas para el día de hoy
         </CardDescription>
