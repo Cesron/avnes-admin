@@ -7,7 +7,9 @@ import {
   CalendarDaysIcon,
   ClipboardCheckIcon,
   GaugeIcon,
+  GraduationCapIcon,
   HomeIcon,
+  UniversityIcon,
   UserRoundCogIcon,
   UsersRoundIcon,
 } from "lucide-react";
@@ -83,6 +85,21 @@ const data = {
           title: "Usuarios",
           url: "/users",
           icon: UserRoundCogIcon,
+        },
+      ],
+    },
+    {
+      title: "Educación superior",
+      items: [
+        {
+          title: "Universitarios",
+          url: "/university-students",
+          icon: GraduationCapIcon,
+        },
+        {
+          title: "Universidades",
+          url: "/universities",
+          icon: UniversityIcon,
         },
       ],
     },

@@ -25,6 +25,10 @@ const badgeVariants = cva(
           "border-transparent bg-purple-subtle text-purple-subtle-foreground [a&]:hover:bg-purple-subtle/90",
         "pink-subtle":
           "border-transparent bg-pink-subtle text-pink-subtle-foreground [a&]:hover:bg-pink-subtle/90",
+        "amber-subtle":
+          "border-transparent bg-amber-subtle text-amber-subtle-foreground [a&]:hover:bg-amber-subtle/90",
+        "red-subtle":
+          "border-transparent bg-red-subtle text-red-subtle-foreground [a&]:hover:bg-red-subtle/90",
       },
     },
     defaultVariants: {

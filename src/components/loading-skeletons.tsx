@@ -46,7 +46,9 @@ export type ListKind =
   | "groups"
   | "mentors"
   | "users"
-  | "activities";
+  | "activities"
+  | "university-students"
+  | "universities";
 const heights: Record<ListKind, string> = {
   families: "h-56",
   children: "h-[600px] sm:h-[580px]",
@@ -55,6 +57,8 @@ const heights: Record<ListKind, string> = {
   mentors: "h-44",
   users: "h-44",
   activities: "h-64",
+  "university-students": "h-[560px]",
+  universities: "h-40",
 };
 export function CardsSkeleton({
   kind,
@@ -66,7 +70,7 @@ export function CardsSkeleton({
   return (
     <LoadingRegion>
       <div
-        className={`grid grid-cols-1 gap-3 sm:gap-4 ${kind === "families" ? "xl:grid-cols-2" : kind === "children" ? "lg:grid-cols-2" : "md:grid-cols-2"}`}
+        className={`grid grid-cols-1 gap-3 sm:gap-4 ${kind === "families" ? "xl:grid-cols-2" : kind === "children" || kind === "university-students" ? "lg:grid-cols-2" : "md:grid-cols-2"}`}
       >
         {Array.from({ length: Math.max(1, count) }, (_, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: fixed placeholders have no identity or state.
@@ -77,7 +81,10 @@ export function CardsSkeleton({
   );
 }
 export function ListSkeleton({ kind }: { kind: ListKind }) {
-  const filtered = kind === "families" || kind === "children";
+  const filtered =
+    kind === "families" ||
+    kind === "children" ||
+    kind === "university-students";
   return (
     <div className="space-y-4">
       {filtered ? (

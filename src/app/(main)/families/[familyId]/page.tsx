@@ -4,11 +4,13 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { authorize } from "@/lib/auth-utils";
+import { hasAccess } from "@/lib/permissions";
 import { getFamilyDetail } from "@/services/families/get-family-detail";
 import type { UserRole } from "@/types/user";
 import { extractSurnames } from "@/utils/family-helpers";
 import { FamilyOverview } from "../_components/family-overview";
 import { FamilyChildCard } from "./_components/family-child-card";
+import { FamilyUniversityStudents } from "./_components/family-university-students";
 
 export default async function FamilyDetailPage({
   params,
@@ -17,10 +19,8 @@ export default async function FamilyDetailPage({
 }) {
   const { user } = await authorize("/families");
   const { familyId } = await params;
-  const family = await getFamilyDetail(familyId, {
-    userId: user.id,
-    role: user.role as UserRole | null,
-  });
+  const role = user.role as UserRole | null;
+  const family = await getFamilyDetail(familyId, { userId: user.id, role });
   if (!family) notFound();
 
   const surnames = extractSurnames(family.children[0]?.name);
@@ -71,6 +71,10 @@ export default async function FamilyDetailPage({
             </p>
           )}
         </section>
+
+        {hasAccess(role, "/university-students") && (
+          <FamilyUniversityStudents familyId={family.id} />
+        )}
       </div>
     </>
   );

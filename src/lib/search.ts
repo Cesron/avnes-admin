@@ -8,7 +8,13 @@ export function searchPattern(search: string): string {
  * Only static SQL column names belong here; search input stays parameterized.
  */
 export function searchColumn(
-  column: "c.name" | "child.name" | "f.penpal_code",
+  column:
+    | "c.name"
+    | "child.name"
+    | "f.penpal_code"
+    | "s.name"
+    | "s.code"
+    | "s.career",
 ): string {
   return `regexp_replace(normalize(lower(${column}), NFD), U&'[\\0300-\\036f]', '', 'g')`;
 }

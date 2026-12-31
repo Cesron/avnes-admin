@@ -81,14 +81,14 @@ export async function getChildren(
   }
   values.push(PAGE_SIZE + 1);
   const direction = backwards ? "DESC" : "ASC";
-  const result = await sql.query<ChildWithFamily & { penpal_sort: string }>(
+  const result = await sql.query<ChildWithFamily & { sort_key: string }>(
     `
     SELECT c.id, c.name, c.gender,
       to_char(c.birth_date, 'YYYY-MM-DD') AS birth_date, c.pamphlet_url,
       c.child_photo_url, c.created_at, c.updated_at, f.id AS family_id,
       ${isMentor ? "CASE WHEN membership.group_id IS NOT NULL THEN c.notes END" : "c.notes"} AS notes,
       f.penpal_code, f.family_biography_url, f.family_photo_url,
-      membership.*, COALESCE(LPAD(f.penpal_code, 4, '0'), '99999') AS penpal_sort
+      membership.*, COALESCE(LPAD(f.penpal_code, 4, '0'), '99999') AS sort_key
     FROM children c
     LEFT JOIN LATERAL (
       SELECT g.id AS group_id, g.name AS group_name, cl.name AS group_club_name
