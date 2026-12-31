@@ -83,7 +83,7 @@ export function AttendanceComparison({
                 variant="ghost"
                 aria-pressed={view === value}
                 className={cn(
-                  "min-h-10 px-4",
+                  "min-h-10 rounded-sm px-4",
                   view === value &&
                     "bg-background text-foreground shadow-sm hover:bg-background",
                 )}

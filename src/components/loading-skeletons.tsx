@@ -52,10 +52,10 @@ export type ListKind =
 const heights: Record<ListKind, string> = {
   families: "h-56",
   children: "h-[600px] sm:h-[580px]",
-  clubs: "h-44",
+  clubs: "h-36",
   groups: "h-52",
   mentors: "h-44",
-  users: "h-44",
+  users: "h-56",
   activities: "h-64",
   "university-students": "h-[560px]",
   universities: "h-40",

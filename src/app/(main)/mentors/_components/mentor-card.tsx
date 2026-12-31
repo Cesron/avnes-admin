@@ -35,7 +35,7 @@ export function MentorCard({ mentor }: MentorCardProps) {
   const { openEditDialog } = useEditMentor();
 
   return (
-    <Card className="hover:shadow-md transition-shadow">
+    <Card>
       <CardHeader>
         <div className="flex items-start gap-3 min-w-0">
           <Avatar className="size-12 shrink-0">

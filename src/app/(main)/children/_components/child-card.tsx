@@ -154,7 +154,7 @@ export function ChildCard({
                   <Button
                     type="button"
                     variant="secondary"
-                    className="min-h-11"
+                    className="h-11 min-h-11"
                     aria-label={`Ver foto familiar de ${child.name}`}
                   >
                     <ImageIcon aria-hidden="true" />

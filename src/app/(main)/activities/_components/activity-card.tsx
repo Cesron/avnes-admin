@@ -48,7 +48,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
   };
 
   return (
-    <Card className="hover:shadow-md transition-shadow">
+    <Card>
       <CardHeader>
         <div className="min-w-0 flex-1 space-y-1">
           <CardTitle className="text-base wrap-anywhere">

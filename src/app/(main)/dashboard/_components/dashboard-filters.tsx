@@ -63,6 +63,7 @@ export function DashboardFilters({
               key={option}
               variant={view === option ? "secondary" : "ghost"}
               size="sm"
+              className="rounded-sm"
               aria-pressed={view === option}
               aria-disabled={pending}
               onClick={() => {

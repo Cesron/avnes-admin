@@ -1,6 +1,6 @@
 "use client";
 
-import { EyeIcon } from "lucide-react";
+import { EyeIcon, EyeOffIcon } from "lucide-react";
 import Link from "next/link";
 import { Controller } from "react-hook-form";
 import { Button } from "@/components/ui/button";
@@ -87,12 +87,11 @@ export function LoginForm() {
                     aria-label={
                       showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
                     }
-                    aria-pressed={showPassword}
                     size="icon-xs"
                     className="size-11 md:size-6"
                     onClick={() => setShowPassword((prev) => !prev)}
                   >
-                    <EyeIcon />
+                    {showPassword ? <EyeOffIcon /> : <EyeIcon />}
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>

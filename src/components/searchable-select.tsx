@@ -83,7 +83,7 @@ export function SearchableSelect({
         type="button"
         disabled={disabled}
         className={cn(
-          "border-input focus-visible:border-ring focus-visible:ring-ring aria-invalid:ring-destructive aria-invalid:border-destructive dark:bg-input/12 dark:hover:bg-input/20 flex h-11 w-full min-w-0 items-center justify-between gap-2 rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 md:h-9",
+          "border-input focus-visible:border-ring focus-visible:ring-ring aria-invalid:ring-destructive aria-invalid:border-destructive dark:bg-input/12 dark:hover:bg-input/20 flex h-11 w-full min-w-0 items-center justify-between gap-2 rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] outline-hidden focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 md:h-9",
           className,
         )}
       >
