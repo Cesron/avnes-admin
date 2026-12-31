@@ -13,7 +13,7 @@ type KpiCardProps = {
   value: string | number;
   description?: string;
   icon: LucideIcon;
-  /** Tailwind classes for the icon container background, e.g. "bg-blue-500/10 text-blue-600" */
+  /** Tailwind classes for the icon container background, e.g. "bg-blue-subtle text-blue-subtle-foreground" */
   iconClassName?: string;
 };
 
@@ -33,7 +33,7 @@ export function KpiCard({
         <div
           className={cn(
             "flex size-9 items-center justify-center rounded-lg",
-            iconClassName ?? "bg-primary/10 text-primary",
+            iconClassName ?? "bg-blue-subtle text-blue-subtle-foreground",
           )}
         >
           <Icon className="size-5" />

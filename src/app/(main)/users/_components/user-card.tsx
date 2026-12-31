@@ -22,16 +22,16 @@ interface UserCardProps {
 
 const ROLE_CONFIG: Record<
   string,
-  { label: string; variant: "purple-subtle" | "blue-subtle" | "default" }
+  { label: string; variant: "purple-subtle" | "blue-subtle" | "secondary" }
 > = {
   admin: { label: "Administrador", variant: "purple-subtle" },
   coordinator: { label: "Coordinador", variant: "blue-subtle" },
-  mentor: { label: "Mentora", variant: "default" },
+  mentor: { label: "Mentora", variant: "secondary" },
 };
 
 function getRoleConfig(role: UserRole | null) {
   if (!role || !ROLE_CONFIG[role]) {
-    return { label: "Sin rol", variant: "default" as const };
+    return { label: "Sin rol", variant: "secondary" as const };
   }
   return ROLE_CONFIG[role];
 }

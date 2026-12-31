@@ -49,8 +49,8 @@ export default async function ChildAttendanceHistoryPage({
   };
   const variants = {
     present: "green-subtle",
-    absent: "destructive",
-    excused: "secondary",
+    absent: "red-subtle",
+    excused: "amber-subtle",
   } as const;
   return (
     <>

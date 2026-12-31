@@ -170,7 +170,7 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
         <nav aria-label="Secciones" className="flex flex-col gap-2">
           {filteredNav.map((item) => (
             <SidebarGroup key={item.title}>
-              <SidebarGroupLabel className="uppercase tracking-wider text-muted-foreground/65">
+              <SidebarGroupLabel className="uppercase tracking-wider text-muted-foreground">
                 {item.title}
               </SidebarGroupLabel>
               <SidebarGroupContent>
@@ -181,7 +181,7 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
                         <Link href={item.url}>
                           {item.icon && (
                             <item.icon
-                              className="text-muted-foreground/65 group-data-[active=true]/menu-button:text-primary"
+                              className="text-muted-foreground/65 group-data-[active=true]/menu-button:text-blue-subtle-foreground"
                               size={22}
                               aria-hidden="true"
                             />

@@ -40,7 +40,7 @@ export function ClubCard({ club }: ClubCardProps) {
       <CardHeader>
         <div className="flex items-start gap-3 min-w-0">
           <Avatar className="size-12 shrink-0">
-            <AvatarFallback className="text-sm font-semibold bg-primary/10 text-primary">
+            <AvatarFallback className="text-sm font-semibold bg-blue-subtle text-blue-subtle-foreground">
               {getInitials(club.name)}
             </AvatarFallback>
           </Avatar>

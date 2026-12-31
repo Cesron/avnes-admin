@@ -9,12 +9,12 @@ colors:
   card: "oklch(1 0 0)"
   card-foreground: "oklch(0.145 0 0)"
   muted: "oklch(0.97 0 0)"
-  muted-foreground: "oklch(0.556 0 0)"
+  muted-foreground: "oklch(0.54 0 0)"
   accent: "oklch(0.97 0 0)"
   accent-foreground: "oklch(0.205 0 0)"
   border: "oklch(0.922 0 0)"
-  input: "oklch(0.922 0 0)"
-  ring: "oklch(0.685 0.169 237.323)"
+  input: "oklch(0.65 0 0)"
+  ring: "oklch(0.62 0.14 237.323)"
   destructive: "oklch(0.577 0.245 27.325)"
   amber-subtle: "oklch(0.962 0.059 90)"
   amber-subtle-foreground: "oklch(0.5 0.15 75)"
@@ -33,7 +33,7 @@ colors:
   dark-accent: "oklch(0.269 0 0)"
   dark-accent-foreground: "oklch(0.985 0 0)"
   dark-border: "oklch(1 0 0 / 10%)"
-  dark-input: "oklch(1 0 0 / 15%)"
+  dark-input: "oklch(0.52 0 0)"
   dark-destructive: "oklch(0.704 0.191 22.216)"
   dark-amber-subtle: "oklch(0.22 0.06 75)"
   dark-amber-subtle-foreground: "oklch(0.86 0.14 80)"
@@ -139,11 +139,11 @@ The established blue sits on neutral light or dark surfaces. Frontmatter preserv
 
 ### Primary
 
-AVNES blue supplies actions, focus and attendance measures. Its foreground remains the existing dark text token. Blue subtle tokens support quieter semantic emphasis.
+AVNES blue supplies actions, focus and attendance measures. Its foreground remains the existing dark text token. Blue text and icons use the blue subtle foreground, because primary on light surfaces falls below 4.5:1; the light ring is a darker step of the same hue. Blue subtle tokens support quieter semantic emphasis.
 
 ### Neutral
 
-Background is the page canvas; card and sidebar distinguish contained surfaces. Foreground supplies primary text, muted foreground supplies supporting text and registration bars. Border and input are separate strokes, especially in dark mode. Accent supplies interactive hover and selection backgrounds.
+Background is the page canvas; card and sidebar distinguish contained surfaces. Foreground supplies primary text, muted foreground supplies supporting text and registration bars. Border and input are separate strokes: input reaches 3:1 against the page and cards because it identifies a control, while border only separates surfaces. Accent supplies interactive hover and selection backgrounds.
 
 ### Status
 
@@ -181,7 +181,7 @@ Shared primary, outline and ghost variants retain medium corners, medium-weight 
 
 ### Inputs / Fields
 
-Fields use the input stroke, muted placeholder, medium corners and extra-small shadow. Heights change from 44px to 36px at the medium breakpoint. Dark fields use input color at 30% opacity. Focus changes the border and adds the shared ring; invalid fields use destructive styling. Dashboard controls retain visible labels.
+Fields use the input stroke, muted placeholder, medium corners and extra-small shadow. Heights change from 44px to 36px at the medium breakpoint. Dark fields use input color at 12% opacity. Focus changes the border and adds the shared ring; invalid fields use destructive styling. Dashboard controls retain visible labels.
 
 ### Navigation
 

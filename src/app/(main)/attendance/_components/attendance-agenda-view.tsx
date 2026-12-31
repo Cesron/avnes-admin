@@ -88,7 +88,9 @@ export function AttendanceAgendaView({
                 <div className="flex flex-col">
                   <span
                     className={`text-sm font-semibold leading-tight ${
-                      isToday ? "text-primary" : "text-foreground"
+                      isToday
+                        ? "text-blue-subtle-foreground"
+                        : "text-foreground"
                     }`}
                   >
                     {dayName}

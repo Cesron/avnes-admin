@@ -109,7 +109,7 @@ export function AttendanceList({
         <h3 className="text-lg font-medium text-muted-foreground">
           No hay niños registrados
         </h3>
-        <p className="text-sm text-muted-foreground/80 mt-1">
+        <p className="text-sm text-muted-foreground mt-1">
           No se encontraron niños en los grupos de esta actividad.
         </p>
       </div>

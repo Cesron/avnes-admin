@@ -19,9 +19,9 @@ function getInitials(name: string): string {
 
 function attendanceColor(pct: number, hasData: boolean): string {
   if (!hasData) return "bg-muted text-muted-foreground";
-  if (pct >= 85) return "bg-emerald-500/15 text-emerald-700";
-  if (pct >= 70) return "bg-amber-500/15 text-amber-700";
-  return "bg-rose-500/15 text-rose-700";
+  if (pct >= 85) return "bg-green-subtle text-green-subtle-foreground";
+  if (pct >= 70) return "bg-amber-subtle text-amber-subtle-foreground";
+  return "bg-red-subtle text-red-subtle-foreground";
 }
 
 export function MentorChildrenList({ items }: MentorChildrenListProps) {
@@ -44,7 +44,7 @@ export function MentorChildrenList({ items }: MentorChildrenListProps) {
             className="flex items-center gap-3 px-5 py-3"
           >
             <Avatar className="size-9">
-              <AvatarFallback className="bg-primary/10 text-primary text-xs font-medium">
+              <AvatarFallback className="bg-blue-subtle text-blue-subtle-foreground text-xs font-medium">
                 {getInitials(child.child_name)}
               </AvatarFallback>
             </Avatar>

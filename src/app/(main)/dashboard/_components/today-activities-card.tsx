@@ -61,7 +61,7 @@ export async function TodayActivitiesCard({
                   href={`/attendance/${activity.occurrence_id}`}
                   className="-mx-2 flex items-start gap-3 rounded-md px-2 py-1.5 transition-colors hover:bg-accent/50"
                 >
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-blue-subtle text-blue-subtle-foreground">
                     <ClockIcon className="size-4" />
                   </div>
                   <div className="min-w-0 flex-1">

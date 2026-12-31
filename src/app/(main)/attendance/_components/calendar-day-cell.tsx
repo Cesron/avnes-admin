@@ -24,7 +24,7 @@ export function CalendarDayCell({
       className={cn(
         "min-h-[88px] sm:min-h-[120px] rounded-md sm:rounded-lg border p-1 sm:p-2 transition-colors overflow-hidden",
         !isCurrentMonth
-          ? "bg-muted/30 opacity-50"
+          ? "bg-muted/30"
           : isToday
             ? "border-primary bg-primary/5"
             : "bg-card",
@@ -44,7 +44,7 @@ export function CalendarDayCell({
           {dayNumber}
         </span>
         {isToday && (
-          <span className="text-xs font-medium text-primary leading-none">
+          <span className="text-xs font-medium text-blue-subtle-foreground leading-none">
             Hoy
           </span>
         )}

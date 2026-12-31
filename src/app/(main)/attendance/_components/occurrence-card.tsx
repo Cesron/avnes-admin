@@ -118,7 +118,7 @@ export function OccurrenceCard({
             </div>
 
             {hasAttendance && (
-              <div className="flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400">
+              <div className="flex items-center gap-1 text-xs text-green-subtle-foreground">
                 <ClipboardCheckIcon className="size-3" />
                 <span className="tabular-nums">
                   Asistencia ({occurrence.attendance_count})
@@ -167,7 +167,7 @@ export function OccurrenceCard({
         </div>
 
         {hasAttendance && (
-          <div className="flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400">
+          <div className="flex items-center gap-1 text-xs text-green-subtle-foreground">
             <ClipboardCheckIcon className="size-3" />
             <span className="tabular-nums">
               Asist. ({occurrence.attendance_count})

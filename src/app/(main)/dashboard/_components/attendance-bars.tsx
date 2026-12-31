@@ -22,10 +22,10 @@ export function AttendanceBars({ data }: AttendanceBarsProps) {
         const colorClass = !bar.hasData
           ? "bg-muted"
           : bar.percentage >= 85
-            ? "bg-emerald-500"
+            ? "bg-green-subtle-foreground"
             : bar.percentage >= 70
-              ? "bg-amber-500"
-              : "bg-rose-500";
+              ? "bg-amber-subtle-foreground"
+              : "bg-red-subtle-foreground";
 
         return (
           <div
