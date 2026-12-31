@@ -127,7 +127,7 @@ export function LoginForm() {
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Iniciando sesión..." : "Iniciar sesión"}
+            {loading ? "Iniciando sesión…" : "Iniciar sesión"}
           </Button>
         </Field>
       </FieldGroup>

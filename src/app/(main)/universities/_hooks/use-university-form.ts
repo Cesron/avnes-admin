@@ -22,7 +22,7 @@ export function useUniversityForm(
   });
 
   async function onSubmit(data: UniversityFormData) {
-    const toastId = toast.loading("Guardando universidad...");
+    const toastId = toast.loading("Guardando universidad…");
 
     try {
       const result = university

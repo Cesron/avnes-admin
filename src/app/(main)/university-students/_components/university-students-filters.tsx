@@ -75,7 +75,7 @@ export function UniversityStudentsFilters({
           value={universityId}
           onValueChange={onUniversityChange}
           placeholder="Seleccionar universidad"
-          searchPlaceholder="Buscar por nombre o siglas..."
+          searchPlaceholder="Buscar por nombre o siglas…"
           options={[
             { value: ALL, label: "Todas" },
             ...universities.map((university) => ({

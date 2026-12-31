@@ -88,7 +88,7 @@ export function useEditActivityForm() {
   }, [activityToEdit, form]);
 
   async function onSubmit(data: EditActivityFormData) {
-    const toastId = toast.loading("Guardando actividad...");
+    const toastId = toast.loading("Guardando actividad…");
     setLoading(true);
 
     const { serverError } = await editActivityAction(data);

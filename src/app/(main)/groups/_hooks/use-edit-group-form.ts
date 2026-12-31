@@ -33,7 +33,7 @@ export function useEditGroupForm() {
   }, [groupToEdit, form]);
 
   async function onSubmit(data: EditGroupFormData) {
-    const toastId = toast.loading("Guardando grupo...");
+    const toastId = toast.loading("Guardando grupo…");
     setLoading(true);
 
     const { serverError } = await editGroupAction(data);

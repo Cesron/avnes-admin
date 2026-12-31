@@ -67,7 +67,7 @@ export function UniversityForm({
         />
         <Button type="submit" aria-disabled={loading}>
           {loading
-            ? "Guardando..."
+            ? "Guardando…"
             : university
               ? "Guardar cambios"
               : "Agregar universidad"}

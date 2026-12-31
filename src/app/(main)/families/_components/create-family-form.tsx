@@ -64,7 +64,7 @@ export function CreateFamilyForm({
                 {...field}
                 id="form-create-family-biography-url"
                 aria-invalid={fieldState.invalid}
-                placeholder="https://..."
+                placeholder="https://…"
                 autoComplete="off"
                 type="url"
               />
@@ -86,7 +86,7 @@ export function CreateFamilyForm({
                 {...field}
                 id="form-create-family-photo-url"
                 aria-invalid={fieldState.invalid}
-                placeholder="https://..."
+                placeholder="https://…"
                 autoComplete="off"
                 type="url"
               />
@@ -119,7 +119,7 @@ export function CreateFamilyForm({
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Guardando..." : "Agregar familia"}
+            {loading ? "Guardando…" : "Agregar familia"}
           </Button>
         </Field>
       </FieldGroup>

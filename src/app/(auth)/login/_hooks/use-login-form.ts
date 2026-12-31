@@ -21,7 +21,7 @@ export function useLoginForm() {
   });
 
   async function onSubmit(data: LoginFormData) {
-    const toastId = toast.loading("Iniciando sesión...");
+    const toastId = toast.loading("Iniciando sesión…");
     setLoading(true);
 
     const { serverError } = await loginAction(data);

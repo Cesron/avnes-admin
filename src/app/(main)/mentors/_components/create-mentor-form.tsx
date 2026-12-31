@@ -88,7 +88,7 @@ export function CreateMentorForm() {
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Guardando..." : "Agregar mentora"}
+            {loading ? "Guardando…" : "Agregar mentora"}
           </Button>
         </Field>
       </FieldGroup>

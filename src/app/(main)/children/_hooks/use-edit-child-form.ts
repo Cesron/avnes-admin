@@ -48,7 +48,7 @@ export function useEditChildForm() {
   }, [childToEdit, form]);
 
   async function onSubmit(data: EditChildFormData) {
-    const toastId = toast.loading("Guardando ficha...");
+    const toastId = toast.loading("Guardando ficha…");
     setLoading(true);
 
     try {

@@ -84,10 +84,12 @@ export function OccurrenceHeader({
       </div>
 
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold">{occurrence.activity_name}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight wrap-anywhere">
+          {occurrence.activity_name}
+        </h1>
         <p className="text-muted-foreground">{capitalizedDate}</p>
         <p className="text-sm text-muted-foreground tabular-nums">
-          {occurrence.start_datetime.slice(11)} -{" "}
+          {occurrence.start_datetime.slice(11)} –{" "}
           {occurrence.end_datetime.slice(11)}
         </p>
         <div className="flex flex-wrap gap-2 mt-2">

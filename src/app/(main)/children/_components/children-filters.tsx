@@ -115,7 +115,7 @@ export function ChildrenFilters({
           value={selectedGroupId}
           onValueChange={onGroupChange}
           placeholder="Seleccionar grupo"
-          searchPlaceholder="Buscar grupo o club..."
+          searchPlaceholder="Buscar grupo o club…"
           options={[
             { value: "all", label: "Todos" },
             { value: NO_GROUP, label: "Sin grupo" },

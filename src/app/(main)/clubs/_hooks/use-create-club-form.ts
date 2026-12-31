@@ -19,7 +19,7 @@ export function useCreateClubForm() {
   });
 
   async function onSubmit(data: CreateClubFormData) {
-    const toastId = toast.loading("Guardando club...");
+    const toastId = toast.loading("Guardando club…");
     setLoading(true);
 
     const { serverError } = await createClubAction(data);

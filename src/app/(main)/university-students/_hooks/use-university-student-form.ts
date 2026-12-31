@@ -41,7 +41,7 @@ export function useUniversityStudentForm(
   });
 
   async function onSubmit(data: UniversityStudentFormData) {
-    const toastId = toast.loading("Guardando universitario...");
+    const toastId = toast.loading("Guardando universitario…");
 
     try {
       const result = student

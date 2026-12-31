@@ -35,7 +35,7 @@ export const editMentorAction = actionClient
 
       if (existingPhone.rows.length > 0) {
         throw CustomError.badRequest(
-          `El teléfono ya está registrado para la mentora "${existingPhone.rows[0].name}"`,
+          `El teléfono ya está registrado para la mentora «${existingPhone.rows[0].name}»`,
         );
       }
     }
@@ -49,7 +49,7 @@ export const editMentorAction = actionClient
 
       if (existingEmail.rows.length > 0) {
         throw CustomError.badRequest(
-          `El correo ya está registrado para la mentora "${existingEmail.rows[0].name}"`,
+          `El correo ya está registrado para la mentora «${existingEmail.rows[0].name}»`,
         );
       }
     }

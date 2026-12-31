@@ -112,7 +112,7 @@ export function EditMentorForm() {
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Guardando..." : "Guardar cambios"}
+                {loading ? "Guardando…" : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

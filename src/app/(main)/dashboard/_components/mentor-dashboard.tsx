@@ -45,6 +45,7 @@ export async function MentorDashboard({ groupIds }: MentorDashboardProps) {
 
   return (
     <div className="space-y-6">
+      <h1 className="sr-only">Resumen de tus grupos</h1>
       {/* KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <KpiCard
@@ -92,7 +93,7 @@ export async function MentorDashboard({ groupIds }: MentorDashboardProps) {
 
         <div className="rounded-xl border bg-card p-5 shadow-sm">
           <div className="mb-4">
-            <h3 className="font-semibold leading-tight">Asistencia semanal</h3>
+            <h2 className="font-semibold leading-tight">Asistencia semanal</h2>
             <p className="text-sm text-muted-foreground">
               Porcentaje de asistencia por día
             </p>
@@ -111,7 +112,7 @@ export async function MentorDashboard({ groupIds }: MentorDashboardProps) {
       <div className="rounded-xl border bg-card shadow-sm">
         <div className="flex items-center justify-between p-5 pb-3">
           <div>
-            <h3 className="font-semibold leading-tight">Mis niños</h3>
+            <h2 className="font-semibold leading-tight">Mis niños</h2>
             <p className="text-sm text-muted-foreground">
               Porcentaje de asistencia en el mes
             </p>

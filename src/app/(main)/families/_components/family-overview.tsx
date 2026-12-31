@@ -42,7 +42,7 @@ export function FamilyOverview({
           Historia
         </HistoryHeading>
         {family.history ? (
-          <p className="text-sm leading-relaxed whitespace-pre-wrap wrap-anywhere">
+          <p className="max-w-prose text-sm leading-relaxed whitespace-pre-wrap wrap-anywhere">
             {family.history}
           </p>
         ) : (

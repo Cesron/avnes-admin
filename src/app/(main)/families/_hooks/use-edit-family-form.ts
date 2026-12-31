@@ -38,7 +38,7 @@ export function useEditFamilyForm() {
   }, [familyToEdit, form]);
 
   async function onSubmit(data: EditFamilyFormData) {
-    const toastId = toast.loading("Guardando familia...");
+    const toastId = toast.loading("Guardando familia…");
     setLoading(true);
 
     try {

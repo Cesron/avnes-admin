@@ -35,7 +35,7 @@ export function useEditUserForm() {
   }, [userToEdit, form]);
 
   async function onSubmit(data: EditUserFormData) {
-    const toastId = toast.loading("Guardando usuario...");
+    const toastId = toast.loading("Guardando usuario…");
     setLoading(true);
 
     const { serverError } = await editUserAction(data);

@@ -44,7 +44,7 @@ export function CreateClubForm() {
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Guardando..." : "Agregar club"}
+            {loading ? "Guardando…" : "Agregar club"}
           </Button>
         </Field>
       </FieldGroup>

@@ -151,7 +151,7 @@ export function UniversityStudentForm({
                 aria-invalid={fieldState.invalid}
                 disabled={universities.length === 0}
                 placeholder="Selecciona una universidad"
-                searchPlaceholder="Buscar por nombre o siglas..."
+                searchPlaceholder="Buscar por nombre o siglas…"
                 options={universities.map((university) => ({
                   value: university.id,
                   label: `${university.name} (${university.acronym})`,
@@ -323,7 +323,7 @@ export function UniversityStudentForm({
                 type="url"
                 aria-invalid={fieldState.invalid}
                 aria-describedby="student-photo-hint"
-                placeholder="https://drive.google.com/file/d/..."
+                placeholder="https://drive.google.com/file/d/…"
                 autoComplete="off"
               />
               <FieldDescription id="student-photo-hint">
@@ -341,7 +341,7 @@ export function UniversityStudentForm({
           id="student-report"
           label="Enlace del reporte de notas (opcional)"
           type="url"
-          placeholder="https://drive.google.com/..."
+          placeholder="https://drive.google.com/…"
         />
 
         <Controller
@@ -390,7 +390,7 @@ export function UniversityStudentForm({
 
         <Button type="submit" aria-disabled={loading}>
           {loading
-            ? "Guardando..."
+            ? "Guardando…"
             : student
               ? "Guardar cambios"
               : "Agregar universitario"}

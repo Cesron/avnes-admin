@@ -120,7 +120,7 @@ export function EditGroupForm({ clubs, mentors }: EditGroupFormProps) {
                     onValueChange={field.onChange}
                     aria-invalid={fieldState.invalid}
                     placeholder="Selecciona una mentora"
-                    searchPlaceholder="Buscar mentora..."
+                    searchPlaceholder="Buscar mentora…"
                     options={mentors.map((mentor) => ({
                       value: mentor.id.toString(),
                       label: mentor.name,
@@ -136,7 +136,7 @@ export function EditGroupForm({ clubs, mentors }: EditGroupFormProps) {
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Guardando..." : "Guardar cambios"}
+                {loading ? "Guardando…" : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

@@ -170,7 +170,7 @@ export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
         <nav aria-label="Secciones" className="flex flex-col gap-2">
           {filteredNav.map((item) => (
             <SidebarGroup key={item.title}>
-              <SidebarGroupLabel className="uppercase text-muted-foreground/65">
+              <SidebarGroupLabel className="uppercase tracking-wider text-muted-foreground/65">
                 {item.title}
               </SidebarGroupLabel>
               <SidebarGroupContent>

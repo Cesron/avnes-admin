@@ -118,7 +118,7 @@ export function KpiCard({
 
       <div className="space-y-0.5">
         <div className="flex items-baseline gap-2">
-          <CardTitle className="text-3xl font-bold tracking-tight tabular-nums text-balance">
+          <CardTitle className="text-3xl font-semibold tracking-tight tabular-nums text-balance">
             {value}
           </CardTitle>
           {trend && <KpiTrendBadge trend={trend} />}
@@ -160,7 +160,7 @@ function KpiTrendBadge({ trend }: { trend: KpiTrend }) {
     <span
       className={cn(
         "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5",
-        "text-[0.6875rem] font-medium tabular-nums",
+        "text-xs font-medium tabular-nums",
         trend.direction === "up" &&
           "bg-green-subtle text-green-subtle-foreground",
         trend.direction === "down" &&

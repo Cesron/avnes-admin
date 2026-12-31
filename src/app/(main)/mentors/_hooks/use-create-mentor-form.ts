@@ -21,7 +21,7 @@ export function useCreateMentorForm() {
   });
 
   async function onSubmit(data: CreateMentorFormData) {
-    const toastId = toast.loading("Guardando mentora...");
+    const toastId = toast.loading("Guardando mentora…");
     setLoading(true);
 
     const { serverError } = await createMentorAction(data);

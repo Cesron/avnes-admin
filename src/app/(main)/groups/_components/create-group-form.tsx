@@ -100,7 +100,7 @@ export function CreateGroupForm({ clubs, mentors }: CreateGroupFormProps) {
                 onValueChange={field.onChange}
                 aria-invalid={fieldState.invalid}
                 placeholder="Selecciona una mentora"
-                searchPlaceholder="Buscar mentora..."
+                searchPlaceholder="Buscar mentora…"
                 options={mentors.map((mentor) => ({
                   value: mentor.id.toString(),
                   label: mentor.name,
@@ -114,7 +114,7 @@ export function CreateGroupForm({ clubs, mentors }: CreateGroupFormProps) {
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Guardando..." : "Agregar grupo"}
+            {loading ? "Guardando…" : "Agregar grupo"}
           </Button>
         </Field>
       </FieldGroup>

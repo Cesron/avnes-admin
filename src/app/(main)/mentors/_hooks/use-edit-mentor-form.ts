@@ -36,7 +36,7 @@ export function useEditMentorForm() {
   }, [mentorToEdit, form]);
 
   async function onSubmit(data: EditMentorFormData) {
-    const toastId = toast.loading("Guardando mentora...");
+    const toastId = toast.loading("Guardando mentora…");
     setLoading(true);
 
     const { serverError } = await editMentorAction(data);

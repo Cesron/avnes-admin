@@ -484,7 +484,7 @@ export function EditActivityForm({ groupsOptions }: EditActivityFormProps) {
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Guardando..." : "Guardar cambios"}
+                {loading ? "Guardando…" : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

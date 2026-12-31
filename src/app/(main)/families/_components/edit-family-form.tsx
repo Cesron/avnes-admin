@@ -94,7 +94,7 @@ export function EditFamilyForm({
                     {...field}
                     id="form-edit-family-biography-url"
                     aria-invalid={fieldState.invalid}
-                    placeholder="https://..."
+                    placeholder="https://…"
                     autoComplete="off"
                     type="url"
                   />
@@ -118,7 +118,7 @@ export function EditFamilyForm({
                     {...field}
                     id="form-edit-family-photo-url"
                     aria-invalid={fieldState.invalid}
-                    placeholder="https://..."
+                    placeholder="https://…"
                     autoComplete="off"
                     type="url"
                   />
@@ -155,7 +155,7 @@ export function EditFamilyForm({
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Guardando..." : "Guardar cambios"}
+                {loading ? "Guardando…" : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

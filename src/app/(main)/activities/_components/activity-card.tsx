@@ -99,7 +99,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
                 </span>
               </>
             ) : (
-              <span className="italic">Sin programar</span>
+              <span>Sin programar</span>
             )}
           </span>
         </div>

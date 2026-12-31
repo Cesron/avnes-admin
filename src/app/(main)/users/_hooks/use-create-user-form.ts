@@ -23,7 +23,7 @@ export function useCreateUserForm(onSuccess?: () => void) {
   });
 
   async function onSubmit(data: CreateUserFormData) {
-    const toastId = toast.loading("Guardando usuario...");
+    const toastId = toast.loading("Guardando usuario…");
     setLoading(true);
 
     const { serverError } = await createUserAction(data);

@@ -455,7 +455,7 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Guardando..." : "Agregar actividad"}
+            {loading ? "Guardando…" : "Agregar actividad"}
           </Button>
         </Field>
       </FieldGroup>

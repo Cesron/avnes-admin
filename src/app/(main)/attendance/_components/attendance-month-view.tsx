@@ -184,7 +184,7 @@ export function AttendanceMonthView({
             {WEEKDAY_HEADERS.map((day) => (
               <div
                 key={day}
-                className="py-2 text-center text-xs font-semibold text-muted-foreground uppercase tracking-wide"
+                className="py-2 text-center text-xs font-semibold text-muted-foreground uppercase tracking-wider"
               >
                 {day}
               </div>
@@ -196,7 +196,7 @@ export function AttendanceMonthView({
             {WEEKDAY_HEADERS.map((day) => (
               <div
                 key={day}
-                className="py-1 text-center text-[10px] font-semibold text-muted-foreground uppercase tracking-wide"
+                className="py-1 text-center text-xs font-semibold text-muted-foreground uppercase tracking-wider"
               >
                 {day.charAt(0)}
               </div>

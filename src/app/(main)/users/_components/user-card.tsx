@@ -120,7 +120,7 @@ export function UserCard({ user }: UserCardProps) {
           ) : (
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <UserRoundIcon className="size-4 shrink-0" />
-              <span className="italic">Sin mentora vinculada</span>
+              <span>Sin mentora vinculada</span>
             </div>
           )}
         </div>

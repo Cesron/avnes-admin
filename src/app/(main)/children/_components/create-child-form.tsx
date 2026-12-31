@@ -51,7 +51,7 @@ export function CreateChildForm({ familiesOptions }: CreateChildFormProps) {
                 onValueChange={field.onChange}
                 aria-invalid={fieldState.invalid}
                 placeholder="Selecciona una familia"
-                searchPlaceholder="Buscar familia por código..."
+                searchPlaceholder="Buscar familia por código…"
                 options={familiesOptions.map((family) => ({
                   value: family.id,
                   label: family.penpal_code,
@@ -194,7 +194,7 @@ export function CreateChildForm({ familiesOptions }: CreateChildFormProps) {
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Guardando..." : "Agregar niño o niña"}
+            {loading ? "Guardando…" : "Agregar niño o niña"}
           </Button>
         </Field>
       </FieldGroup>

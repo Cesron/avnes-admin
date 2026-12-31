@@ -29,7 +29,7 @@ export function useEditClubForm() {
   }, [clubToEdit, form]);
 
   async function onSubmit(data: EditClubFormData) {
-    const toastId = toast.loading("Guardando club...");
+    const toastId = toast.loading("Guardando club…");
     setLoading(true);
 
     const { serverError } = await editClubAction(data);

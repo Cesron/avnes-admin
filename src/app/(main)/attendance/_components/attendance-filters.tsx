@@ -86,7 +86,7 @@ export function AttendanceFilters({
           value={selectedGroupId}
           onValueChange={onGroupChange}
           placeholder="Seleccionar grupo"
-          searchPlaceholder="Buscar grupo o club..."
+          searchPlaceholder="Buscar grupo o club…"
           options={[
             { value: "all", label: "Todos los grupos" },
             ...filteredGroups.map((group) => ({

@@ -32,7 +32,7 @@ export function useCreateActivityForm() {
   });
 
   async function onSubmit(data: CreateActivityFormData) {
-    const toastId = toast.loading("Guardando actividad...");
+    const toastId = toast.loading("Guardando actividad…");
     setLoading(true);
 
     const { serverError } = await createActivityAction(data);

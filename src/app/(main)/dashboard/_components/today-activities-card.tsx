@@ -70,7 +70,7 @@ export async function TodayActivitiesCard({
                         {activity.activity_name}
                       </p>
                       <span className="shrink-0 text-xs font-medium tabular-nums text-muted-foreground">
-                        {formatTime(activity.start_time)} -{" "}
+                        {formatTime(activity.start_time)} –{" "}
                         {formatTime(activity.end_time)}
                       </span>
                     </div>

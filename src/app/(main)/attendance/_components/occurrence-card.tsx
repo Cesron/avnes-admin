@@ -89,7 +89,7 @@ export function OccurrenceCard({
             <span className="mt-0.5 text-xs font-semibold tabular-nums text-foreground">
               {startTime}
             </span>
-            <span className="text-[10px] text-muted-foreground tabular-nums">
+            <span className="text-xs text-muted-foreground tabular-nums">
               {endTime}
             </span>
           </div>
@@ -142,10 +142,10 @@ export function OccurrenceCard({
           {occurrence.activity_name}
         </h3>
 
-        <div className="flex items-center gap-1 text-[10px] sm:text-xs text-muted-foreground">
+        <div className="flex items-center gap-1 text-xs text-muted-foreground">
           <ClockIcon className="size-3 shrink-0" />
           <span className="tabular-nums truncate">
-            {startTime} - {endTime}
+            {startTime} – {endTime}
           </span>
         </div>
 
@@ -167,7 +167,7 @@ export function OccurrenceCard({
         </div>
 
         {hasAttendance && (
-          <div className="flex items-center gap-1 text-[10px] sm:text-xs text-emerald-600 dark:text-emerald-400">
+          <div className="flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400">
             <ClipboardCheckIcon className="size-3" />
             <span className="tabular-nums">
               Asist. ({occurrence.attendance_count})

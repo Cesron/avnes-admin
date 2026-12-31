@@ -17,7 +17,7 @@ export default async function Home() {
 
       <div className="py-6 space-y-6">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-balance">
+          <h1 className="text-2xl font-semibold tracking-tight text-balance">
             {firstName ? `Hola, ${firstName}` : "Bienvenido"}
           </h1>
           <p className="text-muted-foreground text-pretty">

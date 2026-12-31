@@ -28,7 +28,7 @@ export function useCreateFamilyForm({
   });
 
   async function onSubmit(data: CreateFamilyFormData) {
-    const toastId = toast.loading("Guardando familia...");
+    const toastId = toast.loading("Guardando familia…");
     setLoading(true);
 
     const { serverError } = await createFamilyAction(data);

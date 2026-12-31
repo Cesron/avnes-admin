@@ -39,13 +39,13 @@ export function GroupsListDialog({
             Grupos de la actividad
           </DialogTitle>
           <DialogDescription className="tabular-nums">
-            {count} {count === 1 ? "grupo participa" : "grupos participan"} en
-            &ldquo;{activityName}&rdquo;
+            {count} {count === 1 ? "grupo participa" : "grupos participan"} en «
+            {activityName}»
           </DialogDescription>
         </DialogHeader>
 
         {count === 0 ? (
-          <p className="text-sm text-muted-foreground italic text-center py-4">
+          <p className="text-sm text-muted-foreground text-center py-4">
             No hay grupos asignados a esta actividad.
           </p>
         ) : (

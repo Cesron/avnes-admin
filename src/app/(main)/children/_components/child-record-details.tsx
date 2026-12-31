@@ -76,7 +76,7 @@ export function ChildRecordDetails({
         <div className="space-y-1 border-t pt-4 text-sm">
           <p className="font-medium">Notas y comentarios</p>
           {child.notes ? (
-            <p className="leading-relaxed whitespace-pre-wrap wrap-anywhere">
+            <p className="max-w-prose leading-relaxed whitespace-pre-wrap wrap-anywhere">
               {child.notes}
             </p>
           ) : (

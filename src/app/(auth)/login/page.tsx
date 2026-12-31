@@ -18,7 +18,7 @@ export default function LoginPage() {
             priority
             className="mb-2 rounded-full"
           />
-          <h1 className="text-xl font-bold">
+          <h1 className="text-xl font-semibold tracking-tight">
             Asociación Vida Nueva en El Salvador
           </h1>
           <p className="text-muted-foreground text-sm leading-normal font-normal">

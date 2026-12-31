@@ -25,7 +25,7 @@ export function ListPagination({
         aria-live="polite"
       >
         {busy
-          ? "Cargando..."
+          ? "Cargando…"
           : `${count} ${count === 1 ? "registro" : "registros"} en esta página`}
       </output>
       <div className="flex flex-wrap gap-2">

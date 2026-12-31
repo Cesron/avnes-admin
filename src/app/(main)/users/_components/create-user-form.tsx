@@ -149,7 +149,7 @@ export function CreateUserForm({
                   onValueChange={field.onChange}
                   aria-invalid={fieldState.invalid}
                   placeholder="Selecciona una mentora"
-                  searchPlaceholder="Buscar mentora..."
+                  searchPlaceholder="Buscar mentora…"
                   options={mentorsOptions.map((mentor) => ({
                     value: mentor.id,
                     label: mentor.name,
@@ -171,7 +171,7 @@ export function CreateUserForm({
 
       <div className="mt-6 flex justify-end gap-3">
         <Button type="submit" aria-disabled={loading}>
-          {loading ? "Guardando..." : "Agregar usuario"}
+          {loading ? "Guardando…" : "Agregar usuario"}
         </Button>
       </div>
     </form>

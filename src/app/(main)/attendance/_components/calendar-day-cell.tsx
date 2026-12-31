@@ -33,7 +33,7 @@ export function CalendarDayCell({
       <div className="mb-0.5 sm:mb-1 flex items-center gap-1">
         <span
           className={cn(
-            "inline-flex size-5 sm:size-7 items-center justify-center rounded-full text-[10px] sm:text-sm font-medium tabular-nums",
+            "inline-flex size-5 sm:size-7 items-center justify-center rounded-full text-xs sm:text-sm font-medium tabular-nums",
             isToday
               ? "bg-primary text-primary-foreground"
               : isCurrentMonth
@@ -44,19 +44,13 @@ export function CalendarDayCell({
           {dayNumber}
         </span>
         {isToday && (
-          <span className="text-[9px] sm:text-xs font-medium text-primary leading-none">
+          <span className="text-xs font-medium text-primary leading-none">
             Hoy
           </span>
         )}
       </div>
 
-      {occurrences.length === 0 ? (
-        isCurrentMonth ? (
-          <p className="hidden sm:block py-2 text-center text-[10px] text-muted-foreground/60">
-            —
-          </p>
-        ) : null
-      ) : (
+      {occurrences.length > 0 && (
         <div className="space-y-1">
           {occurrences.slice(0, 2).map((occ) => (
             <OccurrenceCard
@@ -67,7 +61,7 @@ export function CalendarDayCell({
           ))}
           {occurrences.length > 2 && (
             <details className="space-y-1">
-              <summary className="cursor-pointer rounded-sm bg-muted/60 px-1 py-0.5 text-[10px] font-medium tabular-nums text-muted-foreground sm:py-1 sm:text-xs">
+              <summary className="cursor-pointer rounded-sm bg-muted/60 px-1 py-0.5 text-xs font-medium tabular-nums text-muted-foreground sm:py-1 sm:text-xs">
                 +{occurrences.length - 2} más
               </summary>
               {occurrences.slice(2).map((occ) => (

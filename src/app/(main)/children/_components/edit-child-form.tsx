@@ -72,7 +72,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
                     aria-invalid={fieldState.invalid}
                     aria-describedby="form-edit-child-group-description"
                     placeholder="Sin grupo asignado"
-                    searchPlaceholder="Buscar grupo o club..."
+                    searchPlaceholder="Buscar grupo o club…"
                     options={groups.map((group) => ({
                       value: group.id,
                       label: `${group.name} (${group.club_name})`,
@@ -106,7 +106,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
                     onValueChange={field.onChange}
                     aria-invalid={fieldState.invalid}
                     placeholder="Selecciona una familia"
-                    searchPlaceholder="Buscar familia por código..."
+                    searchPlaceholder="Buscar familia por código…"
                     options={familiesOptions.map((family) => ({
                       value: family.id,
                       label: family.penpal_code,
@@ -263,7 +263,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Guardando..." : "Guardar cambios"}
+                {loading ? "Guardando…" : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>
