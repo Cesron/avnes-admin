@@ -18,14 +18,21 @@ export type UniversityStudentInput = {
   statusReason: StatusReason | "";
   photoUrl: string;
   comments: string;
+  birthDate: string;
+  phone: string;
+  email: string;
+  supporter: string;
+  schoolReportUrl: string;
+  about: string;
 };
 
 export async function createUniversityStudent(input: UniversityStudentInput) {
   const result = await sql
     .query<{ id: string }>(
       `INSERT INTO university_students (code, name, penpal_code, university_id,
-         career, expected_graduation_year, status, status_reason, photo_url, comments)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
+         career, expected_graduation_year, status, status_reason, photo_url, comments,
+         birth_date, phone, email, supporter, school_report_url, about)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING id`,
       toColumns(input),
     )
     .catch(rethrowKnown);
@@ -41,8 +48,10 @@ export async function updateUniversityStudent(
       `UPDATE university_students
        SET code = $1, name = $2, penpal_code = $3, university_id = $4,
          career = $5, expected_graduation_year = $6, status = $7,
-         status_reason = $8, photo_url = $9, comments = $10, updated_at = NOW()
-       WHERE id = $11 RETURNING id`,
+         status_reason = $8, photo_url = $9, comments = $10, birth_date = $11,
+         phone = $12, email = $13, supporter = $14, school_report_url = $15,
+         about = $16, updated_at = NOW()
+       WHERE id = $17 RETURNING id`,
       [...toColumns(input), id],
     )
     .catch(rethrowKnown);
@@ -65,6 +74,12 @@ function toColumns(input: UniversityStudentInput) {
     statusNeedsReason(input.status) ? input.statusReason || null : null,
     input.photoUrl || null,
     input.comments || null,
+    input.birthDate || null,
+    input.phone || null,
+    input.email || null,
+    input.supporter || null,
+    input.schoolReportUrl || null,
+    input.about || null,
   ];
 }
 

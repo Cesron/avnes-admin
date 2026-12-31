@@ -43,6 +43,12 @@ const values: UniversityStudentFormValues = {
   statusReason: "",
   photoUrl: "",
   comments: "",
+  birthDate: "",
+  phone: "",
+  email: "",
+  supporter: "",
+  schoolReportUrl: "",
+  about: "",
 };
 const input = (changes: Partial<UniversityStudentFormValues> = {}) =>
   universityStudentSchema.parse({ ...values, ...changes });
@@ -93,6 +99,28 @@ test("student form normalizes values and can validate its own output", () => {
     editUniversityStudentSchema.safeParse({ ...parsed, id: "x" }).success,
     false,
   );
+});
+
+test("contact details share one format", () => {
+  for (const phone of [
+    "70001234",
+    "7000-1234",
+    "7000 1234 ",
+    "+503 7000 1234",
+    "0050370001234",
+  ]) {
+    assert.equal(input({ phone }).phone, "70001234");
+  }
+  assert.equal(input({ email: " Ana@Example.COM " }).email, "ana@example.com");
+  for (const phone of ["7000123", "700012345", "10001234"]) {
+    assert.deepEqual(issues({ phone }), ["phone"]);
+  }
+  assert.deepEqual(issues({ email: "ana@" }), ["email"]);
+  assert.deepEqual(issues({ birthDate: "2999-01-01" }), ["birthDate"]);
+  assert.deepEqual(issues({ birthDate: "2001-02-30" }), ["birthDate"]);
+  assert.deepEqual(issues({ schoolReportUrl: "javascript:alert(1)" }), [
+    "schoolReportUrl",
+  ]);
 });
 
 test("student form rejects invalid values", () => {
@@ -153,11 +181,13 @@ test(
         INSERT INTO families (id, penpal_code) VALUES ('${id(11)}', '0361');
         INSERT INTO children VALUES ('${id(21)}', 'Noé Rivera', '${id(11)}');
       `);
-      const migration = readFileSync(
-        "src/db/migrations/2026-12-31-add-university-students.sql",
-        "utf8",
-      );
-      await client.query(migration.replace(/^(BEGIN|COMMIT);\r?$/gm, ""));
+      for (const name of ["students", "student-contact"]) {
+        const migration = readFileSync(
+          `src/db/migrations/2026-12-31-add-university-${name}.sql`,
+          "utf8",
+        );
+        await client.query(migration.replace(/^(BEGIN|COMMIT);\r?$/gm, ""));
+      }
 
       const udb = await createUniversity({ name: "Don Bosco", acronym: "UDB" });
       const ped = await createUniversity({
@@ -183,9 +213,15 @@ test(
           name: "José Muñoz",
           universityId: udb.id,
           status: "inactive",
-          statusReason: "work",
+          statusReason: "unknown",
+          birthDate: "2004-02-29",
+          phone: "7000-1234",
         }),
       );
+      const created = await getUniversityStudent(student.id);
+      assert.equal(created?.birth_date, "2004-02-29");
+      assert.equal(created?.phone, "70001234");
+      assert.equal(created?.status_reason, "unknown");
       await assert.rejects(
         createUniversityStudent(input({ code: "U2001", universityId: udb.id })),
         status(409),

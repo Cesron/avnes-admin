@@ -97,22 +97,17 @@ Solo los administradores ven **Universitarios** (`/university-students`) y
 **Universidades** (`/universities`). El servidor verifica el rol en las páginas
 y en cada acción de guardado.
 
-Para actualizar una instalación existente, **antes de desplegar**:
+Para actualizar una instalación existente, **antes de desplegar**, ejecuta en
+PostgreSQL y en este orden:
 
-1. Ejecuta en PostgreSQL la migración
-   [`2026-12-31-add-university-students.sql`](src/db/migrations/2026-12-31-add-university-students.sql).
-   Se puede volver a ejecutar. Las instalaciones nuevas ya la incluyen en
-   `src/db/schema.sql`.
-2. Carga el catálogo y los universitarios del Excel de diciembre de 2026. La
-   simulación muestra el resultado sin guardarlo:
+1. [`2026-12-31-add-university-students.sql`](src/db/migrations/2026-12-31-add-university-students.sql)
+2. [`2026-12-31-add-university-student-contact.sql`](src/db/migrations/2026-12-31-add-university-student-contact.sql)
 
-```powershell
-npm run db:import-university-students -- --dry-run
-npm run db:import-university-students
-```
+Se pueden volver a ejecutar. Las instalaciones nuevas ya las incluyen en
+`src/db/schema.sql`. Los datos de los universitarios viven solo en la base de
+datos; no agregues exportaciones ni archivos con datos personales al repositorio.
 
-La importación solo agrega lo que falta; no modifica fichas existentes.
-
+- **Teléfono:** se guarda con 8 dígitos, sin código de país, espacios ni guiones.
 - **Familia:** el código Penpal enlaza la ficha con la familia que lo tenga. Si
   aún no existe, el código se conserva y el enlace aparece al crearla.
 - **Graduación:** los años restantes se calculan al mostrar la ficha, con la fecha

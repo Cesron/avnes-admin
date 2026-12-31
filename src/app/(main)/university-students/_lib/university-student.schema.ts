@@ -1,10 +1,12 @@
 import { z } from "zod";
+import { localToday } from "@/lib/dashboard-week";
 import {
   STATUS_REASONS,
   statusNeedsReason,
   UNIVERSITY_STUDENT_STATUSES,
 } from "@/types/university-student";
 import { convertGoogleDriveImageUrl } from "@/utils/family-helpers";
+import { normalizePhone } from "@/utils/normalize-phone";
 
 const statusFields = z.object({
   status: z.enum(UNIVERSITY_STUDENT_STATUSES, "Selecciona un estado"),
@@ -12,6 +14,11 @@ const statusFields = z.object({
     .enum(STATUS_REASONS, "Selecciona un motivo")
     .or(z.literal("")),
 });
+
+const longText = z
+  .string()
+  .trim()
+  .max(10_000, "Escribe un máximo de 10,000 caracteres");
 
 const YEAR_ERROR = "Ingresa un año entre 2000 y 2100";
 
@@ -52,10 +59,38 @@ export const universityStudentSchema = z
         (url) => !url || convertGoogleDriveImageUrl(url) !== null,
         "Pega el enlace de un archivo de Drive o de una imagen, no de una carpeta",
       ),
-    comments: z
+    comments: longText,
+    birthDate: z.iso
+      .date("Ingresa una fecha válida")
+      .refine((date) => date <= localToday(), "La fecha no puede ser futura")
+      .or(z.literal("")),
+    phone: z
+      .string()
+      .transform(normalizePhone)
+      .refine(
+        (phone) => !phone || /^[267]\d{7}$/.test(phone),
+        "Ingresa los 8 dígitos del teléfono",
+      ),
+    email: z
       .string()
       .trim()
-      .max(10_000, "Escribe un máximo de 10,000 caracteres"),
+      .toLowerCase()
+      .max(254, "El correo es demasiado largo")
+      .pipe(z.email("Ingresa un correo válido").or(z.literal(""))),
+    supporter: z
+      .string()
+      .trim()
+      .max(150, "El donante no puede exceder los 150 caracteres"),
+    schoolReportUrl: z
+      .string()
+      .trim()
+      .max(2048, "El enlace es demasiado largo")
+      .pipe(
+        z
+          .url({ protocol: /^https?$/, error: "Pega un enlace válido" })
+          .or(z.literal("")),
+      ),
+    about: longText,
   })
   .refine((data) => !statusNeedsReason(data.status) || data.statusReason, {
     path: ["statusReason"],

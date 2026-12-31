@@ -1,6 +1,7 @@
 "use client";
 
-import { Controller, useWatch } from "react-hook-form";
+import type { ComponentProps } from "react";
+import { type Control, Controller, useWatch } from "react-hook-form";
 import { SearchableSelect } from "@/components/searchable-select";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,6 +31,10 @@ import {
 } from "@/types/university-student";
 import { getGraduationCountdown } from "@/utils/graduation";
 import { useUniversityStudentForm } from "../_hooks/use-university-student-form";
+import type {
+  UniversityStudentFormData,
+  UniversityStudentFormValues,
+} from "../_lib/university-student.schema";
 
 function getPenpalHint(input: string, familyCodes: string[]): string {
   const digits = input.trim();
@@ -270,6 +275,40 @@ export function UniversityStudentForm({
           />
         )}
 
+        <div className="grid items-start gap-x-4 gap-y-7 sm:grid-cols-2">
+          <TextField
+            control={form.control}
+            name="birthDate"
+            id="student-birth-date"
+            label="Fecha de nacimiento (opcional)"
+            type="date"
+          />
+          <TextField
+            control={form.control}
+            name="phone"
+            id="student-phone"
+            label="Teléfono (opcional)"
+            type="tel"
+            placeholder="Ej: 70001234"
+            className="tabular-nums"
+          />
+        </div>
+
+        <TextField
+          control={form.control}
+          name="email"
+          id="student-email"
+          label="Correo electrónico (opcional)"
+          type="email"
+        />
+
+        <TextField
+          control={form.control}
+          name="supporter"
+          id="student-supporter"
+          label="Donante (opcional)"
+        />
+
         <Controller
           name="photoUrl"
           control={form.control}
@@ -290,6 +329,39 @@ export function UniversityStudentForm({
               <FieldDescription id="student-photo-hint">
                 En Drive, compártela con «Cualquier persona con el enlace» para
                 que se vea aquí.
+              </FieldDescription>
+              <FieldError errors={[fieldState.error]} />
+            </Field>
+          )}
+        />
+
+        <TextField
+          control={form.control}
+          name="schoolReportUrl"
+          id="student-report"
+          label="Enlace del reporte de notas (opcional)"
+          type="url"
+          placeholder="https://drive.google.com/..."
+        />
+
+        <Controller
+          name="about"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="student-about">
+                Sobre sus estudios (opcional)
+              </FieldLabel>
+              <Textarea
+                {...field}
+                id="student-about"
+                rows={5}
+                className="field-sizing-fixed resize-y"
+                aria-invalid={fieldState.invalid}
+                aria-describedby="student-about-hint"
+              />
+              <FieldDescription id="student-about-hint">
+                Qué estudia y por qué, sus planes y dónde sirve en la iglesia.
               </FieldDescription>
               <FieldError errors={[fieldState.error]} />
             </Field>
@@ -325,5 +397,42 @@ export function UniversityStudentForm({
         </Button>
       </FieldGroup>
     </form>
+  );
+}
+
+function TextField({
+  control,
+  name,
+  id,
+  label,
+  ...props
+}: {
+  control: Control<
+    UniversityStudentFormValues,
+    unknown,
+    UniversityStudentFormData
+  >;
+  name: "birthDate" | "phone" | "email" | "supporter" | "schoolReportUrl";
+  id: string;
+  label: string;
+} & Pick<ComponentProps<"input">, "type" | "placeholder" | "className">) {
+  return (
+    <Controller
+      name={name}
+      control={control}
+      render={({ field, fieldState }) => (
+        <Field data-invalid={fieldState.invalid}>
+          <FieldLabel htmlFor={id}>{label}</FieldLabel>
+          <Input
+            {...props}
+            {...field}
+            id={id}
+            aria-invalid={fieldState.invalid}
+            autoComplete="off"
+          />
+          <FieldError errors={[fieldState.error]} />
+        </Field>
+      )}
+    />
   );
 }

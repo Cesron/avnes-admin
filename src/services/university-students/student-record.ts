@@ -11,7 +11,8 @@ export type UniversityStudentRecord = UniversityStudent & {
 export const STUDENT_RECORD_COLUMNS = `
   s.id, s.code, s.name, s.penpal_code, s.university_id, s.career,
   s.expected_graduation_year, s.status, s.status_reason, s.photo_url,
-  s.comments, u.name AS university_name, u.acronym AS university_acronym,
+  s.comments, to_char(s.birth_date, 'YYYY-MM-DD') AS birth_date, s.phone,
+  s.email, s.supporter, s.school_report_url, s.about, u.name AS university_name, u.acronym AS university_acronym,
   f.id AS family_id`;
 
 export const STUDENT_RECORD_SOURCE = `

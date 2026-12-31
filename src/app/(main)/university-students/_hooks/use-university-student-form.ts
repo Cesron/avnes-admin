@@ -31,6 +31,12 @@ export function useUniversityStudentForm(
       statusReason: student?.status_reason ?? "",
       photoUrl: student?.photo_url ?? "",
       comments: student?.comments ?? "",
+      birthDate: student?.birth_date ?? "",
+      phone: student?.phone ?? "",
+      email: student?.email ?? "",
+      supporter: student?.supporter ?? "",
+      schoolReportUrl: student?.school_report_url ?? "",
+      about: student?.about ?? "",
     },
   });
 

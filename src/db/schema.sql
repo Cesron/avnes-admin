@@ -213,7 +213,7 @@ CREATE INDEX idx_attendances_activity_occurrence_id ON attendances (activity_occ
 
 -- ==========================================
 -- MÓDULO DE UNIVERSITARIOS
--- Mismas definiciones que migrations/2026-12-31-add-university-students.sql
+-- Mismas definiciones que las migraciones 2026-12-31-add-university-*.sql
 -- ==========================================
 
 -- Drop tables (solo desarrollo)
@@ -261,11 +261,19 @@ CREATE TABLE university_students (
   status_reason VARCHAR(30)
     CONSTRAINT university_students_reason_valid CHECK (status_reason IN (
       'personal', 'family', 'work', 'moved', 'changed_program', 'academic',
-      'funded_by_others', 'other'
+      'funded_by_others', 'other', 'unknown'
     )),
 
   photo_url TEXT,
   comments TEXT,
+  birth_date DATE,
+  -- Ocho dígitos, sin código de país, espacios ni guiones.
+  phone VARCHAR(8)
+    CONSTRAINT university_students_phone_format CHECK (phone ~ '^[0-9]{8}$'),
+  email VARCHAR(254),
+  supporter VARCHAR(150),
+  school_report_url TEXT,
+  about TEXT,
   created_at TIMESTAMP NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
 

@@ -19,6 +19,7 @@ export const STATUS_REASONS = [
   "academic",
   "funded_by_others",
   "other",
+  "unknown",
 ] as const;
 
 export type StatusReason = (typeof STATUS_REASONS)[number];
@@ -41,6 +42,7 @@ export const REASON_LABELS: Record<StatusReason, string> = {
   academic: "Razones académicas",
   funded_by_others: "Estudios pagados por otros",
   other: "Otros",
+  unknown: "Desconocida",
 };
 
 export function isUniversityStudentStatus(
@@ -68,4 +70,12 @@ export type UniversityStudent = {
   status_reason: StatusReason | null;
   photo_url: string | null;
   comments: string | null;
+  /** Calendar date in YYYY-MM-DD format. */
+  birth_date: string | null;
+  /** Eight digits, without country code. */
+  phone: string | null;
+  email: string | null;
+  supporter: string | null;
+  school_report_url: string | null;
+  about: string | null;
 };
