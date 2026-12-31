@@ -84,7 +84,7 @@ export function EditActivityForm({ groupsOptions }: EditActivityFormProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={closeEditDialog}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto max-w-2xl">
+      <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Editar Actividad</DialogTitle>
           <DialogDescription>

@@ -50,7 +50,7 @@ export function GroupCard({ group }: GroupCardProps) {
           </Avatar>
 
           <div className="flex flex-col min-w-0 flex-1 gap-1.5">
-            <CardTitle className="text-base truncate">
+            <CardTitle className="text-base wrap-anywhere">
               <Link
                 href={`/groups/${group.id}`}
                 className="rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-ring"
@@ -79,7 +79,7 @@ export function GroupCard({ group }: GroupCardProps) {
       <CardContent>
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <UserRoundIcon className="size-4 shrink-0" />
-          <span className="truncate">
+          <span className="min-w-0 wrap-anywhere">
             <span className="text-muted-foreground">Mentora: </span>
             <span className="text-foreground font-medium">
               {group.mentor_name}

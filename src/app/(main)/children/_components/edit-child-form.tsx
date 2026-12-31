@@ -42,7 +42,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={closeEditDialog}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Editar Niño/Niña</DialogTitle>
           <DialogDescription>

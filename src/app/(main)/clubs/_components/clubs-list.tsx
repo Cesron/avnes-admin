@@ -28,7 +28,7 @@ export async function ClubsList() {
         </p>
       </div>
 
-      <div className="grid gap-3 sm:gap-4 grid-cols-1 md:grid-cols-2">
+      <div className="grid gap-3 sm:gap-4 grid-cols-1 @lg:grid-cols-2">
         {clubs.map((club) => (
           <ClubCard key={club.id} club={club} />
         ))}

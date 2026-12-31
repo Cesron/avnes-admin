@@ -81,7 +81,7 @@ export function DashboardFilters({
           ))}
         </div>
       </fieldset>
-      <div className="min-w-0 space-y-2 sm:flex-1">
+      <div className="min-w-0 space-y-2 sm:grow">
         <p className="text-sm font-medium">Período del informe</p>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex min-w-0 max-w-full items-center rounded-lg border bg-background">
@@ -94,7 +94,7 @@ export function DashboardFilters({
             >
               <ChevronLeftIcon className="size-4" />
             </Button>
-            <span className="min-w-0 px-1 text-center text-xs font-medium tabular-nums sm:px-2 sm:text-sm">
+            <span className="min-w-0 px-1 text-center text-xs font-medium tabular-nums sm:px-2 sm:text-sm sm:whitespace-nowrap">
               {periodLabel(view, start)}
             </span>
             <Button
@@ -123,7 +123,7 @@ export function DashboardFilters({
       </div>
       {clubs ? (
         <div className="min-w-0 space-y-2 sm:w-52">
-          <label htmlFor={clubSelectId} className="text-sm font-medium">
+          <label htmlFor={clubSelectId} className="block text-sm font-medium">
             Club
           </label>
           <Select

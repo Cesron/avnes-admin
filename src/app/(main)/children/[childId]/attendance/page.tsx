@@ -90,10 +90,10 @@ export default async function ChildAttendanceHistoryPage({
         </div>
         <form
           action={base}
-          className="flex flex-wrap items-end gap-3 rounded-lg border p-4"
+          className="grid grid-cols-2 gap-3 rounded-lg border p-4 sm:flex sm:flex-wrap sm:items-end"
         >
-          <div className="space-y-2">
-            <label htmlFor="history-from" className="text-sm font-medium">
+          <div className="col-span-2 space-y-2">
+            <label htmlFor="history-from" className="block text-sm font-medium">
               Desde
             </label>
             <Input
@@ -103,8 +103,8 @@ export default async function ChildAttendanceHistoryPage({
               defaultValue={filters?.from}
             />
           </div>
-          <div className="space-y-2">
-            <label htmlFor="history-to" className="text-sm font-medium">
+          <div className="col-span-2 space-y-2">
+            <label htmlFor="history-to" className="block text-sm font-medium">
               Hasta
             </label>
             <Input

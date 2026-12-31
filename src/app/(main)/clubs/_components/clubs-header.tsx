@@ -1,12 +1,7 @@
 "use client";
 
 import { PlusCircleIcon } from "lucide-react";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-} from "@/components/ui/breadcrumb";
+import { ListHeader } from "@/components/layout/list-header";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,31 +12,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Separator } from "@/components/ui/separator";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import { CreateClubForm } from "./create-club-form";
 
 export function ClubsHeader() {
   return (
-    <header className="flex flex-wrap gap-3 min-h-20 py-4 shrink-0 items-center border-b">
-      <div className="flex flex-1 items-center gap-2">
-        <SidebarTrigger className="-ms-1" />
-        <h1 className="text-xl font-semibold lg:sr-only">Clubes</h1>
-        <div className="max-lg:hidden lg:contents">
-          <Separator
-            orientation="vertical"
-            className="me-2 data-[orientation=vertical]:h-4"
-          />
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="/">Clubes</BreadcrumbLink>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </div>
-      </div>
-
+    <ListHeader title="Clubes">
       <Dialog>
         <DialogTrigger asChild>
           <Button>
@@ -60,6 +35,6 @@ export function ClubsHeader() {
           <CreateClubForm />
         </DialogContent>
       </Dialog>
-    </header>
+    </ListHeader>
   );
 }

@@ -60,7 +60,7 @@ export function EditUserForm({ mentorsOptions }: EditUserFormProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={closeEditDialog}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Editar Usuario</DialogTitle>
           <DialogDescription>

@@ -40,7 +40,7 @@ export function GroupChildrenList({
         </div>
         {total > 0 ? (
           <div className="space-y-2 sm:w-72">
-            <label htmlFor={searchId} className="text-sm font-medium">
+            <label htmlFor={searchId} className="block text-sm font-medium">
               Buscar en este grupo
             </label>
             <div className="relative">

@@ -70,7 +70,7 @@ export function CardsSkeleton({
   return (
     <LoadingRegion>
       <div
-        className={`grid grid-cols-1 gap-3 sm:gap-4 ${kind === "families" ? "xl:grid-cols-2" : kind === "children" || kind === "university-students" ? "lg:grid-cols-2" : "md:grid-cols-2"}`}
+        className={`grid grid-cols-1 gap-3 sm:gap-4 ${kind === "families" ? "xl:grid-cols-2" : kind === "children" || kind === "university-students" ? "lg:grid-cols-2" : "@lg:grid-cols-2"}`}
       >
         {Array.from({ length: Math.max(1, count) }, (_, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: fixed placeholders have no identity or state.
@@ -200,7 +200,7 @@ export function AppShellSkeleton({ children }: { children: ReactNode }) {
           <Skeleton className="mt-8 h-96" />
         </LoadingRegion>
       </aside>
-      <main className="min-w-0 flex-1 bg-background px-4 md:my-2 md:mr-2 md:rounded-xl md:px-6 lg:px-8">
+      <main className="@container min-w-0 flex-1 bg-background px-4 md:my-2 md:mr-2 md:rounded-xl md:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">{children}</div>
       </main>
     </div>

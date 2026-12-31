@@ -102,7 +102,7 @@ export function AttendanceComparison({
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="w-full space-y-1.5 sm:max-w-xs">
-            <label htmlFor={searchId} className="text-sm font-medium">
+            <label htmlFor={searchId} className="block text-sm font-medium">
               {view === "clubs" ? "Buscar club" : "Buscar grupo"}
             </label>
             <div className="relative">
@@ -125,7 +125,7 @@ export function AttendanceComparison({
             </div>
           </div>
           <div className="space-y-1.5 sm:w-52">
-            <label htmlFor={sortId} className="text-sm font-medium">
+            <label htmlFor={sortId} className="block text-sm font-medium">
               Ordenar por
             </label>
             <Select

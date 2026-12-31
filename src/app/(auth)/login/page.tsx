@@ -26,7 +26,9 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <LoginForm />
+        <div className="mt-6">
+          <LoginForm />
+        </div>
         <div className="mt-6">
           <InstallAppButton />
         </div>

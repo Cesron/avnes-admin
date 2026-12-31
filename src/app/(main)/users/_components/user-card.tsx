@@ -73,12 +73,9 @@ export function UserCard({ user }: UserCardProps) {
           </Avatar>
 
           <div className="flex flex-col min-w-0 flex-1 gap-1">
-            <CardTitle className="text-base truncate">{user.name}</CardTitle>
-
-            <div className="flex items-center gap-1.5 text-sm text-muted-foreground min-w-0">
-              <MailIcon className="size-3.5 shrink-0" />
-              <span className="truncate">{user.email}</span>
-            </div>
+            <CardTitle className="text-base wrap-anywhere">
+              {user.name}
+            </CardTitle>
           </div>
         </div>
 
@@ -96,6 +93,10 @@ export function UserCard({ user }: UserCardProps) {
         </div>
 
         <div className="space-y-1.5 pt-1">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <MailIcon className="size-4 shrink-0" />
+            <span className="min-w-0 wrap-anywhere">{user.email}</span>
+          </div>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <CalendarIcon className="size-4 shrink-0" />
             <span>

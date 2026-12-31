@@ -51,7 +51,9 @@ export function ActivityCard({ activity }: ActivityCardProps) {
     <Card className="hover:shadow-md transition-shadow">
       <CardHeader>
         <div className="min-w-0 flex-1 space-y-1">
-          <CardTitle className="text-base truncate">{activity.name}</CardTitle>
+          <CardTitle className="text-base wrap-anywhere">
+            {activity.name}
+          </CardTitle>
           {activity.description && (
             <p className="text-sm text-muted-foreground line-clamp-2">
               {activity.description}

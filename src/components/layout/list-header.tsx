@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   Breadcrumb,
@@ -30,7 +31,9 @@ export function ListHeader({
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
-                <BreadcrumbLink href="/">Inicio</BreadcrumbLink>
+                <BreadcrumbLink asChild>
+                  <Link href="/">Inicio</Link>
+                </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>

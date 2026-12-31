@@ -33,8 +33,8 @@ export function GroupAttendanceSummary({
           en el período
         </p>
       </div>
-      <dl className="grid gap-6 p-5 sm:grid-cols-3 sm:divide-x sm:p-6">
-        <div className="space-y-2 sm:pr-5">
+      <dl className="grid gap-6 p-5 sm:p-6 @xl:grid-cols-3 @xl:divide-x">
+        <div className="space-y-2 @xl:pr-5">
           <dt className="text-sm font-medium text-muted-foreground">
             Niños en el grupo
           </dt>
@@ -45,7 +45,7 @@ export function GroupAttendanceSummary({
             Con asignación activa actualmente
           </dd>
         </div>
-        <div className="space-y-2 sm:pr-5">
+        <div className="space-y-2 @xl:pr-5">
           <dt className="text-sm font-medium text-muted-foreground">
             Asistencia registrada
           </dt>

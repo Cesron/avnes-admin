@@ -44,7 +44,9 @@ export function ClubCard({ club }: ClubCardProps) {
           </Avatar>
 
           <div className="flex flex-col min-w-0 flex-1 gap-1">
-            <CardTitle className="text-base truncate">{club.name}</CardTitle>
+            <CardTitle className="text-base wrap-anywhere">
+              {club.name}
+            </CardTitle>
             <p className="text-xs text-muted-foreground inline-flex items-center gap-1">
               <UsersIcon className="size-3.5" />
               Club

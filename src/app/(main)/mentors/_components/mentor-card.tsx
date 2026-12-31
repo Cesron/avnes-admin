@@ -45,7 +45,9 @@ export function MentorCard({ mentor }: MentorCardProps) {
           </Avatar>
 
           <div className="flex flex-col min-w-0 flex-1 gap-1">
-            <CardTitle className="text-base truncate">{mentor.name}</CardTitle>
+            <CardTitle className="text-base wrap-anywhere">
+              {mentor.name}
+            </CardTitle>
           </div>
         </div>
 
@@ -63,7 +65,7 @@ export function MentorCard({ mentor }: MentorCardProps) {
             <PhoneIcon className="size-4 shrink-0" />
             <a
               href={`tel:${mentor.phone}`}
-              className="text-foreground hover:underline truncate"
+              className="min-w-0 text-foreground hover:underline wrap-anywhere"
             >
               {mentor.phone}
             </a>
@@ -79,7 +81,7 @@ export function MentorCard({ mentor }: MentorCardProps) {
             <MailIcon className="size-4 shrink-0" />
             <a
               href={`mailto:${mentor.email}`}
-              className="text-foreground hover:underline truncate"
+              className="min-w-0 text-foreground hover:underline wrap-anywhere"
             >
               {mentor.email}
             </a>

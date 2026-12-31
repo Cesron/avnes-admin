@@ -89,8 +89,8 @@ export async function AdminDashboard({
         aria-label={monthly ? "Resumen mensual" : "Resumen semanal"}
         className="border-y py-5"
       >
-        <dl className="grid gap-5 sm:grid-cols-3 sm:gap-6 sm:divide-x">
-          <div className="space-y-2 sm:pr-5">
+        <dl className="grid gap-5 @xl:grid-cols-3 @xl:gap-6 @xl:divide-x">
+          <div className="space-y-2 @xl:pr-5">
             <dt className="text-sm font-medium text-muted-foreground">
               Asistencia registrada
             </dt>
@@ -101,7 +101,7 @@ export async function AdminDashboard({
               {s.present} presentes · {s.absent} ausentes
             </dd>
           </div>
-          <div className="space-y-2 sm:px-5">
+          <div className="space-y-2 @xl:px-5">
             <dt className="text-sm font-medium text-muted-foreground">
               Registro completado
             </dt>
@@ -112,7 +112,7 @@ export async function AdminDashboard({
               {s.recorded} de {s.expected} registros esperados
             </dd>
           </div>
-          <div className="space-y-2 sm:pl-5">
+          <div className="space-y-2 @xl:pl-5">
             <dt className="text-sm font-medium text-muted-foreground">
               Por registrar
             </dt>

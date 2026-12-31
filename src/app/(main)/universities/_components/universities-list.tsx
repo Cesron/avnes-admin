@@ -22,7 +22,7 @@ export async function UniversitiesList() {
       </p>
       <ul
         aria-label="Universidades registradas"
-        className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2"
+        className="grid grid-cols-1 gap-3 sm:gap-4 @lg:grid-cols-2"
       >
         {universities.map((university) => (
           <li key={university.id} className="min-w-0">
