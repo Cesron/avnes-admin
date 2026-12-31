@@ -31,4 +31,3 @@ No se ejecutaron pruebas con un dispositivo físico, un lector de pantalla ni un
 
 Los cambios de instalación de Impeccable en skills-lock.json y las carpetas de skills ya estaban presentes y no forman parte de esta implementación.
 
-![Asistencia móvil](review-assets/asistencia-movil.png)

@@ -19,8 +19,8 @@ export function getFirstName(fullName: string | null | undefined): string {
  * Útil para los avatares de los chips de niños.
  *
  * @example
- * getFirstInitial("Juan") // "A"
- * getFirstInitial("ana") // "G"
+ * getFirstInitial("Juan") // "J"
+ * getFirstInitial("ana") // "A"
  */
 export function getFirstInitial(fullName: string | null | undefined): string {
   const first = getFirstName(fullName);
@@ -58,7 +58,7 @@ export function extractSurnames(fullName: string | null | undefined): string {
  * Devuelve las iniciales (primera letra de cada apellido) en mayúsculas.
  *
  * @example
- * getSurnameInitials("Pérez López") // "AR"
+ * getSurnameInitials("Pérez López") // "PL"
  * getSurnameInitials("Lopez")          // "L"
  * getSurnameInitials("")               // ""
  */
