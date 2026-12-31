@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",
-    "db:seed": "tsx --env-file=.env src/db/seed.ts"
+    "db:seed": "tsx --env-file=.env src/db/seed.ts",
+    "db:import-university-students": "tsx --env-file=.env src/db/import-university-students.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.1.0",

@@ -12,14 +12,16 @@ export function singleParam(value: string | string[] | undefined) {
   return typeof value === "string" ? value : undefined;
 }
 
-export function readCursor(request: PageRequest) {
+const PENPAL_KEY = /^[0-9]{4,5}$/;
+
+export function readCursor(request: PageRequest, keyPattern = PENPAL_KEY) {
   const token = request.after || request.before;
   if (!token || token.length > 300) return null;
   try {
     const value = JSON.parse(Buffer.from(token, "base64url").toString());
     if (
       typeof value.key !== "string" ||
-      !/^[0-9]{4,5}$/.test(value.key) ||
+      !keyPattern.test(value.key) ||
       typeof value.id !== "string" ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
         value.id,
@@ -32,7 +34,7 @@ export function readCursor(request: PageRequest) {
   }
 }
 
-export function makePage<T extends { id: string; penpal_sort: string }>(
+export function makePage<T extends { id: string; sort_key: string }>(
   rows: T[],
   cursor: ReturnType<typeof readCursor>,
 ): PageResult<T> {
@@ -40,9 +42,9 @@ export function makePage<T extends { id: string; penpal_sort: string }>(
   const items = rows.slice(0, PAGE_SIZE);
   if (cursor?.backwards) items.reverse();
   const encode = (item: T) =>
-    Buffer.from(
-      JSON.stringify({ key: item.penpal_sort, id: item.id }),
-    ).toString("base64url");
+    Buffer.from(JSON.stringify({ key: item.sort_key, id: item.id })).toString(
+      "base64url",
+    );
   return {
     items,
     previous:

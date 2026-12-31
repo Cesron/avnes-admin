@@ -91,6 +91,44 @@ Antes de publicar la versión en una instalación existente, ejecuta
 en PostgreSQL. La migración agrega dos columnas opcionales y se puede volver a
 ejecutar. Las instalaciones nuevas ya las incluyen en `src/db/schema.sql`.
 
+### Módulo de universitarios
+
+Solo los administradores ven **Universitarios** (`/university-students`) y
+**Universidades** (`/universities`). El servidor verifica el rol en las páginas
+y en cada acción de guardado.
+
+Para actualizar una instalación existente, **antes de desplegar**:
+
+1. Ejecuta en PostgreSQL la migración
+   [`2026-12-31-add-university-students.sql`](src/db/migrations/2026-12-31-add-university-students.sql).
+   Se puede volver a ejecutar. Las instalaciones nuevas ya la incluyen en
+   `src/db/schema.sql`.
+2. Carga el catálogo y los universitarios del Excel de diciembre de 2026. La
+   simulación muestra el resultado sin guardarlo:
+
+```powershell
+npm run db:import-university-students -- --dry-run
+npm run db:import-university-students
+```
+
+La importación solo agrega lo que falta; no modifica fichas existentes.
+
+- **Familia:** el código Penpal enlaza la ficha con la familia que lo tenga. Si
+  aún no existe, el código se conserva y el enlace aparece al crearla.
+- **Graduación:** los años restantes se calculan al mostrar la ficha, con la fecha
+  de El Salvador. No se muestran para los estados Graduado y Withdrew.
+- **Motivo:** es obligatorio en Inactivo, No elegible y Desconocido, y se borra al
+  pasar a otro estado.
+- **Fotos:** usan enlaces de Drive. Mientras sean privadas se muestran las
+  iniciales; al compartirlas con «Cualquier persona con el enlace» se ven sin
+  cambiar la ficha.
+
+Pruebas con un esquema temporal que se revierte al terminar:
+
+```powershell
+node --env-file=.env --import tsx --test tests/university-students.test.ts
+```
+
 ### Historial de asistencia por niño
 
 Desde Niños → Historial de asistencia se accede a

@@ -72,10 +72,10 @@ export async function getFamilies(
   }
   values.push(PAGE_SIZE + 1);
   const direction = backwards ? "DESC" : "ASC";
-  const result = await sql.query<FamilyWithChildren & { penpal_sort: string }>(
+  const result = await sql.query<FamilyWithChildren & { sort_key: string }>(
     `
     WITH page AS MATERIALIZED (
-      SELECT f.*, LPAD(f.penpal_code, 4, '0') AS penpal_sort
+      SELECT f.*, LPAD(f.penpal_code, 4, '0') AS sort_key
       FROM families f
       ${conditions.length ? `WHERE ${conditions.join(" AND ")}` : ""}
       ORDER BY LPAD(f.penpal_code, 4, '0') ${direction}, f.id ${direction}
@@ -92,7 +92,7 @@ export async function getFamilies(
       FROM children c WHERE c.family_id = page.id
         ${childAccess ? `AND ${childAccess}` : ""}
     ) details
-    ORDER BY page.penpal_sort ${direction}, page.id ${direction}
+    ORDER BY page.sort_key ${direction}, page.id ${direction}
   `,
     values,
   );
