@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { authorize } from "@/lib/auth-utils";
 import { actionClient } from "@/lib/safe-action";
 import { sql } from "@/lib/sql";
 import { CustomError } from "@/utils/custom-error";
@@ -10,6 +11,8 @@ import { editGroupSchema } from "./edit-group.schema";
 export const editGroupAction = actionClient
   .inputSchema(editGroupSchema)
   .action(async ({ parsedInput: { id, name, clubId, mentorId } }) => {
+    await authorize("/groups");
+
     const trimmedName = name.trim();
     const normalizedName = normalizeString(trimmedName);
 

@@ -1,5 +1,6 @@
 "use server";
 
+import { authorize } from "@/lib/auth-utils";
 import { actionClient } from "@/lib/safe-action";
 import { sql } from "@/lib/sql";
 import { CustomError } from "@/utils/custom-error";
@@ -10,6 +11,8 @@ import { editClubSchema } from "./edit-club.schema";
 export const editClubAction = actionClient
   .inputSchema(editClubSchema)
   .action(async ({ parsedInput: { id, name } }) => {
+    await authorize("/clubs");
+
     const trimmedName = name.trim();
     const normalizedName = normalizeString(trimmedName);
 

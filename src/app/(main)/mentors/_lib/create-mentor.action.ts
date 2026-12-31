@@ -1,5 +1,6 @@
 "use server";
 
+import { authorize } from "@/lib/auth-utils";
 import { actionClient } from "@/lib/safe-action";
 import { sql } from "@/lib/sql";
 import { CustomError } from "@/utils/custom-error";
@@ -8,6 +9,8 @@ import { createMentorSchema } from "./create-mentor.schema";
 export const createMentorAction = actionClient
   .inputSchema(createMentorSchema)
   .action(async ({ parsedInput: { name, phone, email } }) => {
+    await authorize("/mentors");
+
     const trimmedName = name.trim();
     const trimmedPhone = phone?.trim() || null;
     const trimmedEmail = email?.trim() || null;

@@ -1,5 +1,6 @@
 "use server";
 
+import { authorize } from "@/lib/auth-utils";
 import { actionClient } from "@/lib/safe-action";
 import { sql } from "@/lib/sql";
 import { CustomError } from "@/utils/custom-error";
@@ -9,6 +10,8 @@ import { createGroupSchema } from "./create-group.schema";
 export const createGroupAction = actionClient
   .inputSchema(createGroupSchema)
   .action(async ({ parsedInput: { name, clubId, mentorId } }) => {
+    await authorize("/groups");
+
     const normalizedName = normalizeString(name);
 
     // Verificar si ya existe un grupo con el mismo nombre (normalizado)

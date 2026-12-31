@@ -1,5 +1,6 @@
 "use server";
 
+import { authorize } from "@/lib/auth-utils";
 import { actionClient } from "@/lib/safe-action";
 import { sql } from "@/lib/sql";
 import { CustomError } from "@/utils/custom-error";
@@ -28,6 +29,8 @@ export const createActivityAction = actionClient
         endTime,
       },
     }) => {
+      await authorize("/activities");
+
       const trimmedName = name.trim();
 
       // Verify all groups exist

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { authorize } from "@/lib/auth-utils";
 import { actionClient } from "@/lib/safe-action";
 import { sql } from "@/lib/sql";
 import { CustomError } from "@/utils/custom-error";
@@ -9,6 +10,8 @@ import { editMentorSchema } from "./edit-mentor.schema";
 export const editMentorAction = actionClient
   .inputSchema(editMentorSchema)
   .action(async ({ parsedInput: { id, name, phone, email } }) => {
+    await authorize("/mentors");
+
     const trimmedName = name.trim();
     const trimmedPhone = phone?.trim() || null;
     const trimmedEmail = email?.trim() || null;
