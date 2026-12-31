@@ -2,6 +2,8 @@
 
 import { LogOutIcon, MoreHorizontalIcon, UserRoundIcon } from "lucide-react";
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
+import { toast } from "sonner";
 
 import { logoutAction } from "@/actions/logout";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -33,7 +35,13 @@ export function NavUser() {
       .join("") ?? "U";
 
   async function handleLogout() {
-    await logoutAction();
+    try {
+      const result = await logoutAction();
+      if (!result?.serverError) return;
+    } catch (error) {
+      unstable_rethrow(error);
+    }
+    toast.error("No se pudo cerrar la sesión. Inténtalo de nuevo.");
   }
 
   return (

@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { createChildAction } from "../_lib/create-child.action";
 import {
   type CreateChildFormData,
@@ -25,19 +25,14 @@ export function useCreateChildForm() {
   });
 
   async function onSubmit(data: CreateChildFormData) {
-    const toastId = toast.loading("Guardando ficha…");
     setLoading(true);
-
-    const { serverError } = await createChildAction(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Ficha agregada", { id: toastId });
+    const saved = await saveWithToast(() => createChildAction(data), {
+      loading: "Guardando ficha…",
+      success: "Ficha agregada",
+    });
     setLoading(false);
+    if (!saved) return;
+
     form.reset();
   }
 

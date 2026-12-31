@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { createGroupAction } from "../_lib/create-group.action";
 import {
   createGroupSchema,
@@ -21,26 +21,15 @@ export function useCreateGroupForm() {
   });
 
   async function onSubmit(data: CreateGroupFormInput) {
-    const toastId = toast.loading("Guardando grupo…");
     setLoading(true);
-
-    console.log("Submitting data:", data);
-
-    const { serverError, validationErrors } = await createGroupAction(data);
-
-    console.log("createGroupAction response:", {
-      serverError,
-      validationErrors,
+    const saved = await saveWithToast(() => createGroupAction(data), {
+      loading: "Guardando grupo…",
+      success: "Grupo agregado",
     });
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Grupo agregado", { id: toastId });
     setLoading(false);
+    if (!saved) return;
+
+    form.reset();
   }
 
   return { form, onSubmit, loading };

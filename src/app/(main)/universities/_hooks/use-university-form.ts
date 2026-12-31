@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import type { University } from "@/types/university";
 import { createUniversityAction } from "../_lib/create-university.action";
 import { editUniversityAction } from "../_lib/edit-university.action";
@@ -22,31 +22,19 @@ export function useUniversityForm(
   });
 
   async function onSubmit(data: UniversityFormData) {
-    const toastId = toast.loading("Guardando universidad…");
-
-    try {
-      const result = university
-        ? await editUniversityAction({ ...data, id: university.id })
-        : await createUniversityAction(data);
-
-      if (!result?.data) {
-        toast.error(
-          result?.serverError ?? "Revisa los datos e inténtalo de nuevo.",
-          { id: toastId },
-        );
-        return;
-      }
-
-      toast.success(
-        university ? "Universidad actualizada" : "Universidad agregada",
-        { id: toastId },
-      );
-      onSaved();
-    } catch {
-      toast.error("No se pudieron guardar los cambios. Inténtalo de nuevo.", {
-        id: toastId,
-      });
-    }
+    const saved = await saveWithToast(
+      () =>
+        university
+          ? editUniversityAction({ ...data, id: university.id })
+          : createUniversityAction(data),
+      {
+        loading: "Guardando universidad…",
+        success: university
+          ? "Universidad actualizada"
+          : "Universidad agregada",
+      },
+    );
+    if (saved) onSaved();
   }
 
   return {

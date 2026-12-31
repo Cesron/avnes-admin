@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { createActivityAction } from "../_lib/create-activity.action";
 import {
   type CreateActivityFormData,
@@ -32,19 +32,14 @@ export function useCreateActivityForm() {
   });
 
   async function onSubmit(data: CreateActivityFormData) {
-    const toastId = toast.loading("Guardando actividad…");
     setLoading(true);
-
-    const { serverError } = await createActivityAction(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Actividad agregada", { id: toastId });
+    const saved = await saveWithToast(() => createActivityAction(data), {
+      loading: "Guardando actividad…",
+      success: "Actividad agregada",
+    });
     setLoading(false);
+    if (!saved) return;
+
     form.reset();
   }
 

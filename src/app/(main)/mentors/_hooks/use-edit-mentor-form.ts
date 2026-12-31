@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { useEditMentor } from "../_context/edit-mentor-context";
 import { editMentorAction } from "../_lib/edit-mentor.action";
 import {
@@ -36,19 +36,14 @@ export function useEditMentorForm() {
   }, [mentorToEdit, form]);
 
   async function onSubmit(data: EditMentorFormData) {
-    const toastId = toast.loading("Guardando mentora…");
     setLoading(true);
-
-    const { serverError } = await editMentorAction(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Mentora actualizada", { id: toastId });
+    const saved = await saveWithToast(() => editMentorAction(data), {
+      loading: "Guardando mentora…",
+      success: "Mentora actualizada",
+    });
     setLoading(false);
+    if (!saved) return;
+
     closeEditDialog();
   }
 

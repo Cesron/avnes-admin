@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { createFamilyAction } from "../_lib/create-family.action";
 import {
   type CreateFamilyFormData,
@@ -28,19 +28,14 @@ export function useCreateFamilyForm({
   });
 
   async function onSubmit(data: CreateFamilyFormData) {
-    const toastId = toast.loading("Guardando familia…");
     setLoading(true);
-
-    const { serverError } = await createFamilyAction(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Familia agregada", { id: toastId });
+    const saved = await saveWithToast(() => createFamilyAction(data), {
+      loading: "Guardando familia…",
+      success: "Familia agregada",
+    });
     setLoading(false);
+    if (!saved) return;
+
     form.reset({
       penpalCode: suggestedPenpalCode,
       familyBiographyUrl: "",

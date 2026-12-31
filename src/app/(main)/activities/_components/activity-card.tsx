@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarIcon, RepeatIcon, UsersIcon } from "lucide-react";
+import { unstable_rethrow } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EditButton } from "@/components/edit-button";
@@ -39,12 +40,16 @@ export function ActivityCard({ activity }: ActivityCardProps) {
     : null;
 
   const handleEdit = async () => {
-    const activityForEdit = await getActivityForEditAction(activity.id);
-    if (!activityForEdit) {
-      toast.error("No se pudo cargar la actividad. Inténtalo de nuevo.");
-      return;
+    try {
+      const activityForEdit = await getActivityForEditAction(activity.id);
+      if (activityForEdit) {
+        openEditDialog(activityForEdit);
+        return;
+      }
+    } catch (error) {
+      unstable_rethrow(error);
     }
-    openEditDialog(activityForEdit);
+    toast.error("No se pudo cargar la actividad. Inténtalo de nuevo.");
   };
 
   return (

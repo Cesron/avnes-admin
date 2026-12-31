@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { createClubAction } from "../_lib/create-club.action";
 import {
   CreateClubFormData,
@@ -19,19 +19,15 @@ export function useCreateClubForm() {
   });
 
   async function onSubmit(data: CreateClubFormData) {
-    const toastId = toast.loading("Guardando club…");
     setLoading(true);
-
-    const { serverError } = await createClubAction(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Club agregado", { id: toastId });
+    const saved = await saveWithToast(() => createClubAction(data), {
+      loading: "Guardando club…",
+      success: "Club agregado",
+    });
     setLoading(false);
+    if (!saved) return;
+
+    form.reset();
   }
 
   return { form, onSubmit, loading };

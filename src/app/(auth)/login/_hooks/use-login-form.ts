@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { loginAction } from "../_lib/login.action";
 import { type LoginFormData, loginSchema } from "../_lib/login.schema";
 
@@ -21,19 +21,13 @@ export function useLoginForm() {
   });
 
   async function onSubmit(data: LoginFormData) {
-    const toastId = toast.loading("Iniciando sesión…");
     setLoading(true);
-
-    const { serverError } = await loginAction(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Sesión iniciada", { id: toastId });
+    const saved = await saveWithToast(() => loginAction(data), {
+      loading: "Iniciando sesión…",
+      success: "Sesión iniciada",
+    });
     setLoading(false);
+    if (!saved) return;
 
     router.push("/dashboard");
   }

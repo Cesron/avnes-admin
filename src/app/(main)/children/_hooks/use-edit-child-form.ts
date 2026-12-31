@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { useEditChild } from "../_context/edit-child-context";
 import { editChildAction } from "../_lib/edit-child.action";
 import {
@@ -48,34 +48,17 @@ export function useEditChildForm() {
   }, [childToEdit, form]);
 
   async function onSubmit(data: EditChildFormData) {
-    const toastId = toast.loading("Guardando ficha…");
     setLoading(true);
-
-    try {
-      const result = await editChildAction({
-        ...data,
-        notes: form.getFieldState("notes").isDirty ? data.notes : undefined,
-      });
-
-      if (result?.serverError) {
-        toast.error(result.serverError, { id: toastId });
-        return;
-      }
-
-      if (!result?.data) {
-        toast.error("Revisa los datos e inténtalo de nuevo.", { id: toastId });
-        return;
-      }
-
-      toast.success("Ficha actualizada", { id: toastId });
-      closeEditDialog();
-    } catch {
-      toast.error("No se pudieron guardar los cambios. Inténtalo de nuevo.", {
-        id: toastId,
-      });
-    } finally {
-      setLoading(false);
-    }
+    const saved = await saveWithToast(
+      () =>
+        editChildAction({
+          ...data,
+          notes: form.getFieldState("notes").isDirty ? data.notes : undefined,
+        }),
+      { loading: "Guardando ficha…", success: "Ficha actualizada" },
+    );
+    setLoading(false);
+    if (saved) closeEditDialog();
   }
 
   return { form, onSubmit, loading };

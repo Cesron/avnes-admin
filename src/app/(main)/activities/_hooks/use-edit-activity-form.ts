@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { useEditActivity } from "../_context/edit-activity-context";
 import { editActivityAction } from "../_lib/edit-activity.action";
 import {
@@ -88,19 +88,14 @@ export function useEditActivityForm() {
   }, [activityToEdit, form]);
 
   async function onSubmit(data: EditActivityFormData) {
-    const toastId = toast.loading("Guardando actividad…");
     setLoading(true);
-
-    const { serverError } = await editActivityAction(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Actividad actualizada", { id: toastId });
+    const saved = await saveWithToast(() => editActivityAction(data), {
+      loading: "Guardando actividad…",
+      success: "Actividad actualizada",
+    });
     setLoading(false);
+    if (!saved) return;
+
     closeEditDialog();
   }
 

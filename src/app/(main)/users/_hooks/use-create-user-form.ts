@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { createUserAction } from "../_lib/create-user.action";
 import {
   type CreateUserFormData,
@@ -23,19 +23,14 @@ export function useCreateUserForm(onSuccess?: () => void) {
   });
 
   async function onSubmit(data: CreateUserFormData) {
-    const toastId = toast.loading("Guardando usuario…");
     setLoading(true);
-
-    const { serverError } = await createUserAction(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Usuario agregado", { id: toastId });
+    const saved = await saveWithToast(() => createUserAction(data), {
+      loading: "Guardando usuario…",
+      success: "Usuario agregado",
+    });
     setLoading(false);
+    if (!saved) return;
+
     form.reset();
     onSuccess?.();
   }

@@ -307,6 +307,12 @@
   background: var(--primary);
   border-radius: 999px;
 }
+/* Sonner's close button is 20px; 24px is the smallest reliable target. */
+[data-sonner-toast] [data-close-button] {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
 /* Reduced motion keeps the fade and drops every slide and zoom. */
 @media (prefers-reduced-motion: reduce) {
   [data-slot="dialog-content"],

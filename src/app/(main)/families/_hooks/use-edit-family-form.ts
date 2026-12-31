@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { useEditFamily } from "../_context/edit-family-context";
 import { editFamilyAction } from "../_lib/edit-family.action";
 import {
@@ -38,35 +38,19 @@ export function useEditFamilyForm() {
   }, [familyToEdit, form]);
 
   async function onSubmit(data: EditFamilyFormData) {
-    const toastId = toast.loading("Guardando familia…");
     setLoading(true);
-
-    try {
-      const result = await editFamilyAction({
-        ...data,
-        history: form.getFieldState("history").isDirty
-          ? data.history
-          : undefined,
-      });
-      if (result?.serverError || !result?.data) {
-        toast.error(
-          result?.serverError ?? "Revisa los datos e inténtalo de nuevo.",
-          {
-            id: toastId,
-          },
-        );
-        return;
-      }
-
-      toast.success("Familia actualizada", { id: toastId });
-      closeEditDialog();
-    } catch {
-      toast.error("No se pudieron guardar los cambios. Inténtalo de nuevo.", {
-        id: toastId,
-      });
-    } finally {
-      setLoading(false);
-    }
+    const saved = await saveWithToast(
+      () =>
+        editFamilyAction({
+          ...data,
+          history: form.getFieldState("history").isDirty
+            ? data.history
+            : undefined,
+        }),
+      { loading: "Guardando familia…", success: "Familia actualizada" },
+    );
+    setLoading(false);
+    if (saved) closeEditDialog();
   }
 
   return { form, onSubmit, loading };

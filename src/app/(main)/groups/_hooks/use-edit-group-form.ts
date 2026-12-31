@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { useEditGroup } from "../_context/edit-group-context";
 import { editGroupAction } from "../_lib/edit-group.action";
 import { EditGroupFormData, editGroupSchema } from "../_lib/edit-group.schema";
@@ -33,19 +33,14 @@ export function useEditGroupForm() {
   }, [groupToEdit, form]);
 
   async function onSubmit(data: EditGroupFormData) {
-    const toastId = toast.loading("Guardando grupo…");
     setLoading(true);
-
-    const { serverError } = await editGroupAction(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Grupo actualizado", { id: toastId });
+    const saved = await saveWithToast(() => editGroupAction(data), {
+      loading: "Guardando grupo…",
+      success: "Grupo actualizado",
+    });
     setLoading(false);
+    if (!saved) return;
+
     closeEditDialog();
   }
 

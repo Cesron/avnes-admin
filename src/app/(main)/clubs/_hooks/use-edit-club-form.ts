@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { useEditClub } from "../_context/edit-club-context";
 import { editClubAction } from "../_lib/edit-club.action";
 import { EditClubFormData, editClubSchema } from "../_lib/edit-club.schema";
@@ -29,19 +29,14 @@ export function useEditClubForm() {
   }, [clubToEdit, form]);
 
   async function onSubmit(data: EditClubFormData) {
-    const toastId = toast.loading("Guardando club…");
     setLoading(true);
-
-    const { serverError } = await editClubAction(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Club actualizado", { id: toastId });
+    const saved = await saveWithToast(() => editClubAction(data), {
+      loading: "Guardando club…",
+      success: "Club actualizado",
+    });
     setLoading(false);
+    if (!saved) return;
+
     closeEditDialog();
   }
 
