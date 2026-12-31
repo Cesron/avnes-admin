@@ -108,7 +108,7 @@ export function ChildAttendanceRow({
                 child.attendance_status === status && selected,
               )}
               onClick={() => handleStatusChange(status)}
-              disabled={isPending}
+              aria-disabled={isPending}
             >
               <Icon className="size-4 max-[360px]:hidden" aria-hidden="true" />
               {label}

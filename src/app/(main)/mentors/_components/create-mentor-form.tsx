@@ -15,7 +15,11 @@ export function CreateMentorForm() {
   const { form, onSubmit, loading } = useCreateMentorForm();
 
   return (
-    <form id="form-create-mentor" onSubmit={form.handleSubmit(onSubmit)}>
+    <form
+      id="form-create-mentor"
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+    >
       <FieldGroup>
         <Controller
           name="name"
@@ -48,6 +52,7 @@ export function CreateMentorForm() {
               </FieldLabel>
               <Input
                 {...field}
+                type="tel"
                 id="form-create-mentor-phone"
                 aria-invalid={fieldState.invalid}
                 placeholder="Ej: +502 1234-5678"
@@ -82,7 +87,7 @@ export function CreateMentorForm() {
         />
 
         <Field>
-          <Button type="submit" disabled={loading}>
+          <Button type="submit" aria-disabled={loading}>
             {loading ? "Creando..." : "Crear Mentor"}
           </Button>
         </Field>

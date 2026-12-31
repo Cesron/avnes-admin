@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { HeaderSkeleton, ListSkeleton } from "@/components/loading-skeletons";
 import { authorize } from "@/lib/auth-utils";
@@ -7,6 +8,8 @@ import { EditFamilyForm } from "./_components/edit-family-form";
 import { FamiliesHeader } from "./_components/families-header";
 import { FamiliesListView } from "./_components/families-list-view";
 import { EditFamilyProvider } from "./_context/edit-family-context";
+
+export const metadata: Metadata = { title: "Familias" };
 
 export default async function FamiliesPage({
   searchParams,

@@ -83,7 +83,10 @@ export function UserCard({ user }: UserCardProps) {
         </div>
 
         <CardAction>
-          <EditButton onClick={() => openEditDialog(user)} />
+          <EditButton
+            aria-label={`Editar a ${user.name}`}
+            onClick={() => openEditDialog(user)}
+          />
         </CardAction>
       </CardHeader>
 

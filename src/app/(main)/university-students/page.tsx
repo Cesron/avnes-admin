@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ListSkeleton } from "@/components/loading-skeletons";
 import { authorize } from "@/lib/auth-utils";
@@ -9,6 +10,8 @@ import type { University } from "@/types/university";
 import { UniversityStudentsHeader } from "./_components/university-students-header";
 import { UniversityStudentsListView } from "./_components/university-students-list-view";
 import { UniversityStudentEditorProvider } from "./_context/university-student-editor";
+
+export const metadata: Metadata = { title: "Universitarios" };
 
 export default async function UniversityStudentsPage({
   searchParams,

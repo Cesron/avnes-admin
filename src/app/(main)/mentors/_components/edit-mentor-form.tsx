@@ -31,7 +31,11 @@ export function EditMentorForm() {
           <DialogDescription>Modifica los datos del mentor.</DialogDescription>
         </DialogHeader>
 
-        <form id="form-edit-mentor" onSubmit={form.handleSubmit(onSubmit)}>
+        <form
+          id="form-edit-mentor"
+          onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
+        >
           <FieldGroup>
             <Controller
               name="name"
@@ -66,6 +70,7 @@ export function EditMentorForm() {
                   </FieldLabel>
                   <Input
                     {...field}
+                    type="tel"
                     id="form-edit-mentor-phone"
                     aria-invalid={fieldState.invalid}
                     placeholder="Ej: +502 1234-5678"
@@ -104,7 +109,7 @@ export function EditMentorForm() {
             />
 
             <Field>
-              <Button type="submit" disabled={loading}>
+              <Button type="submit" aria-disabled={loading}>
                 {loading ? "Actualizando..." : "Actualizar Mentor"}
               </Button>
             </Field>

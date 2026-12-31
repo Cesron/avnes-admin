@@ -177,7 +177,7 @@ The existing radius base is 0.625rem. Frontmatter resolves its small, medium, la
 
 ### Buttons
 
-Shared primary, outline and ghost variants retain medium corners, medium-weight labels and color-state transitions. Default controls are at least 44px tall on small screens and 36px at medium sizes; default icon controls follow the same dimensions. Outline actions dominate the dashboard. Disabled controls reduce opacity and prevent interaction. Focus uses a 3px semantic ring at half opacity.
+Shared primary, outline and ghost variants retain medium corners, medium-weight labels and color-state transitions. Default controls are at least 44px tall on small screens and 36px at medium sizes; default icon controls follow the same dimensions. Outline actions dominate the dashboard. Disabled controls reduce opacity and prevent interaction. Focus uses an opaque 2px semantic ring, because a translucent one falls below 3:1. A busy button stays focusable through aria-disabled.
 
 ### Inputs / Fields
 

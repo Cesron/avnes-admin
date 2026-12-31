@@ -1,8 +1,9 @@
 "use client"
 
-import { useMemo } from "react"
+import { useContext, useId, useMemo } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { FieldErrorIdContext } from "@/hooks/use-field-error"
 import { cn } from "@/lib/cn"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
@@ -83,14 +84,18 @@ function Field({
   orientation = "vertical",
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
+  const errorId = useId()
+
   return (
-    <div
-      role="group"
-      data-slot="field"
-      data-orientation={orientation}
-      className={cn(fieldVariants({ orientation }), className)}
-      {...props}
-    />
+    <FieldErrorIdContext value={errorId}>
+      <div
+        role="group"
+        data-slot="field"
+        data-orientation={orientation}
+        className={cn(fieldVariants({ orientation }), className)}
+        {...props}
+      />
+    </FieldErrorIdContext>
   )
 }
 
@@ -191,6 +196,7 @@ function FieldError({
 }: React.ComponentProps<"div"> & {
   errors?: Array<{ message?: string } | undefined>
 }) {
+  const errorId = useContext(FieldErrorIdContext)
   const content = useMemo(() => {
     if (children) {
       return children
@@ -224,7 +230,7 @@ function FieldError({
 
   return (
     <div
-      role="alert"
+      id={errorId}
       data-slot="field-error"
       className={cn("text-destructive text-sm font-normal", className)}
       {...props}

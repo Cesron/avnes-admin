@@ -50,7 +50,10 @@ export function MentorCard({ mentor }: MentorCardProps) {
         </div>
 
         <CardAction>
-          <EditButton onClick={() => openEditDialog(mentor)} />
+          <EditButton
+            aria-label={`Editar a ${mentor.name}`}
+            onClick={() => openEditDialog(mentor)}
+          />
         </CardAction>
       </CardHeader>
 

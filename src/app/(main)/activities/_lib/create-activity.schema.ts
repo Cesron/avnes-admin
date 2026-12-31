@@ -18,7 +18,10 @@ const baseActivitySchema = z.object({
 
   // Recurring activity fields
   frequency: z.string().optional(),
-  interval: z.coerce.number().min(1).optional(),
+  interval: z.coerce
+    .number()
+    .min(1, "Escribe un número a partir de 1")
+    .optional(),
   daysOfWeek: z.array(z.string()).optional(),
   startDate: z.string().optional(),
   endDate: z.string().optional(),

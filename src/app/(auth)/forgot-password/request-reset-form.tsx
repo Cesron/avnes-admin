@@ -76,7 +76,7 @@ export function RequestResetForm() {
           {error}
         </p>
       )}
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button type="submit" aria-disabled={pending} className="w-full">
         {pending ? "Enviando solicitud…" : "Enviar enlace"}
       </Button>
     </form>

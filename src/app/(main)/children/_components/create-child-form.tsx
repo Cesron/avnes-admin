@@ -29,7 +29,11 @@ export function CreateChildForm({ familiesOptions }: CreateChildFormProps) {
   const { form, onSubmit, loading } = useCreateChildForm();
 
   return (
-    <form id="form-create-child" onSubmit={form.handleSubmit(onSubmit)}>
+    <form
+      id="form-create-child"
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+    >
       <FieldGroup>
         <Controller
           name="familyId"
@@ -89,6 +93,8 @@ export function CreateChildForm({ familiesOptions }: CreateChildFormProps) {
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger
                   id="form-create-child-gender"
+                  ref={field.ref}
+                  onBlur={field.onBlur}
                   aria-invalid={fieldState.invalid}
                 >
                   <SelectValue placeholder="Selecciona el sexo" />
@@ -187,7 +193,7 @@ export function CreateChildForm({ familiesOptions }: CreateChildFormProps) {
         />
 
         <Field>
-          <Button type="submit" disabled={loading}>
+          <Button type="submit" aria-disabled={loading}>
             {loading ? "Creando..." : "Crear Niño/Niña"}
           </Button>
         </Field>

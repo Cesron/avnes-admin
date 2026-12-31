@@ -96,9 +96,9 @@ export function OccurrenceCard({
 
           {/* Content */}
           <div className="min-w-0 flex-1 space-y-1.5">
-            <h4 className="text-sm font-semibold leading-tight truncate">
+            <h3 className="text-sm font-semibold leading-tight truncate">
               {occurrence.activity_name}
-            </h4>
+            </h3>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
               <div className="flex items-center gap-1 min-w-0">
@@ -138,9 +138,9 @@ export function OccurrenceCard({
       className="block rounded-md border p-2 sm:p-2.5 transition-colors hover:bg-accent/50"
     >
       <div className="space-y-1">
-        <h4 className="text-xs sm:text-sm font-semibold leading-tight line-clamp-2">
+        <h3 className="text-xs sm:text-sm font-semibold leading-tight line-clamp-2">
           {occurrence.activity_name}
-        </h4>
+        </h3>
 
         <div className="flex items-center gap-1 text-[10px] sm:text-xs text-muted-foreground">
           <ClockIcon className="size-3 shrink-0" />

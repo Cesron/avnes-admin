@@ -69,7 +69,10 @@ export function GroupCard({ group }: GroupCardProps) {
         </div>
 
         <CardAction>
-          <EditButton onClick={() => openEditDialog(group)} />
+          <EditButton
+            aria-label={`Editar ${group.name}`}
+            onClick={() => openEditDialog(group)}
+          />
         </CardAction>
       </CardHeader>
 

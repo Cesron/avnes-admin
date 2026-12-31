@@ -65,7 +65,7 @@ export function UniversityForm({
             </Field>
           )}
         />
-        <Button type="submit" disabled={loading}>
+        <Button type="submit" aria-disabled={loading}>
           {loading
             ? "Guardando..."
             : university

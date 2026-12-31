@@ -15,7 +15,11 @@ export function CreateClubForm() {
   const { form, onSubmit, loading } = useCreateClubForm();
 
   return (
-    <form id="form-create-club" onSubmit={form.handleSubmit(onSubmit)}>
+    <form
+      id="form-create-club"
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+    >
       <FieldGroup>
         <Controller
           name="name"
@@ -39,7 +43,7 @@ export function CreateClubForm() {
         />
 
         <Field>
-          <Button type="submit" disabled={loading}>
+          <Button type="submit" aria-disabled={loading}>
             {loading ? "Creando..." : "Crear Club"}
           </Button>
         </Field>

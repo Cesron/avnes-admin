@@ -1,4 +1,5 @@
 import { ArrowLeftIcon } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,8 @@ import { extractSurnames } from "@/utils/family-helpers";
 import { FamilyOverview } from "../_components/family-overview";
 import { FamilyChildCard } from "./_components/family-child-card";
 import { FamilyUniversityStudents } from "./_components/family-university-students";
+
+export const metadata: Metadata = { title: "Ficha familiar" };
 
 export default async function FamilyDetailPage({
   params,

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CardsSkeleton } from "@/components/loading-skeletons";
 import { authorize } from "@/lib/auth-utils";
@@ -7,6 +8,8 @@ import { ActivitiesCardsGrid } from "./_components/activities-cards-grid";
 import { ActivitiesHeader } from "./_components/activities-header";
 import { EditActivityForm } from "./_components/edit-activity-form";
 import { EditActivityProvider } from "./_context/edit-activity-context";
+
+export const metadata: Metadata = { title: "Actividades" };
 
 export default async function ActivitiesPage() {
   await authorize("/activities");

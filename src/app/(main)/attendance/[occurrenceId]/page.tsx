@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import type { ComponentProps } from "react";
 import { Suspense } from "react";
@@ -13,6 +14,8 @@ interface OccurrencePageProps {
     occurrenceId: string;
   }>;
 }
+
+export const metadata: Metadata = { title: "Registro de asistencia" };
 
 export default async function OccurrencePage({ params }: OccurrencePageProps) {
   const userInfo = await getSessionUserInfo("/attendance");

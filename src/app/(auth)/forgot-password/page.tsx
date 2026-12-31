@@ -4,7 +4,7 @@ import { isPasswordResetEmailConfigured } from "@/lib/resend";
 import { RecoveryPage } from "../_components/recovery-page";
 import { RequestResetForm } from "./request-reset-form";
 
-export const metadata: Metadata = { title: "Recuperar contraseña · AVNES" };
+export const metadata: Metadata = { title: "Recuperar contraseña" };
 
 export default async function ForgotPasswordPage() {
   await connection();

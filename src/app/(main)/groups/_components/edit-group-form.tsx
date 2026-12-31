@@ -44,7 +44,11 @@ export function EditGroupForm({ clubs, mentors }: EditGroupFormProps) {
           <DialogDescription>Modifica los datos del grupo.</DialogDescription>
         </DialogHeader>
 
-        <form id="form-edit-group" onSubmit={form.handleSubmit(onSubmit)}>
+        <form
+          id="form-edit-group"
+          onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
+        >
           <FieldGroup>
             <Controller
               name="name"
@@ -78,6 +82,8 @@ export function EditGroupForm({ clubs, mentors }: EditGroupFormProps) {
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger
                       id="form-edit-group-club"
+                      ref={field.ref}
+                      onBlur={field.onBlur}
                       aria-invalid={fieldState.invalid}
                     >
                       <SelectValue placeholder="Selecciona un club" />
@@ -129,7 +135,7 @@ export function EditGroupForm({ clubs, mentors }: EditGroupFormProps) {
             />
 
             <Field>
-              <Button type="submit" disabled={loading}>
+              <Button type="submit" aria-disabled={loading}>
                 {loading ? "Actualizando..." : "Actualizar Grupo"}
               </Button>
             </Field>

@@ -144,14 +144,12 @@ export function PasswordForm({ token }: { token?: string }) {
           {error}
         </p>
       )}
-      {saved && (
-        <output className="block text-sm text-blue-subtle-foreground">
-          Contraseña actualizada.
-        </output>
-      )}
+      <output className="block text-sm text-blue-subtle-foreground empty:hidden">
+        {saved ? "Contraseña actualizada." : ""}
+      </output>
       <Button
         type="submit"
-        disabled={pending}
+        aria-disabled={pending}
         className={token ? "w-full" : "w-full sm:w-auto"}
       >
         {pending

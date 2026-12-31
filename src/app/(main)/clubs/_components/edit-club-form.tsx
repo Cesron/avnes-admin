@@ -33,7 +33,11 @@ export function EditClubForm() {
           </DialogDescription>
         </DialogHeader>
 
-        <form id="form-edit-club" onSubmit={form.handleSubmit(onSubmit)}>
+        <form
+          id="form-edit-club"
+          onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
+        >
           <FieldGroup>
             <Controller
               name="name"
@@ -59,7 +63,7 @@ export function EditClubForm() {
             />
 
             <Field>
-              <Button type="submit" disabled={loading}>
+              <Button type="submit" aria-disabled={loading}>
                 {loading ? "Actualizando..." : "Actualizar Club"}
               </Button>
             </Field>

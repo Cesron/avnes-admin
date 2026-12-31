@@ -38,7 +38,11 @@ export function EditFamilyForm({
           </DialogDescription>
         </DialogHeader>
 
-        <form id="form-edit-family" onSubmit={form.handleSubmit(onSubmit)}>
+        <form
+          id="form-edit-family"
+          onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
+        >
           <FieldGroup>
             <Controller
               name="penpalCode"
@@ -150,7 +154,7 @@ export function EditFamilyForm({
             />
 
             <Field>
-              <Button type="submit" disabled={loading}>
+              <Button type="submit" aria-disabled={loading}>
                 {loading ? "Actualizando..." : "Actualizar Familia"}
               </Button>
             </Field>

@@ -60,7 +60,10 @@ export function ActivityCard({ activity }: ActivityCardProps) {
         </div>
 
         <CardAction>
-          <EditButton onClick={handleEdit} />
+          <EditButton
+            aria-label={`Editar ${activity.name}`}
+            onClick={handleEdit}
+          />
         </CardAction>
       </CardHeader>
 

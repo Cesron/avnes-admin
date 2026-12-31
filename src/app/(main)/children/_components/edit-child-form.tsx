@@ -50,7 +50,11 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
           </DialogDescription>
         </DialogHeader>
 
-        <form id="form-edit-child" onSubmit={form.handleSubmit(onSubmit)}>
+        <form
+          id="form-edit-child"
+          onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
+        >
           <FieldGroup>
             <Controller
               name="groupId"
@@ -148,6 +152,8 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger
                       id="form-edit-child-gender"
+                      ref={field.ref}
+                      onBlur={field.onBlur}
                       aria-invalid={fieldState.invalid}
                     >
                       <SelectValue placeholder="Selecciona el sexo" />
@@ -256,7 +262,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
             />
 
             <Field>
-              <Button type="submit" disabled={loading}>
+              <Button type="submit" aria-disabled={loading}>
                 {loading ? "Actualizando..." : "Actualizar Niño/Niña"}
               </Button>
             </Field>

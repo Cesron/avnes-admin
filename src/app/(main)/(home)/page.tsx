@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { KpisSkeleton } from "@/components/loading-skeletons";
 import { verifySession } from "@/lib/auth-utils";
 import { HomeHeader } from "./_components/home-header";
 import { HomeKpiCards } from "./_components/home-kpi-cards";
+
+export const metadata: Metadata = { title: "Inicio" };
 
 export default async function Home() {
   const session = await verifySession();

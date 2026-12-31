@@ -1,4 +1,5 @@
 import { ArrowLeftIcon, ArrowRightIcon, UserRoundIcon } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FamilyOverview } from "@/app/(main)/families/_components/family-overview";
@@ -10,6 +11,8 @@ import { getChildProfile } from "@/services/children/get-child-profile";
 import type { UserRole } from "@/types/user";
 import { convertGoogleDriveImageUrl } from "@/utils/family-helpers";
 import { ChildRecordDetails } from "../_components/child-record-details";
+
+export const metadata: Metadata = { title: "Perfil del niño" };
 
 export default async function ChildProfilePage({
   params,

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EditChildForm } from "@/app/(main)/children/_components/edit-child-form";
@@ -16,6 +17,8 @@ import { getGroupsOptions } from "@/services/groups/get-groups-options";
 import { GroupAttendanceSummary } from "./_components/group-attendance-summary";
 import { GroupChildrenList } from "./_components/group-children-list";
 import { GroupDetailHeader } from "./_components/group-detail-header";
+
+export const metadata: Metadata = { title: "Detalle del grupo" };
 
 export default async function GroupPage({
   params,

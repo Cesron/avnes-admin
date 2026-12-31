@@ -75,6 +75,7 @@ export function ProfileForm({
     <form
       className="space-y-4"
       method="post"
+      noValidate
       onSubmit={form.handleSubmit(submit)}
     >
       <Avatar className="size-16">
@@ -96,10 +97,9 @@ export function ProfileForm({
           maxLength={100}
           required
           aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? "profile-name-error" : undefined}
           {...form.register("name")}
         />
-        <FieldError id="profile-name-error" errors={[errors.name]} />
+        <FieldError errors={[errors.name]} />
       </Field>
       <Field className="gap-2">
         <FieldLabel htmlFor="profile-email">Correo electrónico</FieldLabel>
@@ -120,10 +120,9 @@ export function ProfileForm({
           autoComplete="tel"
           maxLength={30}
           aria-invalid={Boolean(errors.phone)}
-          aria-describedby={errors.phone ? "profile-phone-error" : undefined}
           {...form.register("phone")}
         />
-        <FieldError id="profile-phone-error" errors={[errors.phone]} />
+        <FieldError errors={[errors.phone]} />
       </Field>
       <Field className="gap-2" data-invalid={Boolean(errors.photo)}>
         <FieldLabel htmlFor="profile-photo">URL de la foto</FieldLabel>
@@ -134,13 +133,11 @@ export function ProfileForm({
           autoComplete="off"
           maxLength={2048}
           aria-invalid={Boolean(errors.photo)}
-          aria-describedby={
-            errors.photo ? "profile-photo-error" : "profile-photo-hint"
-          }
+          aria-describedby={errors.photo ? undefined : "profile-photo-hint"}
           {...form.register("photo")}
         />
         {errors.photo ? (
-          <FieldError id="profile-photo-error" errors={[errors.photo]} />
+          <FieldError errors={[errors.photo]} />
         ) : (
           <FieldDescription id="profile-photo-hint">
             Usa un enlace directo a una imagen. Borra la URL para quitar la
@@ -153,14 +150,13 @@ export function ProfileForm({
           {errors.root.message}
         </p>
       )}
-      {saved && !isDirty && (
-        <output className="block text-sm text-blue-subtle-foreground">
-          Perfil actualizado.
-        </output>
-      )}
+      <output className="block text-sm text-blue-subtle-foreground empty:hidden">
+        {saved && !isDirty ? "Perfil actualizado." : ""}
+      </output>
       <Button
         type="submit"
-        disabled={isSubmitting || !isDirty}
+        disabled={!isDirty}
+        aria-disabled={isSubmitting}
         className="w-full sm:w-auto"
       >
         {isSubmitting ? "Guardando…" : "Guardar cambios"}

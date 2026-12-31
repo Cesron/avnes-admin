@@ -64,7 +64,7 @@ export function DashboardFilters({
               variant={view === option ? "secondary" : "ghost"}
               size="sm"
               aria-pressed={view === option}
-              disabled={pending}
+              aria-disabled={pending}
               onClick={() => {
                 const anchor = start === currentStart ? today : start;
                 navigate(
@@ -89,7 +89,7 @@ export function DashboardFilters({
               variant="ghost"
               size="icon"
               aria-label={view === "month" ? "Mes anterior" : "Semana anterior"}
-              disabled={pending}
+              aria-disabled={pending}
               onClick={() => navigate(shiftPeriod(view, start, -1))}
             >
               <ChevronLeftIcon className="size-4" />
@@ -103,7 +103,8 @@ export function DashboardFilters({
               aria-label={
                 view === "month" ? "Mes siguiente" : "Semana siguiente"
               }
-              disabled={pending || start >= currentStart}
+              disabled={start >= currentStart}
+              aria-disabled={pending}
               onClick={() => navigate(shiftPeriod(view, start, 1))}
             >
               <ChevronRightIcon className="size-4" />
@@ -112,7 +113,8 @@ export function DashboardFilters({
           <Button
             variant="outline"
             size="sm"
-            disabled={pending || start === currentStart}
+            disabled={start === currentStart}
+            aria-disabled={pending}
             onClick={() => navigate(currentStart)}
           >
             {view === "month" ? "Este mes" : "Esta semana"}
@@ -131,11 +133,7 @@ export function DashboardFilters({
               navigate(start, value === "all" ? null : value)
             }
           >
-            <SelectTrigger
-              id={clubSelectId}
-              className="w-full"
-              aria-label="Filtrar por club"
-            >
+            <SelectTrigger id={clubSelectId} className="w-full">
               <SelectValue placeholder="Todos los clubes" />
             </SelectTrigger>
             <SelectContent>

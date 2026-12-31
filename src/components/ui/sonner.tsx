@@ -32,6 +32,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
         } as React.CSSProperties
       }
       richColors
+      closeButton
+      containerAriaLabel="Notificaciones"
+      toastOptions={{ closeButtonAriaLabel: "Cerrar notificación" }}
       position="bottom-center"
       {...props}
     />

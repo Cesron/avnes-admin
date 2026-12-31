@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { HeaderSkeleton, ListSkeleton } from "@/components/loading-skeletons";
 import { authorize } from "@/lib/auth-utils";
@@ -7,6 +8,8 @@ import { EditGroupForm } from "./_components/edit-group-form";
 import { GroupsHeader } from "./_components/groups-header";
 import { GroupsList } from "./_components/groups-list";
 import { EditGroupProvider } from "./_context/edit-group-context";
+
+export const metadata: Metadata = { title: "Grupos" };
 
 export default async function GroupsPage() {
   await authorize("/groups");

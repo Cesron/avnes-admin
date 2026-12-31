@@ -69,7 +69,11 @@ export function EditUserForm({ mentorsOptions }: EditUserFormProps) {
           </DialogDescription>
         </DialogHeader>
 
-        <form id="form-edit-user" onSubmit={form.handleSubmit(onSubmit)}>
+        <form
+          id="form-edit-user"
+          onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
+        >
           <FieldGroup>
             <Controller
               name="name"
@@ -100,6 +104,8 @@ export function EditUserForm({ mentorsOptions }: EditUserFormProps) {
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger
                       id="form-edit-user-role"
+                      ref={field.ref}
+                      onBlur={field.onBlur}
                       aria-invalid={fieldState.invalid}
                     >
                       <SelectValue placeholder="Selecciona un rol" />
@@ -157,7 +163,7 @@ export function EditUserForm({ mentorsOptions }: EditUserFormProps) {
           </FieldGroup>
 
           <div className="mt-6 flex justify-end gap-3">
-            <Button type="submit" disabled={loading}>
+            <Button type="submit" aria-disabled={loading}>
               {loading ? "Actualizando..." : "Actualizar Usuario"}
             </Button>
           </div>

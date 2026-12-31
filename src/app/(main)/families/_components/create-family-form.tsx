@@ -24,7 +24,11 @@ export function CreateFamilyForm({
   });
 
   return (
-    <form id="form-create-family" onSubmit={form.handleSubmit(onSubmit)}>
+    <form
+      id="form-create-family"
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+    >
       <FieldGroup>
         <Controller
           name="penpalCode"
@@ -114,7 +118,7 @@ export function CreateFamilyForm({
         />
 
         <Field>
-          <Button type="submit" disabled={loading}>
+          <Button type="submit" aria-disabled={loading}>
             {loading ? "Creando..." : "Crear Familia"}
           </Button>
         </Field>

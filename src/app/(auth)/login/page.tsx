@@ -1,10 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { InstallAppButton } from "@/components/pwa/install-app-button";
 import { LoginForm } from "./_components/login-form";
 
+export const metadata: Metadata = { title: "Iniciar sesión" };
+
 export default function LoginPage() {
   return (
-    <div className="bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
+    <main className="bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center gap-2 text-center">
           <Image
@@ -28,6 +31,6 @@ export default function LoginPage() {
           <InstallAppButton />
         </div>
       </div>
-    </div>
+    </main>
   );
 }

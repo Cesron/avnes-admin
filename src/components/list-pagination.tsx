@@ -30,7 +30,8 @@ export function ListPagination({
         <Button
           variant="outline"
           size="sm"
-          disabled={busy || !previous}
+          disabled={!previous}
+          aria-disabled={busy}
           onClick={() => onNavigate({ before: previous })}
         >
           <ChevronLeftIcon />
@@ -39,7 +40,8 @@ export function ListPagination({
         <Button
           variant="outline"
           size="sm"
-          disabled={busy || !next}
+          disabled={!next}
+          aria-disabled={busy}
           onClick={() => onNavigate({ after: next })}
         >
           Siguiente
@@ -49,7 +51,7 @@ export function ListPagination({
           <Button
             variant="ghost"
             size="sm"
-            disabled={busy}
+            aria-disabled={busy}
             onClick={() => onNavigate({})}
           >
             Primera página

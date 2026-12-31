@@ -28,7 +28,11 @@ export function CreateGroupForm({ clubs, mentors }: CreateGroupFormProps) {
   const { form, onSubmit, loading } = useCreateGroupForm();
 
   return (
-    <form id="form-create-group" onSubmit={form.handleSubmit(onSubmit)}>
+    <form
+      id="form-create-group"
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+    >
       <FieldGroup>
         <Controller
           name="name"
@@ -60,6 +64,8 @@ export function CreateGroupForm({ clubs, mentors }: CreateGroupFormProps) {
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger
                   id="form-create-group-club"
+                  ref={field.ref}
+                  onBlur={field.onBlur}
                   aria-invalid={fieldState.invalid}
                 >
                   <SelectValue placeholder="Selecciona un club" />
@@ -107,7 +113,7 @@ export function CreateGroupForm({ clubs, mentors }: CreateGroupFormProps) {
         />
 
         <Field>
-          <Button type="submit" disabled={loading}>
+          <Button type="submit" aria-disabled={loading}>
             {loading ? "Creando..." : "Crear Grupo"}
           </Button>
         </Field>

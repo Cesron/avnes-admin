@@ -4,6 +4,7 @@ import {
   ExternalLinkIcon,
   UserRoundIcon,
 } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FamilyOverview } from "@/app/(main)/families/_components/family-overview";
@@ -20,6 +21,8 @@ import { StatusBadge } from "../_components/status-badge";
 import { UniversityStudentEditorProvider } from "../_context/university-student-editor";
 import { PeopleList } from "./_components/people-list";
 import { StudentDetails } from "./_components/student-details";
+
+export const metadata: Metadata = { title: "Perfil universitario" };
 
 export default async function UniversityStudentProfilePage({
   params,

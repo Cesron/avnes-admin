@@ -40,7 +40,7 @@ export function CreateUserForm({
   const selectedRole = form.watch("role");
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)}>
+    <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
       <FieldGroup>
         <Controller
           name="name"
@@ -88,6 +88,7 @@ export function CreateUserForm({
               <Input
                 id="form-create-user-password"
                 type="password"
+                autoComplete="new-password"
                 placeholder="Mínimo 8 caracteres"
                 aria-invalid={fieldState.invalid}
                 {...field}
@@ -106,6 +107,8 @@ export function CreateUserForm({
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger
                   id="form-create-user-role"
+                  ref={field.ref}
+                  onBlur={field.onBlur}
                   aria-invalid={fieldState.invalid}
                 >
                   <SelectValue placeholder="Selecciona un rol" />
@@ -161,7 +164,7 @@ export function CreateUserForm({
       </FieldGroup>
 
       <div className="mt-6 flex justify-end gap-3">
-        <Button type="submit" disabled={loading}>
+        <Button type="submit" aria-disabled={loading}>
           {loading ? "Creando..." : "Crear Usuario"}
         </Button>
       </div>

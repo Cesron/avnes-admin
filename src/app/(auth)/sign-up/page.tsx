@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { createAuthClient } from "better-auth/react";
+import { Button } from "@/components/ui/button";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { RecoveryPage } from "../_components/recovery-page";
 
 const authClient = createAuthClient({});
 
@@ -28,39 +32,46 @@ export default function SignUpPage() {
   };
 
   return (
-    <div>
-      <h1>Registro</h1>
-      <form onSubmit={handleSignUp}>
-        <div>
-          <label>Nombre:</label>
-          <input
+    <RecoveryPage title="Registro">
+      <form className="space-y-4" onSubmit={handleSignUp}>
+        <Field className="gap-2">
+          <FieldLabel htmlFor="sign-up-name">Nombre</FieldLabel>
+          <Input
+            id="sign-up-name"
             type="text"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
           />
-        </div>
-        <div>
-          <label>Email:</label>
-          <input
+        </Field>
+        <Field className="gap-2">
+          <FieldLabel htmlFor="sign-up-email">Correo electrónico</FieldLabel>
+          <Input
+            id="sign-up-email"
             type="email"
+            autoComplete="username"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-        </div>
-        <div>
-          <label>Password:</label>
-          <input
+        </Field>
+        <Field className="gap-2">
+          <FieldLabel htmlFor="sign-up-password">Contraseña</FieldLabel>
+          <Input
+            id="sign-up-password"
             type="password"
+            autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-        </div>
-        <button type="submit">Registrar</button>
+        </Field>
+        <output className="block text-sm empty:hidden">{message}</output>
+        <Button type="submit" className="w-full">
+          Registrar
+        </Button>
       </form>
-      {message && <p>{message}</p>}
-    </div>
+    </RecoveryPage>
   );
 }

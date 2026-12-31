@@ -1,5 +1,6 @@
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DashboardSkeleton } from "@/components/loading-skeletons";
 import { getSessionUserInfo, verifySession } from "@/lib/auth-utils";
@@ -8,6 +9,8 @@ import { AdminDashboard } from "./_components/admin-dashboard";
 import { AdminDashboardSkeleton } from "./_components/admin-dashboard-skeleton";
 import { DashboardHeader } from "./_components/dashboard-header";
 import { MentorDashboard } from "./_components/mentor-dashboard";
+
+export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DashboardPage({
   searchParams,

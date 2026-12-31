@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ListSkeleton } from "@/components/loading-skeletons";
 import { getSessionUserInfo } from "@/lib/auth-utils";
@@ -11,6 +12,8 @@ import { ChildrenHeader } from "./_components/children-header";
 import { ChildrenListView } from "./_components/children-list-view";
 import { EditChildForm } from "./_components/edit-child-form";
 import { EditChildProvider } from "./_context/edit-child-context";
+
+export const metadata: Metadata = { title: "Niños" };
 
 export default async function ChildrenPage({
   searchParams,

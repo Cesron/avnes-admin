@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { RecoveryPage } from "../_components/recovery-page";
 
 export const metadata: Metadata = {
-  title: "Restablecer contraseña · AVNES",
+  title: "Restablecer contraseña",
   referrer: "no-referrer",
   robots: { index: false, follow: false },
 };

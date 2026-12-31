@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CardsSkeleton } from "@/components/loading-skeletons";
 import { authorize, getSessionUserInfo } from "@/lib/auth-utils";
@@ -6,6 +7,8 @@ import { EditMentorForm } from "./_components/edit-mentor-form";
 import { MentorsCardsGrid } from "./_components/mentors-cards-grid";
 import { MentorsHeader } from "./_components/mentors-header";
 import { EditMentorProvider } from "./_context/edit-mentor-context";
+
+export const metadata: Metadata = { title: "Mentoras" };
 
 export default async function MentorsPage() {
   await authorize("/mentors");

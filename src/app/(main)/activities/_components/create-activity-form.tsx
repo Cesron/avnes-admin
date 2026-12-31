@@ -8,6 +8,7 @@ import {
   FieldError,
   FieldGroup,
   FieldLabel,
+  FieldTitle,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
@@ -73,7 +74,11 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
   };
 
   return (
-    <form id="form-create-activity" onSubmit={form.handleSubmit(onSubmit)}>
+    <form
+      id="form-create-activity"
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+    >
       <FieldGroup>
         {/* Name */}
         <Controller
@@ -121,16 +126,23 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
         <Controller
           name="groupIds"
           control={form.control}
-          render={({ fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Grupos que participan</FieldLabel>
+          render={({ field, fieldState }) => (
+            <Field
+              data-invalid={fieldState.invalid}
+              aria-labelledby="form-create-activity-groups"
+            >
+              <FieldTitle id="form-create-activity-groups">
+                Grupos que participan
+              </FieldTitle>
               <div className="grid grid-cols-2 gap-2 mt-2">
-                {groupsOptions.map((group) => (
+                {groupsOptions.map((group, index) => (
                   <label
                     key={group.id}
                     className="flex items-center gap-2 cursor-pointer p-2 rounded border hover:bg-muted"
                   >
                     <Checkbox
+                      ref={index === 0 ? field.ref : undefined}
+                      aria-invalid={fieldState.invalid}
                       checked={selectedGroups.includes(group.id)}
                       onCheckedChange={() => toggleGroup(group.id)}
                     />
@@ -152,21 +164,25 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
         <Controller
           name="isRecurring"
           control={form.control}
-          render={({ field }) => (
-            <Field>
-              <label className="flex items-center gap-3 cursor-pointer">
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <div className="flex items-center gap-3">
                 <Checkbox
                   id="form-create-activity-recurring"
+                  ref={field.ref}
+                  aria-invalid={fieldState.invalid}
+                  aria-describedby="form-create-activity-recurring-hint"
                   checked={field.value}
                   onCheckedChange={field.onChange}
                 />
                 <FieldLabel htmlFor="form-create-activity-recurring">
                   ¿Es una actividad recurrente?
                 </FieldLabel>
-              </label>
-              <FieldDescription>
+              </div>
+              <FieldDescription id="form-create-activity-recurring-hint">
                 Activa esta opción si la actividad se repite en el tiempo
               </FieldDescription>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
         />
@@ -256,6 +272,8 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger
                       id="form-create-activity-frequency"
+                      ref={field.ref}
+                      onBlur={field.onBlur}
                       aria-invalid={fieldState.invalid}
                     >
                       <SelectValue placeholder="Selecciona frecuencia" />
@@ -307,8 +325,13 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
               name="daysOfWeek"
               control={form.control}
               render={({ fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>Días de la semana</FieldLabel>
+                <Field
+                  data-invalid={fieldState.invalid}
+                  aria-labelledby="form-create-activity-days"
+                >
+                  <FieldTitle id="form-create-activity-days">
+                    Días de la semana
+                  </FieldTitle>
                   <div className="flex flex-wrap gap-2 mt-2">
                     {DAYS_OF_WEEK.map((day) => (
                       <label
@@ -423,7 +446,7 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
         )}
 
         <Field>
-          <Button type="submit" disabled={loading}>
+          <Button type="submit" aria-disabled={loading}>
             {loading ? "Creando..." : "Crear Actividad"}
           </Button>
         </Field>

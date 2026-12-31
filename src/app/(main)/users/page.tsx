@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { HeaderSkeleton, ListSkeleton } from "@/components/loading-skeletons";
 import { authorize } from "@/lib/auth-utils";
@@ -6,6 +7,8 @@ import { EditUserForm } from "./_components/edit-user-form";
 import { UsersCardsGrid } from "./_components/users-cards-grid";
 import { UsersHeader } from "./_components/users-header";
 import { EditUserProvider } from "./_context/edit-user-context";
+
+export const metadata: Metadata = { title: "Usuarios" };
 
 export default async function UsersPage() {
   await authorize("/users");

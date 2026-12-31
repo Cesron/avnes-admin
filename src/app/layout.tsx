@@ -12,7 +12,7 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   applicationName: "AVNES",
-  title: "AVNES",
+  title: { default: "AVNES", template: "%s · AVNES" },
   description:
     "Panel de administración de Asociación Vida Nueva en El Salvador",
   appleWebApp: {

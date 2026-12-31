@@ -53,7 +53,10 @@ export function ClubCard({ club }: ClubCardProps) {
         </div>
 
         <CardAction>
-          <EditButton onClick={() => openEditDialog(club)} />
+          <EditButton
+            aria-label={`Editar ${club.name}`}
+            onClick={() => openEditDialog(club)}
+          />
         </CardAction>
       </CardHeader>
 

@@ -13,7 +13,7 @@ import { verifySession } from "@/lib/auth-utils";
 import { sql } from "@/lib/sql";
 import { ProfileForm } from "./profile-form";
 
-export const metadata: Metadata = { title: "Mi perfil · AVNES" };
+export const metadata: Metadata = { title: "Mi perfil" };
 
 export default async function ProfilePage() {
   const { user } = await verifySession();

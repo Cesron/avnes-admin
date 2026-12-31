@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +11,8 @@ import {
   parseHistoryFilters,
 } from "@/services/children/get-child-attendance-history";
 import type { UserRole } from "@/types/user";
+
+export const metadata: Metadata = { title: "Historial de asistencia" };
 
 export default async function ChildAttendanceHistoryPage({
   params,

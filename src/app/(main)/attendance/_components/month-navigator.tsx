@@ -80,9 +80,12 @@ export function MonthNavigator({
           </Button>
         </div>
 
-        <span className="text-base sm:text-lg font-semibold tabular-nums">
+        <h2
+          aria-live="polite"
+          className="text-base sm:text-lg font-semibold tabular-nums"
+        >
           {formatMonthLabel(currentMonthStart)}
-        </span>
+        </h2>
       </div>
 
       {/* Right side: view mode toggle */}
@@ -101,7 +104,6 @@ export function MonthNavigator({
                 : "text-muted-foreground hover:text-foreground",
             )}
             aria-pressed={viewMode === "month"}
-            aria-label="Vista calendario"
           >
             <CalendarIcon className="size-3.5" />
             <span>Calendario</span>
@@ -116,7 +118,6 @@ export function MonthNavigator({
                 : "text-muted-foreground hover:text-foreground",
             )}
             aria-pressed={viewMode === "agenda"}
-            aria-label="Vista lista"
           >
             <LayoutListIcon className="size-3.5" />
             <span>Lista</span>

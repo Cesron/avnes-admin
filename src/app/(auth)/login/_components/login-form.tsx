@@ -25,7 +25,12 @@ export function LoginForm() {
     useLoginForm();
 
   return (
-    <form id="form-login" method="post" onSubmit={form.handleSubmit(onSubmit)}>
+    <form
+      id="form-login"
+      method="post"
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+    >
       <FieldGroup>
         <Controller
           name="email"
@@ -119,7 +124,7 @@ export function LoginForm() {
         />
 
         <Field>
-          <Button type="submit" disabled={loading}>
+          <Button type="submit" aria-disabled={loading}>
             {loading ? "Iniciando sesión..." : "Iniciar sesión"}
           </Button>
         </Field>

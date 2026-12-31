@@ -647,7 +647,7 @@
       "refersTo": "button-primary",
       "description": "Existing shared action variant.",
       "html": "<button class=\"ds-button-primary\">Ver actividades</button>",
-      "css": ".ds-button-primary{font-family:var(--font-geist-sans,Geist,sans-serif);font-size:14px;font-weight:500;min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:calc(var(--radius) - 2px);background:var(--primary);color:var(--primary-foreground);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-button-primary:hover{background:color-mix(in oklch,var(--primary) 90%,transparent)}.ds-button-primary:focus-visible{outline:3px solid color-mix(in oklch,var(--ring) 50%,transparent);outline-offset:1px;}.ds-button-primary:disabled{opacity:.5;pointer-events:none}@media(min-width:768px){.ds-button-primary{min-height:36px}}"
+      "css": ".ds-button-primary{font-family:var(--font-geist-sans,Geist,sans-serif);font-size:14px;font-weight:500;min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:calc(var(--radius) - 2px);background:var(--primary);color:var(--primary-foreground);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-button-primary:hover{background:color-mix(in oklch,var(--primary) 90%,transparent)}.ds-button-primary:focus-visible{outline:2px solid var(--ring);outline-offset:1px;}.ds-button-primary:disabled{opacity:.5;pointer-events:none}@media(min-width:768px){.ds-button-primary{min-height:36px}}"
     },
     {
       "name": "outline button",
@@ -655,7 +655,7 @@
       "refersTo": "button-outline",
       "description": "Existing shared action variant.",
       "html": "<button class=\"ds-button-outline\">Ver actividades</button>",
-      "css": ".ds-button-outline{font-family:var(--font-geist-sans,Geist,sans-serif);font-size:14px;font-weight:500;min-height:44px;padding:8px 16px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);background:var(--background);color:var(--foreground);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-button-outline:hover{background:var(--accent)}.ds-button-outline:focus-visible{outline:3px solid color-mix(in oklch,var(--ring) 50%,transparent);outline-offset:1px;}.ds-button-outline:disabled{opacity:.5;pointer-events:none}@media(min-width:768px){.ds-button-outline{min-height:36px}}"
+      "css": ".ds-button-outline{font-family:var(--font-geist-sans,Geist,sans-serif);font-size:14px;font-weight:500;min-height:44px;padding:8px 16px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);background:var(--background);color:var(--foreground);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-button-outline:hover{background:var(--accent)}.ds-button-outline:focus-visible{outline:2px solid var(--ring);outline-offset:1px;}.ds-button-outline:disabled{opacity:.5;pointer-events:none}@media(min-width:768px){.ds-button-outline{min-height:36px}}"
     },
     {
       "name": "ghost button",
@@ -663,7 +663,7 @@
       "refersTo": "button-ghost",
       "description": "Existing shared action variant.",
       "html": "<button class=\"ds-button-ghost\">Ver actividades</button>",
-      "css": ".ds-button-ghost{font-family:var(--font-geist-sans,Geist,sans-serif);font-size:14px;font-weight:500;min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:calc(var(--radius) - 2px);background:transparent;color:var(--foreground);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-button-ghost:hover{background:var(--accent)}.ds-button-ghost:focus-visible{outline:3px solid color-mix(in oklch,var(--ring) 50%,transparent);outline-offset:1px;}.ds-button-ghost:disabled{opacity:.5;pointer-events:none}@media(min-width:768px){.ds-button-ghost{min-height:36px}}"
+      "css": ".ds-button-ghost{font-family:var(--font-geist-sans,Geist,sans-serif);font-size:14px;font-weight:500;min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:calc(var(--radius) - 2px);background:transparent;color:var(--foreground);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-button-ghost:hover{background:var(--accent)}.ds-button-ghost:focus-visible{outline:2px solid var(--ring);outline-offset:1px;}.ds-button-ghost:disabled{opacity:.5;pointer-events:none}@media(min-width:768px){.ds-button-ghost{min-height:36px}}"
     },
     {
       "name": "Labelled input",
@@ -671,7 +671,7 @@
       "refersTo": "input",
       "description": "Persistent label and keyboard focus.",
       "html": "<label class=\"ds-field\">Buscar club<input class=\"ds-input\" placeholder=\"Nombre del club…\"></label>",
-      "css": ".ds-field{font-family:var(--font-geist-sans,Geist,sans-serif);font-size:14px;display:grid;gap:6px;color:var(--foreground);font-weight:500}.ds-input{font-family:var(--font-geist-sans,Geist,sans-serif);font-size:14px;height:44px;padding:4px 12px;border:1px solid var(--input);border-radius:calc(var(--radius) - 2px);background:transparent;color:var(--foreground);box-shadow:0 1px 2px 0 rgb(0 0 0 / .05)}.ds-input::placeholder{color:var(--muted-foreground)}.ds-input:focus-visible{border-color:var(--ring);outline:3px solid color-mix(in oklch,var(--ring) 50%,transparent);outline-offset:1px;}@media(min-width:768px){.ds-input{height:36px}}"
+      "css": ".ds-field{font-family:var(--font-geist-sans,Geist,sans-serif);font-size:14px;display:grid;gap:6px;color:var(--foreground);font-weight:500}.ds-input{font-family:var(--font-geist-sans,Geist,sans-serif);font-size:14px;height:44px;padding:4px 12px;border:1px solid var(--input);border-radius:calc(var(--radius) - 2px);background:transparent;color:var(--foreground);box-shadow:0 1px 2px 0 rgb(0 0 0 / .05)}.ds-input::placeholder{color:var(--muted-foreground)}.ds-input:focus-visible{border-color:var(--ring);outline:2px solid var(--ring);outline-offset:1px;}@media(min-width:768px){.ds-input{height:36px}}"
     },
     {
       "name": "Navigation item",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AttendanceSkeleton } from "@/components/loading-skeletons";
@@ -10,6 +11,8 @@ import { getClubsOptions } from "@/services/clubs/get-clubs-options";
 import { getGroupsOptions } from "@/services/groups/get-groups-options";
 import { AttendanceHeader } from "./_components/attendance-header";
 import { AttendanceMonthView } from "./_components/attendance-month-view";
+
+export const metadata: Metadata = { title: "Tomar asistencia" };
 
 export default async function AttendancePage({
   searchParams,
