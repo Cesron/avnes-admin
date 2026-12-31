@@ -41,7 +41,9 @@ export function NavUser() {
     } catch (error) {
       unstable_rethrow(error);
     }
-    toast.error("No se pudo cerrar la sesión. Inténtalo de nuevo.");
+    toast.error("No se pudo cerrar la sesión. Inténtalo de nuevo.", {
+      duration: Number.POSITIVE_INFINITY,
+    });
   }
 
   return (

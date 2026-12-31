@@ -49,7 +49,9 @@ export function ActivityCard({ activity }: ActivityCardProps) {
     } catch (error) {
       unstable_rethrow(error);
     }
-    toast.error("No se pudo cargar la actividad. Inténtalo de nuevo.");
+    toast.error("No se pudo cargar la actividad. Inténtalo de nuevo.", {
+      duration: Number.POSITIVE_INFINITY,
+    });
   };
 
   return (

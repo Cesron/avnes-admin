@@ -268,7 +268,7 @@ Archivo: `_hooks/use-create-[entidad]-form.ts`
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { create[Entidad]Action } from "../_lib/create-[entidad].action";
 import {
   Create[Entidad]FormData,
@@ -286,19 +286,13 @@ export function useCreate[Entidad]Form() {
   });
 
   async function onSubmit(data: Create[Entidad]FormData) {
-    const toastId = toast.loading("Guardando…");
     setLoading(true);
-
-    const { serverError } = await create[Entidad]Action(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Registro agregado", { id: toastId });
+    const saved = await saveWithToast(() => create[Entidad]Action(data), {
+      loading: "Guardando…",
+      success: "Registro agregado",
+    });
     setLoading(false);
+    if (!saved) return;
   }
 
   return { form, onSubmit, loading };
@@ -309,7 +303,8 @@ export function useCreate[Entidad]Form() {
 
 - Usar `react-hook-form` con `zodResolver`
 - Manejar estado de `loading`
-- Mostrar toasts en español (loading, error, success)
+- Guardar con `saveWithToast`: un solo aviso en español, y los errores (también
+  los de red) no desaparecen solos
 - Resetear el formulario después de creación exitosa
 
 #### 4. Crear el Componente de Formulario
@@ -360,7 +355,7 @@ export function Create[Entidad]Form() {
         />
 
         <Field>
-          <Button type="submit" disabled={loading}>
+          <Button type="submit" aria-disabled={loading}>
             {loading ? "Guardando…" : "Agregar [entidad]"}
           </Button>
         </Field>
@@ -377,7 +372,7 @@ export function Create[Entidad]Form() {
 - Incluir validación visual con `data-invalid`
 - Mostrar errores con `FieldError`
 - IDs descriptivos para accesibilidad
-- Deshabilitar botón durante loading
+- Usar `aria-disabled` durante loading: el botón ignora los clics y conserva el foco
 
 #### 5. Integrar en el Header con Dialog
 
@@ -555,7 +550,7 @@ Archivo: `_hooks/use-edit-[entidad]-form.ts`
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { saveWithToast } from "@/lib/save-with-toast";
 import { useEdit[Entidad] } from "../_context/edit-[entidad]-context";
 import { edit[Entidad]Action } from "../_lib/edit-[entidad].action";
 import {
@@ -587,19 +582,13 @@ export function useEdit[Entidad]Form() {
   }, [[entidad]ToEdit, form]);
 
   async function onSubmit(data: Edit[Entidad]FormData) {
-    const toastId = toast.loading("Actualizando...");
     setLoading(true);
-
-    const { serverError } = await edit[Entidad]Action(data);
-
-    if (serverError) {
-      toast.error(serverError, { id: toastId });
-      setLoading(false);
-      return;
-    }
-
-    toast.success("Registro actualizado", { id: toastId });
+    const saved = await saveWithToast(() => edit[Entidad]Action(data), {
+      loading: "Guardando…",
+      success: "Registro actualizado",
+    });
     setLoading(false);
+    if (!saved) return;
     closeEditDialog();
   }
 
@@ -680,7 +669,7 @@ export function Edit[Entidad]Form() {
             />
 
             <Field>
-              <Button type="submit" disabled={loading}>
+              <Button type="submit" aria-disabled={loading}>
                 {loading ? "Guardando…" : "Guardar cambios"}
               </Button>
             </Field>
