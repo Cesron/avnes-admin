@@ -89,14 +89,14 @@ export function OccurrenceHeader({
         </h1>
         <p className="text-muted-foreground">{capitalizedDate}</p>
         <p className="text-sm text-muted-foreground tabular-nums">
-          {occurrence.start_datetime.slice(11)} –{" "}
-          {occurrence.end_datetime.slice(11)}
+          {occurrence.start_datetime.slice(11, 16)} –{" "}
+          {occurrence.end_datetime.slice(11, 16)}
         </p>
         <div className="flex flex-wrap gap-2 mt-2">
           {visibleGroups.map((group) => (
             <span
               key={group.id}
-              className="inline-flex items-center rounded-full bg-blue-subtle px-2.5 py-0.5 text-xs font-medium text-blue-subtle-foreground"
+              className="inline-flex max-w-full items-center rounded-full wrap-anywhere bg-blue-subtle px-2.5 py-0.5 text-xs font-medium text-blue-subtle-foreground"
             >
               {group.name} ({group.club_name})
             </span>

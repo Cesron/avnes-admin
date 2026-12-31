@@ -22,7 +22,7 @@ export function CalendarDayCell({
   return (
     <div
       className={cn(
-        "min-h-[88px] sm:min-h-[120px] rounded-md sm:rounded-lg border p-1 sm:p-2 transition-colors overflow-hidden",
+        "@container min-h-[88px] sm:min-h-[120px] rounded-md sm:rounded-lg border p-1 sm:p-2 transition-colors overflow-hidden",
         !isCurrentMonth
           ? "bg-muted/30"
           : isToday
@@ -30,10 +30,10 @@ export function CalendarDayCell({
             : "bg-card",
       )}
     >
-      <div className="mb-0.5 sm:mb-1 flex items-center gap-1">
+      <div className="mb-0.5 sm:mb-1 flex flex-wrap items-center gap-1">
         <span
           className={cn(
-            "inline-flex size-5 sm:size-7 items-center justify-center rounded-full text-xs sm:text-sm font-medium tabular-nums",
+            "inline-flex size-5 sm:size-7 shrink-0 items-center justify-center rounded-full text-xs sm:text-sm font-medium tabular-nums",
             isToday
               ? "bg-primary text-primary-foreground"
               : isCurrentMonth

@@ -30,12 +30,12 @@ export function AttendanceBars({ data }: AttendanceBarsProps) {
         return (
           <div
             key={bar.dayLabel}
-            className="flex flex-1 flex-col items-center gap-1.5"
+            className="flex h-full min-w-0 flex-1 flex-col items-center gap-1.5"
           >
             <div className="text-xs font-medium text-muted-foreground tabular-nums">
               {bar.hasData ? `${bar.percentage}%` : "—"}
             </div>
-            <div className="relative flex h-full w-full items-end">
+            <div className="flex min-h-0 w-full flex-1 items-end">
               <div
                 className={cn("w-full rounded-t-md", colorClass)}
                 style={{ height: `${heightPct}%` }}

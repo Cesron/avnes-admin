@@ -159,8 +159,11 @@ export async function AdminDashboard({
           <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           <p className="text-sm">
             <strong className="font-semibold">Registro incompleto.</strong> Los
-            porcentajes pueden cambiar al completar los {s.pending} pendientes.
-            Un registro pendiente no es una ausencia.
+            porcentajes pueden cambiar al completar{" "}
+            {s.pending === 1
+              ? "el registro pendiente"
+              : `los ${s.pending} pendientes`}
+            . Un registro pendiente no es una ausencia.
           </p>
         </div>
       ) : null}

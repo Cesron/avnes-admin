@@ -50,10 +50,13 @@ export function GroupsListDialog({
           </p>
         ) : (
           <div className="scrollbar-subtle scrollbar-stable max-h-[60vh] overflow-y-auto overscroll-y-contain pr-1">
-            <ul className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-2 *:min-w-0">
               {groups.map((group) => (
                 <li key={group.id}>
-                  <Badge variant="secondary" className="font-normal">
+                  <Badge
+                    variant="secondary"
+                    className="font-normal whitespace-normal wrap-anywhere"
+                  >
                     {group.name}
                   </Badge>
                 </li>

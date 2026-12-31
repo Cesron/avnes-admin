@@ -16,7 +16,8 @@ export function AttendanceStatsCards({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold">Registro de asistencia</h2>
         <output className="text-sm tabular-nums">
-          {recorded} de {total} registrados · {pending} pendientes
+          {recorded} de {total} registrados · {pending}{" "}
+          {pending === 1 ? "pendiente" : "pendientes"}
         </output>
       </div>
       <progress

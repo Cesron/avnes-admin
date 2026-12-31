@@ -29,7 +29,7 @@ export function MentorChildrenList({ items }: MentorChildrenListProps) {
     return (
       <div className="flex flex-col items-center justify-center gap-2 px-5 pb-8 pt-2 text-center text-sm text-muted-foreground">
         <UsersIcon className="size-8 opacity-50" />
-        <p>No tienes niños asignados</p>
+        <p>No tienes niños asignados. La administración asigna los grupos.</p>
       </div>
     );
   }
@@ -49,8 +49,10 @@ export function MentorChildrenList({ items }: MentorChildrenListProps) {
               </AvatarFallback>
             </Avatar>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{child.child_name}</p>
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="text-sm font-medium wrap-anywhere">
+                {child.child_name}
+              </p>
+              <p className="text-xs text-muted-foreground wrap-anywhere">
                 {child.group_name}
               </p>
             </div>

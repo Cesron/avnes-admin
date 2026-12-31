@@ -7,12 +7,7 @@ import {
 } from "@/components/ui/tooltip";
 import type { WeekOccurrence } from "@/types/attendance";
 import { getClubDotColor } from "@/utils/club-colors";
-import {
-  BlocksIcon,
-  ClipboardCheckIcon,
-  ClockIcon,
-  UsersIcon,
-} from "lucide-react";
+import { ClipboardCheckIcon, ClockIcon, UsersIcon } from "lucide-react";
 import Link from "next/link";
 
 interface OccurrenceCardProps {
@@ -96,7 +91,7 @@ export function OccurrenceCard({
 
           {/* Content */}
           <div className="min-w-0 flex-1 space-y-1.5">
-            <h3 className="text-sm font-semibold leading-tight truncate">
+            <h3 className="text-sm font-semibold leading-snug wrap-anywhere">
               {occurrence.activity_name}
             </h3>
 
@@ -131,46 +126,47 @@ export function OccurrenceCard({
     );
   }
 
-  // Default (calendar grid) variant - keep compact
+  // Calendar grid: a narrow day cell keeps the time and the name; the rest
+  // appears once the cell itself has room for it.
   return (
     <Link
       href={`/attendance/${occurrence.occurrence_id}`}
-      className="block rounded-md border p-2 sm:p-2.5 transition-colors hover:bg-accent/50"
+      className="block rounded-md border p-1 transition-colors hover:bg-accent/50 @[7rem]:p-2.5"
     >
       <div className="space-y-1">
-        <h3 className="text-xs sm:text-sm font-semibold leading-tight line-clamp-2">
+        <h3 className="line-clamp-3 text-xs font-semibold leading-snug hyphens-auto break-words @[7rem]:line-clamp-2 @[7rem]:text-sm">
           {occurrence.activity_name}
         </h3>
 
-        <div className="flex items-center gap-1 text-xs text-muted-foreground">
-          <ClockIcon className="size-3 shrink-0" />
-          <span className="tabular-nums truncate">
-            {startTime} – {endTime}
+        <div className="flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
+          <span className="whitespace-nowrap">
+            {startTime}
+            <span className="hidden @[7rem]:inline"> – {endTime}</span>
           </span>
         </div>
 
-        <div className="hidden sm:flex items-center gap-1 text-xs text-muted-foreground min-w-0">
+        <div className="hidden min-w-0 items-center gap-1 text-xs text-muted-foreground @[7rem]:flex">
           <UsersIcon className="size-3 shrink-0" />
-          <span className="truncate min-w-0 flex-1">
+          <span className="min-w-0 flex-1 truncate">
             <GroupNamesDisplay groupNames={occurrence.group_names} />
           </span>
         </div>
 
-        <div className="hidden md:flex items-center gap-1 text-xs text-muted-foreground min-w-0">
-          <BlocksIcon className="size-3 shrink-0" />
+        <div className="hidden min-w-0 items-center gap-1 text-xs text-muted-foreground @[7rem]:flex">
           <span
-            className={`size-2 rounded-full shrink-0 ${getClubDotColor(occurrence.club_names)}`}
+            className={`size-2 shrink-0 rounded-full ${getClubDotColor(occurrence.club_names)}`}
           />
-          <span className="truncate min-w-0 flex-1">
+          <span className="min-w-0 flex-1 truncate">
             {occurrence.club_names}
           </span>
         </div>
 
         {hasAttendance && (
           <div className="flex items-center gap-1 text-xs text-green-subtle-foreground">
-            <ClipboardCheckIcon className="size-3" />
+            <ClipboardCheckIcon className="size-3 shrink-0" />
             <span className="tabular-nums">
-              Asist. ({occurrence.attendance_count})
+              <span className="sr-only">Asistencia: </span>
+              {occurrence.attendance_count}
             </span>
           </div>
         )}

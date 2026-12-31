@@ -160,27 +160,27 @@ export function AttendanceComparison({
                 <h3 className="font-semibold break-words">
                   {view === "clubs" ? (
                     <Link
-                      className="inline-flex max-w-full items-center gap-2 rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                      className="rounded-sm wrap-anywhere underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
                       href={
                         "/dashboard?" +
                         periodQuery(periodView, periodStart, row.id)
                       }
                     >
-                      {row.name}
+                      {row.name}{" "}
                       <ArrowUpRightIcon
                         aria-hidden="true"
-                        className="size-3.5 shrink-0 text-muted-foreground"
+                        className="inline size-3.5 align-baseline text-muted-foreground"
                       />
                     </Link>
                   ) : (
                     <Link
-                      className="inline-flex max-w-full items-center gap-2 rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                      className="rounded-sm wrap-anywhere underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
                       href={`/groups/${row.id}?${periodQuery(periodView, periodStart)}`}
                     >
-                      {row.name}
+                      {row.name}{" "}
                       <ArrowUpRightIcon
                         aria-hidden="true"
-                        className="size-3.5 shrink-0 text-muted-foreground"
+                        className="inline size-3.5 align-baseline text-muted-foreground"
                       />
                     </Link>
                   )}
@@ -255,7 +255,7 @@ export function AttendanceComparison({
                   )}
                 >
                   {row.pending
-                    ? `${row.pending} pendientes`
+                    ? `${row.pending} ${row.pending === 1 ? "pendiente" : "pendientes"}`
                     : row.expected
                       ? "Registro completo"
                       : "Sin actividad"}
@@ -264,7 +264,7 @@ export function AttendanceComparison({
             </div>
             {row.expected > 0 && (
               <details className="mt-3 text-sm">
-                <summary className="w-fit cursor-pointer rounded-sm py-1 text-muted-foreground underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
+                <summary className="w-fit cursor-pointer rounded-sm py-1 wrap-anywhere text-muted-foreground underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
                   Ver registros de {row.name}
                 </summary>
                 <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-2 tabular-nums">
