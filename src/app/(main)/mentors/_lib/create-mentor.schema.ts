@@ -14,8 +14,8 @@ export const createMentorSchema = z.object({
     .or(z.literal("")),
   email: z
     .string()
-    .max(100, "El email no puede exceder los 100 caracteres")
-    .email("Formato de email inválido")
+    .max(100, "El correo no puede exceder los 100 caracteres")
+    .email("Escribe un correo válido, por ejemplo nombre@ejemplo.com")
     .trim()
     .optional()
     .or(z.literal("")),

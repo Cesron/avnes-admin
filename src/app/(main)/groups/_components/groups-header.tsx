@@ -26,14 +26,14 @@ export async function GroupsHeader() {
         <DialogTrigger asChild>
           <Button>
             <PlusCircleIcon />
-            Agregar Grupo
+            Agregar grupo
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Crear Nuevo Grupo</DialogTitle>
+            <DialogTitle>Agregar grupo</DialogTitle>
             <DialogDescription>
-              Ingresa los datos del nuevo grupo. Debes seleccionar un club y una
+              Ingresa los datos del nuevo grupo. Selecciona un club y una
               mentora.
             </DialogDescription>
           </DialogHeader>

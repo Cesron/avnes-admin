@@ -27,8 +27,10 @@ export function EditMentorForm() {
     <Dialog open={isOpen} onOpenChange={closeEditDialog}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Editar Mentor</DialogTitle>
-          <DialogDescription>Modifica los datos del mentor.</DialogDescription>
+          <DialogTitle>Editar mentora</DialogTitle>
+          <DialogDescription>
+            Modifica los datos de la mentora.
+          </DialogDescription>
         </DialogHeader>
 
         <form
@@ -43,13 +45,13 @@ export function EditMentorForm() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-mentor-name">
-                    Nombre Completo
+                    Nombre completo
                   </FieldLabel>
                   <Input
                     {...field}
                     id="form-edit-mentor-name"
                     aria-invalid={fieldState.invalid}
-                    placeholder="Ej: Juan Pérez"
+                    placeholder="Ej: Ana Pérez"
                     autoComplete="off"
                   />
 
@@ -73,7 +75,7 @@ export function EditMentorForm() {
                     type="tel"
                     id="form-edit-mentor-phone"
                     aria-invalid={fieldState.invalid}
-                    placeholder="Ej: +502 1234-5678"
+                    placeholder="Ej: +503 7000-1234"
                     autoComplete="off"
                   />
 
@@ -90,14 +92,14 @@ export function EditMentorForm() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-mentor-email">
-                    Email (opcional)
+                    Correo electrónico (opcional)
                   </FieldLabel>
                   <Input
                     {...field}
                     type="email"
                     id="form-edit-mentor-email"
                     aria-invalid={fieldState.invalid}
-                    placeholder="Ej: mentor@ejemplo.com"
+                    placeholder="Ej: mentora@ejemplo.com"
                     autoComplete="off"
                   />
 
@@ -110,7 +112,7 @@ export function EditMentorForm() {
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Actualizando..." : "Actualizar Mentor"}
+                {loading ? "Guardando..." : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

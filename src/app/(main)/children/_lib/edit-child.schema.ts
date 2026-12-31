@@ -19,13 +19,13 @@ export const editChildSchema = z
       .trim(),
     gender: z
       .string()
-      .min(1, "Debes seleccionar el sexo")
+      .min(1, "Selecciona el sexo")
       .refine((val) => val === "M" || val === "F", {
         message: "El sexo debe ser Masculino o Femenino",
       }),
     birthDate: z
       .string()
-      .min(1, "La fecha de nacimiento es obligatoria")
+      .min(1, "Ingresa la fecha de nacimiento")
       .refine(
         (date) => {
           const birthDate = new Date(date);
@@ -36,12 +36,12 @@ export const editChildSchema = z
       ),
     pamphletUrl: z
       .string()
-      .url("Debe ser una URL válida")
+      .url("Pega el enlace completo, por ejemplo https://ejemplo.com")
       .optional()
       .or(z.literal("")),
     childPhotoUrl: z
       .string()
-      .url("Debe ser una URL válida")
+      .url("Pega el enlace completo, por ejemplo https://ejemplo.com")
       .optional()
       .or(z.literal("")),
   })

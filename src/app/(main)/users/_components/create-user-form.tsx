@@ -5,6 +5,7 @@ import { SearchableSelect } from "@/components/searchable-select";
 import { Button } from "@/components/ui/button";
 import {
   Field,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -50,7 +51,7 @@ export function CreateUserForm({
               <FieldLabel htmlFor="form-create-user-name">Nombre</FieldLabel>
               <Input
                 id="form-create-user-name"
-                placeholder="Nombre completo"
+                placeholder="Ej: Ana Pérez"
                 aria-invalid={fieldState.invalid}
                 {...field}
               />
@@ -64,7 +65,9 @@ export function CreateUserForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-create-user-email">Email</FieldLabel>
+              <FieldLabel htmlFor="form-create-user-email">
+                Correo electrónico
+              </FieldLabel>
               <Input
                 id="form-create-user-email"
                 type="email"
@@ -89,10 +92,13 @@ export function CreateUserForm({
                 id="form-create-user-password"
                 type="password"
                 autoComplete="new-password"
-                placeholder="Mínimo 8 caracteres"
                 aria-invalid={fieldState.invalid}
+                aria-describedby="form-create-user-password-hint"
                 {...field}
               />
+              <FieldDescription id="form-create-user-password-hint">
+                Mínimo 8 caracteres.
+              </FieldDescription>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
@@ -165,7 +171,7 @@ export function CreateUserForm({
 
       <div className="mt-6 flex justify-end gap-3">
         <Button type="submit" aria-disabled={loading}>
-          {loading ? "Creando..." : "Crear Usuario"}
+          {loading ? "Guardando..." : "Agregar usuario"}
         </Button>
       </div>
     </form>

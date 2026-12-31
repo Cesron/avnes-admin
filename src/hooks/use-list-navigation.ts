@@ -43,6 +43,18 @@ export function useListNavigation() {
       else router.push(url, { scroll: false });
     });
   }
+  function clearFilters() {
+    draft.current = "";
+    dirty.current = false;
+    setSearch("");
+    navigate({
+      search: null,
+      clubId: null,
+      groupId: null,
+      universityId: null,
+      status: null,
+    });
+  }
   function changeSearch(value: string) {
     draft.current = value;
     dirty.current = value.trim() !== urlSearch;
@@ -56,6 +68,7 @@ export function useListNavigation() {
   return {
     search,
     changeSearch,
+    clearFilters,
     navigate,
     params,
     isPending,

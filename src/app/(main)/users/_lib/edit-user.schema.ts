@@ -19,7 +19,7 @@ export const editUserSchema = z
       return true;
     },
     {
-      message: "Debes seleccionar una mentora para este rol",
+      message: "Selecciona la mentora vinculada a este usuario",
       path: ["mentorId"],
     },
   );

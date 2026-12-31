@@ -87,6 +87,7 @@ export function GroupChildrenList({
         <ChildrenCardsGrid
           childList={childrenPage.items}
           isFiltered={!!navigation.search.trim()}
+          onClearFilters={navigation.clearFilters}
         />
       )}
       {total > 0 ? (

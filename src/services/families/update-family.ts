@@ -51,7 +51,7 @@ export async function updateFamily(
   if (user.role === "mentor") {
     if (penpalCode !== family.rows[0].penpal_code) {
       throw CustomError.forbidden(
-        "No tienes permisos para cambiar el código penpal.",
+        "No tienes permisos para cambiar el código Penpal.",
       );
     }
   } else {
@@ -61,7 +61,7 @@ export async function updateFamily(
     );
     if (existingFamily.rows.length > 0) {
       throw CustomError.badRequest(
-        `Ya existe otra familia con el código penpal "${penpalCode}"`,
+        `Ya existe otra familia con el código Penpal "${penpalCode}"`,
       );
     }
   }

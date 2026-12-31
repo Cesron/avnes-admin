@@ -28,7 +28,7 @@ export function useCreateFamilyForm({
   });
 
   async function onSubmit(data: CreateFamilyFormData) {
-    const toastId = toast.loading("Creando familia...");
+    const toastId = toast.loading("Guardando familia...");
     setLoading(true);
 
     const { serverError } = await createFamilyAction(data);
@@ -39,7 +39,7 @@ export function useCreateFamilyForm({
       return;
     }
 
-    toast.success("Familia creada exitosamente", { id: toastId });
+    toast.success("Familia agregada", { id: toastId });
     setLoading(false);
     form.reset({
       penpalCode: suggestedPenpalCode,

@@ -1,12 +1,14 @@
 "use client";
 
-import { UsersIcon } from "lucide-react";
+import { ArrowRightIcon, UsersIcon } from "lucide-react";
+import Link from "next/link";
 import { EditButton } from "@/components/edit-button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardAction,
-  CardContent,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -62,12 +64,17 @@ export function ClubCard({ club }: ClubCardProps) {
         </CardAction>
       </CardHeader>
 
-      <CardContent>
-        <p className="text-xs text-muted-foreground">
-          Gestiona los grupos y niños asignados a este club desde la sección
-          correspondiente.
-        </p>
-      </CardContent>
+      <CardFooter>
+        <Button asChild variant="outline" className="w-full justify-between">
+          <Link
+            href={`/children?clubId=${club.id}`}
+            aria-label={`Ver niños del club ${club.name}`}
+          >
+            Ver niños del club
+            <ArrowRightIcon aria-hidden="true" className="size-4" />
+          </Link>
+        </Button>
+      </CardFooter>
     </Card>
   );
 }

@@ -21,14 +21,14 @@ export function MentorsHeader() {
         <DialogTrigger asChild>
           <Button>
             <PlusCircleIcon />
-            Agregar Mentora
+            Agregar mentora
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Crear Nueva Mentora</DialogTitle>
+            <DialogTitle>Agregar mentora</DialogTitle>
             <DialogDescription>
-              Ingresa los datos de la nueva mentora. El teléfono y email son
+              Ingresa los datos de la nueva mentora. El teléfono y el correo son
               opcionales pero deben ser únicos.
             </DialogDescription>
           </DialogHeader>

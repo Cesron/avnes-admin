@@ -32,7 +32,7 @@ export function EditFamilyForm({
     <Dialog open={isOpen} onOpenChange={closeEditDialog}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Editar Familia</DialogTitle>
+          <DialogTitle>Editar familia</DialogTitle>
           <DialogDescription>
             Modifica los datos de la familia.
           </DialogDescription>
@@ -71,7 +71,7 @@ export function EditFamilyForm({
                       className="text-sm text-muted-foreground"
                     >
                       Solo administradores y coordinadores pueden cambiar el
-                      código penpal.
+                      código Penpal.
                     </p>
                   ) : null}
 
@@ -88,7 +88,7 @@ export function EditFamilyForm({
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-family-biography-url">
-                    URL de Biografía Familiar (opcional)
+                    URL de la biografía familiar (opcional)
                   </FieldLabel>
                   <Input
                     {...field}
@@ -112,7 +112,7 @@ export function EditFamilyForm({
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-family-photo-url">
-                    URL de Foto Familiar (opcional)
+                    URL de la foto familiar (opcional)
                   </FieldLabel>
                   <Input
                     {...field}
@@ -155,7 +155,7 @@ export function EditFamilyForm({
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Actualizando..." : "Actualizar Familia"}
+                {loading ? "Guardando..." : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

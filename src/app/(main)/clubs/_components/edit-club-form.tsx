@@ -27,7 +27,7 @@ export function EditClubForm() {
     <Dialog open={isOpen} onOpenChange={closeEditDialog}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Editar Club</DialogTitle>
+          <DialogTitle>Editar club</DialogTitle>
           <DialogDescription>
             Modifica el nombre del club. El nombre debe ser único.
           </DialogDescription>
@@ -45,7 +45,7 @@ export function EditClubForm() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-club-name">
-                    Nombre del Club
+                    Nombre del club
                   </FieldLabel>
                   <Input
                     {...field}
@@ -64,7 +64,7 @@ export function EditClubForm() {
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Actualizando..." : "Actualizar Club"}
+                {loading ? "Guardando..." : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

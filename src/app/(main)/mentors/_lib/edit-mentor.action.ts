@@ -23,7 +23,7 @@ export const editMentorAction = actionClient
     );
 
     if (mentorExists.rows.length === 0) {
-      throw CustomError.notFound("El mentor no existe");
+      throw CustomError.notFound("La mentora no existe");
     }
 
     // Verificar si el teléfono ya existe en otro mentor (si se proporciona)
@@ -35,7 +35,7 @@ export const editMentorAction = actionClient
 
       if (existingPhone.rows.length > 0) {
         throw CustomError.badRequest(
-          `El teléfono ya está registrado para el mentor "${existingPhone.rows[0].name}"`,
+          `El teléfono ya está registrado para la mentora "${existingPhone.rows[0].name}"`,
         );
       }
     }
@@ -49,7 +49,7 @@ export const editMentorAction = actionClient
 
       if (existingEmail.rows.length > 0) {
         throw CustomError.badRequest(
-          `El email ya está registrado para el mentor "${existingEmail.rows[0].name}"`,
+          `El correo ya está registrado para la mentora "${existingEmail.rows[0].name}"`,
         );
       }
     }

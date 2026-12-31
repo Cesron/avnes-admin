@@ -286,7 +286,7 @@ export function useCreate[Entidad]Form() {
   });
 
   async function onSubmit(data: Create[Entidad]FormData) {
-    const toastId = toast.loading("Creando...");
+    const toastId = toast.loading("Guardando…");
     setLoading(true);
 
     const { serverError } = await create[Entidad]Action(data);
@@ -297,7 +297,7 @@ export function useCreate[Entidad]Form() {
       return;
     }
 
-    toast.success("Registro creado exitosamente", { id: toastId });
+    toast.success("Registro agregado", { id: toastId });
     setLoading(false);
   }
 
@@ -361,7 +361,7 @@ export function Create[Entidad]Form() {
 
         <Field>
           <Button type="submit" disabled={loading}>
-            {loading ? "Creando..." : "Crear"}
+            {loading ? "Guardando…" : "Agregar [entidad]"}
           </Button>
         </Field>
       </FieldGroup>
@@ -405,12 +405,12 @@ export function [Modulo]Header() {
         <DialogTrigger asChild>
           <Button>
             <PlusCircleIcon />
-            Agregar [Entidad]
+            Agregar [entidad]
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Crear Nueva [Entidad]</DialogTitle>
+            <DialogTitle>Agregar [entidad]</DialogTitle>
             <DialogDescription>
               Ingresa los datos de la nueva [entidad].
             </DialogDescription>
@@ -598,7 +598,7 @@ export function useEdit[Entidad]Form() {
       return;
     }
 
-    toast.success("Registro actualizado exitosamente", { id: toastId });
+    toast.success("Registro actualizado", { id: toastId });
     setLoading(false);
     closeEditDialog();
   }
@@ -681,7 +681,7 @@ export function Edit[Entidad]Form() {
 
             <Field>
               <Button type="submit" disabled={loading}>
-                {loading ? "Actualizando..." : "Actualizar"}
+                {loading ? "Guardando…" : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

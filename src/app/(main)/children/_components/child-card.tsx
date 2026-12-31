@@ -136,7 +136,7 @@ export function ChildCard({
             </dd>
             {child.penpal_code && (
               <>
-                <dt className="text-muted-foreground">Código familiar</dt>
+                <dt className="text-muted-foreground">Código Penpal</dt>
                 <dd className="font-medium tabular-nums break-all">
                   {child.penpal_code}
                 </dd>

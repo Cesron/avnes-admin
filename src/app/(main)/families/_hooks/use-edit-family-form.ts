@@ -38,7 +38,7 @@ export function useEditFamilyForm() {
   }, [familyToEdit, form]);
 
   async function onSubmit(data: EditFamilyFormData) {
-    const toastId = toast.loading("Actualizando familia...");
+    const toastId = toast.loading("Guardando familia...");
     setLoading(true);
 
     try {
@@ -58,7 +58,7 @@ export function useEditFamilyForm() {
         return;
       }
 
-      toast.success("Familia actualizada exitosamente", { id: toastId });
+      toast.success("Familia actualizada", { id: toastId });
       closeEditDialog();
     } catch {
       toast.error("No se pudieron guardar los cambios. Inténtalo de nuevo.", {

@@ -26,12 +26,12 @@ export function ChildrenHeader({ familiesOptions }: ChildrenHeaderProps) {
         <DialogTrigger asChild>
           <Button>
             <PlusCircleIcon />
-            Agregar Niño
+            Agregar niño
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Crear Nuevo Niño/Niña</DialogTitle>
+            <DialogTitle>Agregar niño o niña</DialogTitle>
             <DialogDescription>
               Ingresa los datos del nuevo niño o niña.
             </DialogDescription>

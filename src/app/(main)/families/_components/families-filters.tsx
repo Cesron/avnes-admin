@@ -25,7 +25,7 @@ export function FamiliesFilters({
           <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <Input
             id="families-search"
-            placeholder="Buscar por código penpal o nombre de niño..."
+            placeholder="Código Penpal o nombre del niño"
             value={searchValue}
             onChange={(e) => onSearchChange(e.target.value)}
             className="pl-9"

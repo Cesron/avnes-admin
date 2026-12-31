@@ -21,12 +21,12 @@ export function ClubsHeader() {
         <DialogTrigger asChild>
           <Button>
             <PlusCircleIcon />
-            Agregar Club
+            Agregar club
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Crear Nuevo Club</DialogTitle>
+            <DialogTitle>Agregar club</DialogTitle>
             <DialogDescription>
               Ingresa el nombre del nuevo club. El nombre debe ser único.
             </DialogDescription>

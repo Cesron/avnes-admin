@@ -27,7 +27,7 @@ export function CreateClubForm() {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="form-create-club-name">
-                Nombre del Club
+                Nombre del club
               </FieldLabel>
               <Input
                 {...field}
@@ -44,7 +44,7 @@ export function CreateClubForm() {
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Creando..." : "Crear Club"}
+            {loading ? "Guardando..." : "Agregar club"}
           </Button>
         </Field>
       </FieldGroup>

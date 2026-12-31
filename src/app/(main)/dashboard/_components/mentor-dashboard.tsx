@@ -56,7 +56,11 @@ export async function MentorDashboard({ groupIds }: MentorDashboardProps) {
         />
         <KpiCard
           title="Asistencia del mes"
-          value={`${overview.attendancePct}%`}
+          value={
+            overview.attendanceTotal > 0
+              ? `${overview.attendancePct}%`
+              : "Sin datos"
+          }
           description={
             overview.attendanceTotal > 0
               ? `${overview.attendanceAttended} de ${overview.attendanceTotal} marcados`

@@ -7,7 +7,7 @@ export const actionClient = createSafeActionClient({
       return e.message;
     }
 
-    return "Ha ocurrido un error inesperado. Por favor, inténtalo de nuevo más tarde.";
+    return "No se pudo completar la acción. Inténtalo de nuevo en unos minutos.";
   },
   throwValidationErrors: false,
 });

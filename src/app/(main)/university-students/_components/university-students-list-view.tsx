@@ -4,6 +4,7 @@ import { GraduationCapIcon, SearchXIcon } from "lucide-react";
 import { EmptyList } from "@/components/empty-list";
 import { ListPagination } from "@/components/list-pagination";
 import { CardsSkeleton } from "@/components/loading-skeletons";
+import { Button } from "@/components/ui/button";
 import { useListNavigation } from "@/hooks/use-list-navigation";
 import type { PageResult } from "@/lib/pagination";
 import type { UniversityStudentRecord } from "@/services/university-students/student-record";
@@ -54,8 +55,16 @@ export function UniversityStudentsListView({
           ))}
         </ul>
       ) : isFiltered ? (
-        <EmptyList icon={SearchXIcon} title="No se encontraron universitarios">
-          Ningún registro coincide con los filtros. Prueba con otra búsqueda.
+        <EmptyList
+          icon={SearchXIcon}
+          title="No se encontraron universitarios"
+          action={
+            <Button variant="outline" onClick={navigation.clearFilters}>
+              Limpiar filtros
+            </Button>
+          }
+        >
+          Ningún universitario coincide con la búsqueda y los filtros.
         </EmptyList>
       ) : (
         <EmptyList

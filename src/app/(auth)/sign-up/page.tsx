@@ -25,14 +25,16 @@ export default function SignUpPage() {
     });
 
     if (error) {
-      setMessage("Error: " + error.message);
+      setMessage(
+        "No se pudo crear la cuenta. Revisa los datos e inténtalo de nuevo.",
+      );
     } else {
-      setMessage("Registro exitoso!");
+      setMessage("Cuenta creada.");
     }
   };
 
   return (
-    <RecoveryPage title="Registro">
+    <RecoveryPage title="Crear cuenta">
       <form className="space-y-4" onSubmit={handleSignUp}>
         <Field className="gap-2">
           <FieldLabel htmlFor="sign-up-name">Nombre</FieldLabel>
@@ -69,7 +71,7 @@ export default function SignUpPage() {
         </Field>
         <output className="block text-sm empty:hidden">{message}</output>
         <Button type="submit" className="w-full">
-          Registrar
+          Crear cuenta
         </Button>
       </form>
     </RecoveryPage>

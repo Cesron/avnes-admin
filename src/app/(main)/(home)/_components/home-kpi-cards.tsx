@@ -34,7 +34,11 @@ export async function HomeKpiCards() {
       />
       <KpiCard
         label="Asistencia del mes"
-        value={`${overview.attendancePct}%`}
+        value={
+          overview.attendanceTotal > 0
+            ? `${overview.attendancePct}%`
+            : "Sin datos"
+        }
         description={
           overview.attendanceTotal > 0
             ? `${overview.attendanceAttended} de ${overview.attendanceTotal} marcados`
@@ -42,7 +46,9 @@ export async function HomeKpiCards() {
         }
         icon={CalendarCheckIcon}
         tone="green"
-        progress={overview.attendancePct}
+        progress={
+          overview.attendanceTotal > 0 ? overview.attendancePct : undefined
+        }
         index={2}
       />
     </div>

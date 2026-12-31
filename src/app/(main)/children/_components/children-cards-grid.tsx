@@ -1,6 +1,8 @@
 "use client";
 
 import { BabyIcon, SearchXIcon } from "lucide-react";
+import { EmptyList } from "@/components/empty-list";
+import { Button } from "@/components/ui/button";
 import type { ChildWithFamily } from "@/services/children/get-children";
 import { ChildCard } from "./child-card";
 
@@ -12,40 +14,34 @@ interface ChildrenCardsGridProps {
    * instead of "no children registered yet".
    */
   isFiltered?: boolean;
+  onClearFilters?: () => void;
 }
 
 export function ChildrenCardsGrid({
   childList,
   isMentor = false,
   isFiltered = false,
+  onClearFilters,
 }: ChildrenCardsGridProps) {
   if (childList.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center py-16 text-center rounded-xl border border-dashed bg-muted/30">
-        {isFiltered ? (
-          <>
-            <SearchXIcon className="size-12 text-muted-foreground/50 mb-3" />
-            <h3 className="text-base font-medium text-muted-foreground">
-              No se encontraron niños
-            </h3>
-            <p className="text-sm text-muted-foreground/80 mt-1 max-w-sm">
-              No hay resultados que coincidan con los filtros aplicados. Intenta
-              ajustar la búsqueda.
-            </p>
-          </>
-        ) : (
-          <>
-            <BabyIcon className="size-12 text-muted-foreground/50 mb-3" />
-            <h3 className="text-base font-medium text-muted-foreground">
-              No hay niños registrados
-            </h3>
-            <p className="text-sm text-muted-foreground/80 mt-1 max-w-sm">
-              Comienza agregando un nuevo niño o niña usando el botón
-              &ldquo;Agregar Niño&rdquo; en la parte superior.
-            </p>
-          </>
-        )}
-      </div>
+    return isFiltered ? (
+      <EmptyList
+        icon={SearchXIcon}
+        title="No se encontraron niños"
+        action={
+          onClearFilters && (
+            <Button variant="outline" onClick={onClearFilters}>
+              Limpiar filtros
+            </Button>
+          )
+        }
+      >
+        Ningún niño coincide con la búsqueda y los filtros.
+      </EmptyList>
+    ) : (
+      <EmptyList icon={BabyIcon} title="No hay niños registrados">
+        Agrega el primero con el botón de la parte superior.
+      </EmptyList>
     );
   }
 

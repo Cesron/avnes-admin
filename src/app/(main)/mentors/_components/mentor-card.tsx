@@ -88,7 +88,7 @@ export function MentorCard({ mentor }: MentorCardProps) {
           </div>
         ) : (
           <p className="text-xs text-muted-foreground italic">
-            Sin email registrado
+            Sin correo registrado
           </p>
         )}
       </CardContent>

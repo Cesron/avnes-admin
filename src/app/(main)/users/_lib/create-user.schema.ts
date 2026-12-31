@@ -7,7 +7,9 @@ export const createUserSchema = z
       .min(3, "El nombre debe tener al menos 3 caracteres")
       .max(100, "El nombre no puede exceder los 100 caracteres")
       .trim(),
-    email: z.string().email("Ingresa un email válido"),
+    email: z
+      .string()
+      .email("Escribe un correo válido, por ejemplo nombre@ejemplo.com"),
     password: z
       .string()
       .min(8, "La contraseña debe tener al menos 8 caracteres"),
@@ -24,7 +26,7 @@ export const createUserSchema = z
       return true;
     },
     {
-      message: "Debes seleccionar una mentora para este rol",
+      message: "Selecciona la mentora vinculada a este usuario",
       path: ["mentorId"],
     },
   );

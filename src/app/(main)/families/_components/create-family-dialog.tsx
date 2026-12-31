@@ -24,12 +24,12 @@ export function CreateFamilyDialog({
       <DialogTrigger asChild>
         <Button>
           <PlusCircleIcon />
-          Agregar Familia
+          Agregar familia
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Crear Nueva Familia</DialogTitle>
+          <DialogTitle>Agregar familia</DialogTitle>
           <DialogDescription>
             Ingresa los datos de la nueva familia.
           </DialogDescription>

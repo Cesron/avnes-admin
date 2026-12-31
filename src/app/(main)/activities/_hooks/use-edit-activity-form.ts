@@ -88,7 +88,7 @@ export function useEditActivityForm() {
   }, [activityToEdit, form]);
 
   async function onSubmit(data: EditActivityFormData) {
-    const toastId = toast.loading("Actualizando actividad...");
+    const toastId = toast.loading("Guardando actividad...");
     setLoading(true);
 
     const { serverError } = await editActivityAction(data);
@@ -99,7 +99,7 @@ export function useEditActivityForm() {
       return;
     }
 
-    toast.success("Actividad actualizada exitosamente", { id: toastId });
+    toast.success("Actividad actualizada", { id: toastId });
     setLoading(false);
     closeEditDialog();
   }

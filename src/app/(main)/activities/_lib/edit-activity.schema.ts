@@ -9,7 +9,7 @@ const baseEditActivitySchema = z.object({
     .max(150, "El nombre no puede exceder los 150 caracteres")
     .trim(),
   description: z.string().optional(),
-  groupIds: z.array(z.string()).min(1, "Debes seleccionar al menos un grupo"),
+  groupIds: z.array(z.string()).min(1, "Selecciona al menos un grupo"),
   isRecurring: z.boolean(),
 
   // Non-recurring activity fields
@@ -48,7 +48,8 @@ export const editActivitySchema = baseEditActivitySchema.refine(
     );
   },
   {
-    message: "Por favor completa todos los campos requeridos",
+    message:
+      "Completa la fecha y las horas. Si es recurrente, también la frecuencia, los días y las fechas.",
     path: ["isRecurring"],
   },
 );

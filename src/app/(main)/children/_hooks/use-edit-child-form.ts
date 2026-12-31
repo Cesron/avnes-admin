@@ -48,7 +48,7 @@ export function useEditChildForm() {
   }, [childToEdit, form]);
 
   async function onSubmit(data: EditChildFormData) {
-    const toastId = toast.loading("Actualizando niño/niña...");
+    const toastId = toast.loading("Guardando ficha...");
     setLoading(true);
 
     try {
@@ -67,7 +67,7 @@ export function useEditChildForm() {
         return;
       }
 
-      toast.success("Niño/Niña actualizado exitosamente", { id: toastId });
+      toast.success("Ficha actualizada", { id: toastId });
       closeEditDialog();
     } catch {
       toast.error("No se pudieron guardar los cambios. Inténtalo de nuevo.", {

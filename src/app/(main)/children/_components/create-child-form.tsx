@@ -69,7 +69,7 @@ export function CreateChildForm({ familiesOptions }: CreateChildFormProps) {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="form-create-child-name">
-                Nombre Completo
+                Nombre completo
               </FieldLabel>
               <Input
                 {...field}
@@ -116,7 +116,7 @@ export function CreateChildForm({ familiesOptions }: CreateChildFormProps) {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="form-create-child-birth-date">
-                Fecha de Nacimiento
+                Fecha de nacimiento
               </FieldLabel>
               <Input
                 {...field}
@@ -136,7 +136,7 @@ export function CreateChildForm({ familiesOptions }: CreateChildFormProps) {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="form-create-child-photo-url">
-                URL Foto Individual (opcional)
+                URL de la foto individual (opcional)
               </FieldLabel>
               <Input
                 {...field}
@@ -157,7 +157,7 @@ export function CreateChildForm({ familiesOptions }: CreateChildFormProps) {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="form-create-child-pamphlet-url">
-                URL Panfleto (opcional)
+                URL del panfleto (opcional)
               </FieldLabel>
               <Input
                 {...field}
@@ -194,7 +194,7 @@ export function CreateChildForm({ familiesOptions }: CreateChildFormProps) {
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Creando..." : "Crear Niño/Niña"}
+            {loading ? "Guardando..." : "Agregar niño o niña"}
           </Button>
         </Field>
       </FieldGroup>

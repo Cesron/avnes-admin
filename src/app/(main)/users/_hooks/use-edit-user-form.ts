@@ -35,7 +35,7 @@ export function useEditUserForm() {
   }, [userToEdit, form]);
 
   async function onSubmit(data: EditUserFormData) {
-    const toastId = toast.loading("Actualizando usuario...");
+    const toastId = toast.loading("Guardando usuario...");
     setLoading(true);
 
     const { serverError } = await editUserAction(data);
@@ -46,7 +46,7 @@ export function useEditUserForm() {
       return;
     }
 
-    toast.success("Usuario actualizado exitosamente", { id: toastId });
+    toast.success("Usuario actualizado", { id: toastId });
     setLoading(false);
     closeEditDialog();
   }

@@ -26,12 +26,12 @@ export function ActivitiesHeader({ groupsOptions }: ActivitiesHeaderProps) {
         <DialogTrigger asChild>
           <Button>
             <PlusCircleIcon />
-            Agregar Actividad
+            Agregar actividad
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Crear Nueva Actividad</DialogTitle>
+            <DialogTitle>Agregar actividad</DialogTitle>
             <DialogDescription>
               Ingresa los datos de la nueva actividad.
             </DialogDescription>

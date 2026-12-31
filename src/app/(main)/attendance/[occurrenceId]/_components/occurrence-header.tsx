@@ -71,7 +71,7 @@ export function OccurrenceHeader({
               <BreadcrumbSeparator className="hidden md:block" />
               <BreadcrumbItem className="hidden md:block">
                 <BreadcrumbLink href="/attendance">
-                  Tomar Asistencia
+                  Tomar asistencia
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />

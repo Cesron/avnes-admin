@@ -59,6 +59,7 @@ export function ChildrenListView({
           isFiltered={
             !!navigation.search.trim() || clubId !== "all" || groupId !== "all"
           }
+          onClearFilters={navigation.clearFilters}
         />
       )}
       <ListPagination

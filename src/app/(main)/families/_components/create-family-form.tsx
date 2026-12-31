@@ -58,7 +58,7 @@ export function CreateFamilyForm({
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="form-create-family-biography-url">
-                URL de Biografía Familiar (opcional)
+                URL de la biografía familiar (opcional)
               </FieldLabel>
               <Input
                 {...field}
@@ -80,7 +80,7 @@ export function CreateFamilyForm({
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="form-create-family-photo-url">
-                URL de Foto Familiar (opcional)
+                URL de la foto familiar (opcional)
               </FieldLabel>
               <Input
                 {...field}
@@ -119,7 +119,7 @@ export function CreateFamilyForm({
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Creando..." : "Crear Familia"}
+            {loading ? "Guardando..." : "Agregar familia"}
           </Button>
         </Field>
       </FieldGroup>

@@ -1,6 +1,8 @@
 "use client";
 
 import { SearchXIcon, UsersIcon } from "lucide-react";
+import { EmptyList } from "@/components/empty-list";
+import { Button } from "@/components/ui/button";
 import type { FamilyWithChildren } from "@/services/families/get-families";
 import { FamilyCard } from "./family-card";
 
@@ -12,43 +14,39 @@ interface FamiliesCardsGridProps {
    * instead of "no families registered yet".
    */
   isFiltered?: boolean;
+  onClearFilters?: () => void;
 }
 
 export function FamiliesCardsGrid({
   familyList,
   canCreate,
   isFiltered = false,
+  onClearFilters,
 }: FamiliesCardsGridProps) {
   if (familyList.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center py-16 text-center rounded-xl border border-dashed bg-muted/30">
-        {isFiltered ? (
-          <>
-            <SearchXIcon className="size-12 text-muted-foreground/50 mb-3" />
-            <h3 className="text-base font-medium text-muted-foreground">
-              No se encontraron familias
-            </h3>
-            <p className="text-sm text-muted-foreground/80 mt-1 max-w-sm">
-              No hay resultados que coincidan con la búsqueda aplicada. Intenta
-              ajustar el término.
-            </p>
-          </>
-        ) : (
-          <>
-            <UsersIcon className="size-12 text-muted-foreground/50 mb-3" />
-            <h3 className="text-base font-medium text-muted-foreground">
-              {canCreate
-                ? "No hay familias registradas"
-                : "No hay familias asociadas a tus niños"}
-            </h3>
-            <p className="text-sm text-muted-foreground/80 mt-1 max-w-sm">
-              {canCreate
-                ? "Comienza agregando una nueva familia usando el botón “Agregar Familia” en la parte superior."
-                : "Aquí aparecerán las familias de los niños con membresía activa en tus grupos."}
-            </p>
-          </>
-        )}
-      </div>
+    return isFiltered ? (
+      <EmptyList
+        icon={SearchXIcon}
+        title="No se encontraron familias"
+        action={
+          onClearFilters && (
+            <Button variant="outline" onClick={onClearFilters}>
+              Limpiar búsqueda
+            </Button>
+          )
+        }
+      >
+        Ninguna familia coincide con la búsqueda.
+      </EmptyList>
+    ) : canCreate ? (
+      <EmptyList icon={UsersIcon} title="No hay familias registradas">
+        Agrega la primera con el botón de la parte superior.
+      </EmptyList>
+    ) : (
+      <EmptyList icon={UsersIcon} title="No hay familias asociadas a tus niños">
+        Aquí aparecerán las familias de los niños con membresía activa en tus
+        grupos.
+      </EmptyList>
     );
   }
 

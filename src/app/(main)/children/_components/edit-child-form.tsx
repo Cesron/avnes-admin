@@ -44,7 +44,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
     <Dialog open={isOpen} onOpenChange={closeEditDialog}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Editar Niño/Niña</DialogTitle>
+          <DialogTitle>Editar niño o niña</DialogTitle>
           <DialogDescription>
             Modifica los datos del niño o niña.
           </DialogDescription>
@@ -126,7 +126,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-child-name">
-                    Nombre Completo
+                    Nombre completo
                   </FieldLabel>
                   <Input
                     {...field}
@@ -177,7 +177,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-child-birth-date">
-                    Fecha de Nacimiento
+                    Fecha de nacimiento
                   </FieldLabel>
                   <Input
                     {...field}
@@ -199,7 +199,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-child-photo-url">
-                    URL Foto Individual (opcional)
+                    URL de la foto individual (opcional)
                   </FieldLabel>
                   <Input
                     {...field}
@@ -222,7 +222,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-child-pamphlet-url">
-                    URL Panfleto (opcional)
+                    URL del panfleto (opcional)
                   </FieldLabel>
                   <Input
                     {...field}
@@ -263,7 +263,7 @@ export function EditChildForm({ familiesOptions, groups }: EditChildFormProps) {
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Actualizando..." : "Actualizar Niño/Niña"}
+                {loading ? "Guardando..." : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

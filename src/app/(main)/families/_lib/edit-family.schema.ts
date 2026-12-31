@@ -6,16 +6,16 @@ export const editFamilySchema = z.object({
   id: z.string().uuid("ID inválido"),
   penpalCode: z
     .string()
-    .length(4, "El código penpal debe tener exactamente 4 caracteres")
-    .regex(/^\d{4}$/, "El código penpal debe contener solo números"),
+    .length(4, "Usa 4 dígitos, por ejemplo 0001")
+    .regex(/^\d{4}$/, "Usa solo números, por ejemplo 0001"),
   familyBiographyUrl: z
     .string()
-    .url("Debe ser una URL válida")
+    .url("Pega el enlace completo, por ejemplo https://ejemplo.com")
     .or(z.literal(""))
     .optional(),
   familyPhotoUrl: z
     .string()
-    .url("Debe ser una URL válida")
+    .url("Pega el enlace completo, por ejemplo https://ejemplo.com")
     .or(z.literal(""))
     .optional(),
 });

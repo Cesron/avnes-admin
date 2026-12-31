@@ -37,7 +37,9 @@ export function LoginForm() {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-login-email">Email</FieldLabel>
+              <FieldLabel htmlFor="form-login-email">
+                Correo electrónico
+              </FieldLabel>
               <Input
                 {...field}
                 id="form-login-email"

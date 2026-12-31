@@ -29,7 +29,7 @@ export function GroupActions({ group }: GroupActionsProps) {
             <EditIcon className="h-4 w-4" />
           </Button>
         </TooltipTrigger>
-        <TooltipContent>Editar Grupo</TooltipContent>
+        <TooltipContent>Editar grupo</TooltipContent>
       </Tooltip>
     </div>
   );

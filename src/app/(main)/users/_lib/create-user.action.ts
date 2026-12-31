@@ -39,7 +39,7 @@ export const createUserAction = actionClient
       );
 
       if (existingUser.rows.length > 0) {
-        throw CustomError.conflict("Ya existe un usuario con este email");
+        throw CustomError.conflict("Ya existe un usuario con este correo");
       }
 
       // Create user via Better Auth admin API

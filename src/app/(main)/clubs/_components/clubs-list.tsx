@@ -1,4 +1,5 @@
 import { UsersIcon } from "lucide-react";
+import { EmptyList } from "@/components/empty-list";
 import { getClubs } from "@/services/clubs/get-clubs";
 import { ClubCard } from "./club-card";
 
@@ -7,16 +8,9 @@ export async function ClubsList() {
 
   if (clubs.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-center rounded-xl border border-dashed bg-muted/30 my-4">
-        <UsersIcon className="size-12 text-muted-foreground/50 mb-3" />
-        <h3 className="text-base font-medium text-muted-foreground">
-          No hay clubes registrados
-        </h3>
-        <p className="text-sm text-muted-foreground/80 mt-1 max-w-sm">
-          Comienza agregando un nuevo club usando el botón &ldquo;Agregar
-          Club&rdquo; en la parte superior.
-        </p>
-      </div>
+      <EmptyList icon={UsersIcon} title="No hay clubes registrados">
+        Agrega el primero con el botón de la parte superior.
+      </EmptyList>
     );
   }
 

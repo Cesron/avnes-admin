@@ -21,7 +21,7 @@ export function useCreateGroupForm() {
   });
 
   async function onSubmit(data: CreateGroupFormInput) {
-    const toastId = toast.loading("Creando grupo...");
+    const toastId = toast.loading("Guardando grupo...");
     setLoading(true);
 
     console.log("Submitting data:", data);
@@ -39,7 +39,7 @@ export function useCreateGroupForm() {
       return;
     }
 
-    toast.success("Grupo creado exitosamente", { id: toastId });
+    toast.success("Grupo agregado", { id: toastId });
     setLoading(false);
   }
 

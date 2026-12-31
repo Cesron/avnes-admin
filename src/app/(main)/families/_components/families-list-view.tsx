@@ -30,6 +30,7 @@ export function FamiliesListView({
           familyList={initialFamilies.items}
           canCreate={canCreate}
           isFiltered={!!navigation.search.trim()}
+          onClearFilters={navigation.clearFilters}
         />
       )}
       <ListPagination

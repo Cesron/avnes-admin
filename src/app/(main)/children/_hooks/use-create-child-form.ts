@@ -25,7 +25,7 @@ export function useCreateChildForm() {
   });
 
   async function onSubmit(data: CreateChildFormData) {
-    const toastId = toast.loading("Creando niño/niña...");
+    const toastId = toast.loading("Guardando ficha...");
     setLoading(true);
 
     const { serverError } = await createChildAction(data);
@@ -36,7 +36,7 @@ export function useCreateChildForm() {
       return;
     }
 
-    toast.success("Niño/niña creado exitosamente", { id: toastId });
+    toast.success("Ficha agregada", { id: toastId });
     setLoading(false);
     form.reset();
   }

@@ -108,7 +108,7 @@ export const editChildAction = actionClient
             );
           }
 
-          throw CustomError.notFound("El niño/niña no existe");
+          throw CustomError.notFound("El niño o la niña no existe");
         }
 
         if (changingGroup) {

@@ -27,6 +27,12 @@ interface CreateActivityFormProps {
   groupsOptions: GroupOption[];
 }
 
+const INTERVAL_HINTS: Record<string, string> = {
+  daily: "1 = cada día, 2 = cada 2 días",
+  weekly: "1 = cada semana, 2 = cada 2 semanas",
+  monthly: "1 = cada mes, 2 = cada 2 meses",
+};
+
 const FREQUENCY_OPTIONS = [
   { value: "daily", label: "Diario" },
   { value: "weekly", label: "Semanal" },
@@ -46,6 +52,8 @@ const DAYS_OF_WEEK = [
 export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
   const { form, onSubmit, loading } = useCreateActivityForm();
   const isRecurring = form.watch("isRecurring");
+  const intervalHint =
+    INTERVAL_HINTS[form.watch("frequency") ?? ""] ?? INTERVAL_HINTS.weekly;
   const selectedGroups = form.watch("groupIds") || [];
   const selectedDays = form.watch("daysOfWeek") || [];
 
@@ -87,7 +95,7 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="form-create-activity-name">
-                Nombre de la Actividad
+                Nombre de la actividad
               </FieldLabel>
               <Input
                 {...field}
@@ -114,7 +122,7 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
                 {...field}
                 id="form-create-activity-description"
                 aria-invalid={fieldState.invalid}
-                placeholder="Descripción de la actividad..."
+                placeholder="Ej: Ensayo de canto y guitarra"
                 rows={3}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -176,7 +184,7 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
                   onCheckedChange={field.onChange}
                 />
                 <FieldLabel htmlFor="form-create-activity-recurring">
-                  ¿Es una actividad recurrente?
+                  Actividad recurrente
                 </FieldLabel>
               </div>
               <FieldDescription id="form-create-activity-recurring-hint">
@@ -308,10 +316,10 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
                     min={1}
                     id="form-create-activity-interval"
                     aria-invalid={fieldState.invalid}
-                    placeholder="Cada cuántos períodos"
+                    aria-describedby="form-create-activity-interval-hint"
                   />
-                  <FieldDescription>
-                    Ej: 1 = cada semana, 2 = cada 2 semanas
+                  <FieldDescription id="form-create-activity-interval-hint">
+                    {intervalHint}
                   </FieldDescription>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
@@ -447,7 +455,7 @@ export function CreateActivityForm({ groupsOptions }: CreateActivityFormProps) {
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Creando..." : "Crear Actividad"}
+            {loading ? "Guardando..." : "Agregar actividad"}
           </Button>
         </Field>
       </FieldGroup>

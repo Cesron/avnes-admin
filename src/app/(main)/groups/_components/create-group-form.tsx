@@ -40,7 +40,7 @@ export function CreateGroupForm({ clubs, mentors }: CreateGroupFormProps) {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="form-create-group-name">
-                Nombre del Grupo
+                Nombre del grupo
               </FieldLabel>
               <Input
                 {...field}
@@ -114,7 +114,7 @@ export function CreateGroupForm({ clubs, mentors }: CreateGroupFormProps) {
 
         <Field>
           <Button type="submit" aria-disabled={loading}>
-            {loading ? "Creando..." : "Crear Grupo"}
+            {loading ? "Guardando..." : "Agregar grupo"}
           </Button>
         </Field>
       </FieldGroup>

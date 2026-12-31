@@ -75,7 +75,7 @@ export function FamilyCard({ family }: { family: FamilyWithChildren }) {
                 {familyName}
               </h2>
               <p className="text-sm text-muted-foreground">
-                Código familiar{" "}
+                Código Penpal{" "}
                 <span className="font-medium tabular-nums text-foreground break-all">
                   {family.penpal_code}
                 </span>

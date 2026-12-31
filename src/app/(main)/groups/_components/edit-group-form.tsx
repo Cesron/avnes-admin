@@ -40,7 +40,7 @@ export function EditGroupForm({ clubs, mentors }: EditGroupFormProps) {
     <Dialog open={isOpen} onOpenChange={closeEditDialog}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Editar Grupo</DialogTitle>
+          <DialogTitle>Editar grupo</DialogTitle>
           <DialogDescription>Modifica los datos del grupo.</DialogDescription>
         </DialogHeader>
 
@@ -56,7 +56,7 @@ export function EditGroupForm({ clubs, mentors }: EditGroupFormProps) {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-group-name">
-                    Nombre del Grupo
+                    Nombre del grupo
                   </FieldLabel>
                   <Input
                     {...field}
@@ -136,7 +136,7 @@ export function EditGroupForm({ clubs, mentors }: EditGroupFormProps) {
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Actualizando..." : "Actualizar Grupo"}
+                {loading ? "Guardando..." : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

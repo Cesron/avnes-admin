@@ -32,7 +32,7 @@ export function useLoginForm() {
       return;
     }
 
-    toast.success("Inicio de sesión exitoso", { id: toastId });
+    toast.success("Sesión iniciada", { id: toastId });
     setLoading(false);
 
     router.push("/dashboard");

@@ -18,7 +18,7 @@ export const createFamilyAction = actionClient
         throw CustomError.forbidden("No tienes permisos para crear familias.");
       }
 
-      // Verificar si ya existe una familia con el mismo código penpal
+      // Verificar si ya existe una familia con el mismo código Penpal
       const existingFamily = await sql.query(
         `SELECT id FROM families WHERE penpal_code = $1`,
         [penpalCode],
@@ -26,7 +26,7 @@ export const createFamilyAction = actionClient
 
       if (existingFamily.rows.length > 0) {
         throw CustomError.badRequest(
-          `Ya existe una familia con el código penpal "${penpalCode}"`,
+          `Ya existe una familia con el código Penpal "${penpalCode}"`,
         );
       }
 

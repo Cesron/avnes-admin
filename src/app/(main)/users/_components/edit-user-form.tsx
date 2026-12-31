@@ -62,7 +62,7 @@ export function EditUserForm({ mentorsOptions }: EditUserFormProps) {
     <Dialog open={isOpen} onOpenChange={closeEditDialog}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Editar Usuario</DialogTitle>
+          <DialogTitle>Editar usuario</DialogTitle>
           <DialogDescription>
             Modifica los datos del usuario. Si el rol es Mentora, deberás
             vincularlo a una mentora existente.
@@ -85,7 +85,7 @@ export function EditUserForm({ mentorsOptions }: EditUserFormProps) {
                     {...field}
                     id="form-edit-user-name"
                     aria-invalid={fieldState.invalid}
-                    placeholder="Nombre completo"
+                    placeholder="Ej: Ana Pérez"
                     autoComplete="off"
                   />
                   {fieldState.invalid && (
@@ -164,7 +164,7 @@ export function EditUserForm({ mentorsOptions }: EditUserFormProps) {
 
           <div className="mt-6 flex justify-end gap-3">
             <Button type="submit" aria-disabled={loading}>
-              {loading ? "Actualizando..." : "Actualizar Usuario"}
+              {loading ? "Guardando..." : "Guardar cambios"}
             </Button>
           </div>
         </form>

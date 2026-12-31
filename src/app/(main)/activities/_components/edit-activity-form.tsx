@@ -35,6 +35,12 @@ interface EditActivityFormProps {
   groupsOptions: GroupOption[];
 }
 
+const INTERVAL_HINTS: Record<string, string> = {
+  daily: "1 = cada día, 2 = cada 2 días",
+  weekly: "1 = cada semana, 2 = cada 2 semanas",
+  monthly: "1 = cada mes, 2 = cada 2 meses",
+};
+
 const FREQUENCY_OPTIONS = [
   { value: "daily", label: "Diario" },
   { value: "weekly", label: "Semanal" },
@@ -55,6 +61,8 @@ export function EditActivityForm({ groupsOptions }: EditActivityFormProps) {
   const { isOpen, closeEditDialog } = useEditActivity();
   const { form, onSubmit, loading } = useEditActivityForm();
   const isRecurring = form.watch("isRecurring");
+  const intervalHint =
+    INTERVAL_HINTS[form.watch("frequency") ?? ""] ?? INTERVAL_HINTS.weekly;
   const selectedGroups = form.watch("groupIds") || [];
   const selectedDays = form.watch("daysOfWeek") || [];
 
@@ -86,7 +94,7 @@ export function EditActivityForm({ groupsOptions }: EditActivityFormProps) {
     <Dialog open={isOpen} onOpenChange={closeEditDialog}>
       <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Editar Actividad</DialogTitle>
+          <DialogTitle>Editar actividad</DialogTitle>
           <DialogDescription>
             Modifica los datos de la actividad.
           </DialogDescription>
@@ -105,7 +113,7 @@ export function EditActivityForm({ groupsOptions }: EditActivityFormProps) {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-edit-activity-name">
-                    Nombre de la Actividad
+                    Nombre de la actividad
                   </FieldLabel>
                   <Input
                     {...field}
@@ -134,7 +142,7 @@ export function EditActivityForm({ groupsOptions }: EditActivityFormProps) {
                     {...field}
                     id="form-edit-activity-description"
                     aria-invalid={fieldState.invalid}
-                    placeholder="Descripción de la actividad..."
+                    placeholder="Ej: Ensayo de canto y guitarra"
                     rows={3}
                   />
                   {fieldState.invalid && (
@@ -200,7 +208,7 @@ export function EditActivityForm({ groupsOptions }: EditActivityFormProps) {
                       onCheckedChange={field.onChange}
                     />
                     <FieldLabel htmlFor="form-edit-activity-recurring">
-                      ¿Es una actividad recurrente?
+                      Actividad recurrente
                     </FieldLabel>
                   </div>
                   <FieldDescription id="form-edit-activity-recurring-hint">
@@ -337,10 +345,10 @@ export function EditActivityForm({ groupsOptions }: EditActivityFormProps) {
                         min={1}
                         id="form-edit-activity-interval"
                         aria-invalid={fieldState.invalid}
-                        placeholder="Cada cuántos períodos"
+                        aria-describedby="form-edit-activity-interval-hint"
                       />
-                      <FieldDescription>
-                        Ej: 1 = cada semana, 2 = cada 2 semanas
+                      <FieldDescription id="form-edit-activity-interval-hint">
+                        {intervalHint}
                       </FieldDescription>
                       {fieldState.invalid && (
                         <FieldError errors={[fieldState.error]} />
@@ -476,7 +484,7 @@ export function EditActivityForm({ groupsOptions }: EditActivityFormProps) {
 
             <Field>
               <Button type="submit" aria-disabled={loading}>
-                {loading ? "Actualizando..." : "Actualizar Actividad"}
+                {loading ? "Guardando..." : "Guardar cambios"}
               </Button>
             </Field>
           </FieldGroup>

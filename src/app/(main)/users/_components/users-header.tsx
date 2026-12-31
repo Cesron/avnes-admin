@@ -29,12 +29,12 @@ export function UsersHeader({ mentorsOptions }: UsersHeaderProps) {
         <DialogTrigger asChild>
           <Button>
             <PlusCircleIcon />
-            Agregar Usuario
+            Agregar usuario
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Crear Nuevo Usuario</DialogTitle>
+            <DialogTitle>Agregar usuario</DialogTitle>
             <DialogDescription>
               Ingresa los datos del nuevo usuario. Si el rol es Mentora, deberás
               vincularlo a una mentora existente.

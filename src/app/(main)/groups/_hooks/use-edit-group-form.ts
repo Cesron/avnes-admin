@@ -33,7 +33,7 @@ export function useEditGroupForm() {
   }, [groupToEdit, form]);
 
   async function onSubmit(data: EditGroupFormData) {
-    const toastId = toast.loading("Actualizando grupo...");
+    const toastId = toast.loading("Guardando grupo...");
     setLoading(true);
 
     const { serverError } = await editGroupAction(data);
@@ -44,7 +44,7 @@ export function useEditGroupForm() {
       return;
     }
 
-    toast.success("Grupo actualizado exitosamente", { id: toastId });
+    toast.success("Grupo actualizado", { id: toastId });
     setLoading(false);
     closeEditDialog();
   }

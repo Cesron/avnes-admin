@@ -24,7 +24,9 @@ export function ListPagination({
         className="text-xs text-muted-foreground tabular-nums text-pretty"
         aria-live="polite"
       >
-        {busy ? "Cargando..." : `${count} registros en esta página`}
+        {busy
+          ? "Cargando..."
+          : `${count} ${count === 1 ? "registro" : "registros"} en esta página`}
       </output>
       <div className="flex flex-wrap gap-2">
         <Button

@@ -41,7 +41,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
   const handleEdit = async () => {
     const activityForEdit = await getActivityForEditAction(activity.id);
     if (!activityForEdit) {
-      toast.error("No se pudo cargar la actividad");
+      toast.error("No se pudo cargar la actividad. Inténtalo de nuevo.");
       return;
     }
     openEditDialog(activityForEdit);
