@@ -14,3 +14,6 @@ Typography: existing Geist, fixed rem sizes, 30px page title, 18px section title
 
 
 Extensión mensual: selector Semanas/Meses; semana actual por defecto. Mes calendario en hora de El Salvador, con navegación anterior/siguiente y retorno al período actual. Los enlaces de clubes conservan vista y período. Se mantiene la composición y la paleta existentes.
+
+
+Rediseño de filtros (2026-12-31): una sola fila con período (flechas y lista de los 12 más recientes), Semana/Mes, club y retorno al período actual. Los filtros permanecen montados al recargar resultados. Los conteos exactos pasan a cada fila y sustituyen al desplegable; sin registros esperados se muestra un único estado vacío.

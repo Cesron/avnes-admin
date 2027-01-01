@@ -40,5 +40,12 @@ export function weekLabel(start: string) {
     year: "numeric",
     timeZone: "UTC",
   });
-  return `${formatter.format(new Date(`${start}T12:00:00Z`))} – ${formatter.format(new Date(`${shiftDate(start, 6)}T12:00:00Z`))}`;
+  // "7–13 dic 2026": the shared month and year appear once.
+  return formatter
+    .formatRange(
+      new Date(`${start}T12:00:00Z`),
+      new Date(`${shiftDate(start, 6)}T12:00:00Z`),
+    )
+    .replaceAll(" de ", " ")
+    .replace(/\s*–\s*/, " – ");
 }

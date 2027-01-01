@@ -1,174 +1,138 @@
 import {
   ArrowRightIcon,
-  CalendarDaysIcon,
+  CalendarSearchIcon,
   CheckCircle2Icon,
   InfoIcon,
 } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/cn";
 import {
-  dashboardPeriod,
+  type DashboardView,
   periodQuery,
   shiftPeriod,
 } from "@/lib/dashboard-period";
-import { getClubsOptions } from "@/services/clubs/get-clubs-options";
 import {
   attendancePercentage,
   getWeeklyDashboard,
 } from "@/services/dashboard/get-weekly-dashboard";
 import { AttendanceComparison } from "./attendance-comparison";
-import { DashboardFilters } from "./dashboard-filters";
+
+const dayFormatter = new Intl.DateTimeFormat("es-SV", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
+function dayLabel(date: string) {
+  const label = dayFormatter.format(new Date(`${date}T12:00:00Z`));
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
 
 export async function AdminDashboard({
-  weekInput,
-  monthInput,
-  viewInput,
-  clubInput,
+  view,
+  period,
+  clubId,
 }: {
-  weekInput?: string;
-  monthInput?: string;
-  viewInput?: string;
-  clubInput?: string;
+  view: DashboardView;
+  period: { start: string; endExclusive: string };
+  clubId?: string;
 }) {
-  const {
-    view,
-    current,
-    period: week,
-  } = dashboardPeriod(
-    viewInput,
-    viewInput === "month" ? monthInput : weekInput,
-  );
   const monthly = view === "month";
-  const clubs = await getClubsOptions();
-  const club = clubs.find((item) => item.id === clubInput);
   const data = await getWeeklyDashboard(
-    week.start,
-    week.endExclusive,
-    club?.id,
+    period.start,
+    period.endExclusive,
+    clubId,
   );
   const s = data.summary;
   const attendance = attendancePercentage(s);
   const capture = s.expected
     ? Math.round((s.recorded / s.expected) * 100)
     : null;
-  const previousParams = periodQuery(
-    view,
-    shiftPeriod(view, week.start, -1),
-    club?.id,
-  );
-  return (
-    <div className="space-y-7 pb-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight">
-            Asistencia {monthly ? "mensual" : "semanal"}
-          </h1>
-          <p className="max-w-prose text-sm text-muted-foreground">
-            {club
-              ? `Resultados de ${club.name}`
-              : "Una mirada a todos los clubes de AVNES"}
-            . Compara la asistencia y el avance del registro.
+
+  if (s.expected === 0) {
+    const previousParams = periodQuery(
+      view,
+      shiftPeriod(view, period.start, -1),
+      clubId,
+    );
+    return (
+      <div className="flex flex-col items-center gap-5 rounded-xl border bg-card px-5 py-14 text-center">
+        <div
+          aria-hidden="true"
+          className="flex size-12 items-center justify-center rounded-full border border-blue-subtle-border bg-blue-subtle text-blue-subtle-foreground"
+        >
+          <CalendarSearchIcon className="size-5" />
+        </div>
+        <div className="space-y-1.5">
+          <h2 className="text-lg font-semibold">
+            Sin asistencia en este período
+          </h2>
+          <p className="mx-auto max-w-md text-sm text-muted-foreground">
+            El informe aparece cuando finaliza la primera actividad. Consulta
+            uno anterior o revisa las actividades programadas.
           </p>
         </div>
         <Button asChild variant="outline">
-          <Link href="/attendance">
-            <CalendarDaysIcon aria-hidden="true" />
-            Ver actividades
+          <Link href={`/dashboard?${previousParams}`} scroll={false}>
+            Ver {monthly ? "mes" : "semana"} anterior
           </Link>
         </Button>
       </div>
-      <DashboardFilters
-        view={view}
-        start={week.start}
-        currentStart={current.start}
-        today={current.today}
-        clubId={club?.id}
-        clubs={clubs}
-      />
+    );
+  }
+
+  return (
+    <div className="space-y-8">
       <section
         aria-label={monthly ? "Resumen mensual" : "Resumen semanal"}
-        className="border-y py-5"
+        className="overflow-hidden rounded-xl border bg-card"
       >
-        <dl className="grid gap-5 @xl:grid-cols-3 @xl:gap-6 @xl:divide-x">
-          <div className="space-y-2 @xl:pr-5">
-            <dt className="text-sm font-medium text-muted-foreground">
-              Asistencia registrada
-            </dt>
-            <dd className="text-3xl font-semibold tracking-tight tabular-nums">
-              {attendance === null ? "Sin datos" : `${attendance}%`}
-            </dd>
-            <dd className="text-sm text-muted-foreground tabular-nums">
-              {s.present} presentes · {s.absent} ausentes
-            </dd>
-          </div>
-          <div className="space-y-2 @xl:px-5">
-            <dt className="text-sm font-medium text-muted-foreground">
-              Registro completado
-            </dt>
-            <dd className="text-3xl font-semibold tracking-tight tabular-nums">
-              {capture === null ? "Sin datos" : `${capture}%`}
-            </dd>
-            <dd className="text-sm text-muted-foreground tabular-nums">
-              {s.recorded} de {s.expected} registros esperados
-            </dd>
-          </div>
-          <div className="space-y-2 @xl:pl-5">
-            <dt className="text-sm font-medium text-muted-foreground">
-              Por registrar
-            </dt>
-            <dd className="text-3xl font-semibold tracking-tight tabular-nums">
-              {s.pending}
-            </dd>
-            <dd className="text-sm text-muted-foreground">
-              {data.pendingCount ? (
-                <a
-                  href="#pending-attendance"
-                  className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  En {data.pendingCount}{" "}
-                  {data.pendingCount === 1 ? "actividad" : "actividades"} · Ver
-                  pendientes
-                </a>
-              ) : (
-                "Sin pendientes en esta selección"
-              )}
-            </dd>
-          </div>
+        <dl className="grid divide-y @xl:grid-cols-3 @xl:divide-x @xl:divide-y-0">
+          <Metric
+            label="Asistencia"
+            value={attendance === null ? "Sin datos" : `${attendance}%`}
+            bar={attendance ?? 0}
+            barClassName="bg-primary"
+          >
+            {s.present} {s.present === 1 ? "presente" : "presentes"} ·{" "}
+            {s.absent} {s.absent === 1 ? "ausente" : "ausentes"}
+          </Metric>
+          <Metric
+            label="Registro completado"
+            value={`${capture}%`}
+            bar={capture ?? 0}
+            barClassName="bg-muted-foreground"
+          >
+            {s.recorded} de {s.expected} registros esperados
+          </Metric>
+          <Metric label="Por registrar" value={s.pending}>
+            {data.pendingCount ? (
+              <a
+                href="#pending-attendance"
+                className="rounded-sm font-medium text-blue-subtle-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                Ver {data.pendingCount}{" "}
+                {data.pendingCount === 1
+                  ? "actividad pendiente"
+                  : "actividades pendientes"}
+              </a>
+            ) : (
+              "Todo está al día"
+            )}
+          </Metric>
         </dl>
-      </section>
-      {s.expected === 0 ? (
-        <div className="flex flex-col gap-4 rounded-xl bg-muted/50 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
-            <h2 className="font-medium">
-              No hay registros esperados en esta selección
-            </h2>
-            <p className="max-w-prose text-sm text-muted-foreground">
-              El análisis incluye solo actividades finalizadas. Consulta un
-              período anterior o revisa las actividades programadas.
-            </p>
-          </div>
-          <Button asChild variant="outline" className="self-start sm:self-auto">
-            <Link href={`/dashboard?${previousParams}`}>
-              Ver {monthly ? "mes" : "semana"} anterior
-              <ArrowRightIcon aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
-      ) : s.pending > 0 ? (
-        <div className="flex items-start gap-3 rounded-lg bg-amber-subtle px-4 py-3 text-amber-subtle-foreground">
-          <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <p className="text-sm">
-            <strong className="font-semibold">Registro incompleto.</strong> Los
-            porcentajes pueden cambiar al completar{" "}
-            {s.pending === 1
-              ? "el registro pendiente"
-              : `los ${s.pending} pendientes`}
-            . Un registro pendiente no es una ausencia.
+        {s.pending > 0 ? (
+          <p className="flex items-start gap-2 border-t border-amber-subtle-border bg-amber-subtle px-5 py-3 text-sm text-amber-subtle-foreground sm:px-6">
+            <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+            Los porcentajes pueden cambiar al completar el registro. Un
+            pendiente no cuenta como ausencia.
           </p>
-        </div>
-      ) : null}
+        ) : null}
+      </section>
       <AttendanceComparison
-        key={`${view}:${week.start}:${club?.id ?? "all"}`}
+        key={`${view}:${period.start}:${clubId ?? "all"}`}
         clubs={data.clubs.map((row) => ({
           ...row,
           percentage: attendancePercentage(row),
@@ -178,7 +142,8 @@ export async function AdminDashboard({
           percentage: attendancePercentage(row),
         }))}
         periodView={view}
-        periodStart={week.start}
+        periodStart={period.start}
+        initialView={clubId ? "groups" : "clubs"}
       />
       <section
         id="pending-attendance"
@@ -194,23 +159,23 @@ export async function AdminDashboard({
           </p>
         </div>
         {data.pending.length ? (
-          <ul className="divide-y rounded-xl border px-5 sm:px-6">
+          <ul className="divide-y rounded-xl border bg-card px-5 sm:px-6">
             {data.pending.map((item) => (
               <li
                 key={item.id}
-                className="flex flex-wrap items-center justify-between gap-4 py-5"
+                className="flex flex-wrap items-center justify-between gap-4 py-4"
               >
                 <div className="min-w-0 flex-1 basis-60 space-y-1">
                   <h3 className="text-sm font-semibold break-words">
                     {item.name}
                   </h3>
                   <p className="text-sm text-muted-foreground break-words">
-                    {item.date.split("-").reverse().join("/")} · {item.groups}
+                    {dayLabel(item.date)} · {item.groups}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-4">
                   <span className="text-sm tabular-nums text-amber-subtle-foreground">
-                    {item.pending} de {item.expected} pendientes
+                    {item.pending} de {item.expected} por registrar
                   </span>
                   <Button asChild variant="outline">
                     <Link href={`/attendance/${item.id}`}>
@@ -223,15 +188,13 @@ export async function AdminDashboard({
             ))}
           </ul>
         ) : (
-          <div className="flex items-center gap-3 rounded-xl border px-5 py-5">
+          <div className="flex items-center gap-3 rounded-xl border bg-card px-5 py-5">
             <CheckCircle2Icon
               aria-hidden="true"
               className="size-5 shrink-0 text-muted-foreground"
             />
             <p className="text-sm text-muted-foreground">
-              {s.expected
-                ? "Todos los registros de esta selección están completos."
-                : "No hay registros pendientes para esta selección."}
+              Todos los registros de esta selección están completos.
             </p>
           </div>
         )}
@@ -267,6 +230,43 @@ export async function AdminDashboard({
           </p>
         </div>
       </details>
+    </div>
+  );
+}
+
+function Metric({
+  label,
+  value,
+  bar,
+  barClassName,
+  children,
+}: {
+  label: string;
+  value: ReactNode;
+  bar?: number;
+  barClassName?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="space-y-2 p-5 sm:px-6">
+      <dt className="text-sm font-medium text-muted-foreground">{label}</dt>
+      <dd className="text-3xl font-semibold tracking-tight tabular-nums">
+        {value}
+      </dd>
+      <dd className="space-y-2.5 text-sm text-muted-foreground tabular-nums">
+        {bar === undefined ? null : (
+          <div
+            aria-hidden="true"
+            className="h-2 overflow-hidden rounded-full bg-muted"
+          >
+            <div
+              className={cn("h-full rounded-full", barClassName)}
+              style={{ width: `${bar}%` }}
+            />
+          </div>
+        )}
+        <p>{children}</p>
+      </dd>
     </div>
   );
 }

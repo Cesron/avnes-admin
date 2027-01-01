@@ -1,8 +1,13 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import {
+  CalendarDaysIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  RotateCcwIcon,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useId, useTransition } from "react";
+import { useRef, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -18,6 +23,14 @@ import {
   shiftPeriod,
 } from "@/lib/dashboard-period";
 import { dashboardWeek } from "@/lib/dashboard-week";
+import { getClubDotColor } from "@/utils/club-colors";
+import { SegmentedControl } from "./segmented-control";
+
+const RECENT_PERIODS = 12;
+const VIEWS = [
+  { value: "week", label: "Semana" },
+  { value: "month", label: "Mes" },
+] as const;
 
 export function DashboardFilters({
   view,
@@ -37,117 +50,160 @@ export function DashboardFilters({
   pathname?: string;
 }) {
   const router = useRouter();
-  const clubSelectId = useId();
+  const periodRef = useRef<HTMLButtonElement>(null);
   const [pending, startTransition] = useTransition();
+  const monthly = view === "month";
+  const club = clubs?.find((item) => item.id === clubId);
+  const isCurrent = start === currentStart;
+  const currentLabel = monthly ? "Este mes" : "Esta semana";
+
+  const periods = Array.from({ length: RECENT_PERIODS }, (_, index) =>
+    shiftPeriod(view, currentStart, -index),
+  );
+  // An older period reached with the arrows still has to appear as selected.
+  if (!periods.includes(start)) periods.push(start);
+
   function navigate(
     nextStart: string,
-    club: string | null = clubId ?? null,
+    nextClub: string | null = clubId ?? null,
     nextView = view,
   ) {
-    const params = periodQuery(nextView, nextStart, club);
+    const params = periodQuery(nextView, nextStart, nextClub);
     startTransition(() =>
       router.push(`${pathname}?${params}`, { scroll: false }),
     );
   }
+
   return (
-    <div
-      className="flex flex-col justify-between gap-4 rounded-xl border bg-card p-4 sm:flex-row sm:flex-wrap sm:items-end"
+    <search
+      aria-label="Filtros del informe"
       aria-busy={pending}
+      className="flex flex-wrap items-center gap-3"
     >
       <output className="sr-only">{pending ? "Actualizando…" : ""}</output>
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">Vista</legend>
-        <div className="flex rounded-lg border bg-background p-1">
-          {(["week", "month"] as const).map((option) => (
-            <Button
-              key={option}
-              variant={view === option ? "secondary" : "ghost"}
-              size="sm"
-              className="rounded-sm"
-              aria-pressed={view === option}
-              aria-disabled={pending}
-              onClick={() => {
-                const anchor = start === currentStart ? today : start;
-                navigate(
-                  option === "month"
-                    ? `${anchor.slice(0, 7)}-01`
-                    : dashboardWeek(anchor).start,
-                  clubId,
-                  option,
-                );
-              }}
-            >
-              {option === "week" ? "Semanas" : "Meses"}
-            </Button>
-          ))}
-        </div>
-      </fieldset>
-      <div className="min-w-0 space-y-2 sm:grow">
-        <p className="text-sm font-medium">Período del informe</p>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex min-w-0 max-w-full items-center rounded-lg border bg-background">
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={view === "month" ? "Mes anterior" : "Semana anterior"}
-              aria-disabled={pending}
-              onClick={() => navigate(shiftPeriod(view, start, -1))}
-            >
-              <ChevronLeftIcon className="size-4" />
-            </Button>
-            <span className="min-w-0 px-1 text-center text-xs font-medium tabular-nums sm:px-2 sm:text-sm sm:whitespace-nowrap">
-              {periodLabel(view, start)}
-            </span>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={
-                view === "month" ? "Mes siguiente" : "Semana siguiente"
-              }
-              disabled={start >= currentStart}
-              aria-disabled={pending}
-              onClick={() => navigate(shiftPeriod(view, start, 1))}
-            >
-              <ChevronRightIcon className="size-4" />
-            </Button>
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={start === currentStart}
-            aria-disabled={pending}
-            onClick={() => navigate(currentStart)}
+      <div className="flex h-11 w-full min-w-0 items-center rounded-md border border-input shadow-xs @lg:w-auto md:h-9 dark:bg-input/12">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-full rounded-e-none md:h-full"
+          aria-label={monthly ? "Mes anterior" : "Semana anterior"}
+          aria-disabled={pending}
+          onClick={() => navigate(shiftPeriod(view, start, -1))}
+        >
+          <ChevronLeftIcon />
+        </Button>
+        <Select value={start} onValueChange={(value) => navigate(value)}>
+          <SelectTrigger
+            ref={periodRef}
+            aria-label={`Período: ${periodLabel(view, start)}`}
+            className="min-w-0 flex-1 justify-center rounded-none border-x border-y-0 border-border px-3 font-medium @max-sm:px-2 @max-xs:gap-1 @max-xs:text-xs tabular-nums shadow-none data-[size=default]:h-full hover:bg-accent md:data-[size=default]:h-full @lg:min-w-56 dark:bg-transparent dark:hover:bg-accent/50"
           >
-            {view === "month" ? "Este mes" : "Esta semana"}
-          </Button>
-        </div>
+            <CalendarDaysIcon aria-hidden="true" className="@max-sm:hidden" />
+            <SelectValue>
+              <span className="inline-block truncate first-letter:uppercase">
+                {periodLabel(view, start)}
+              </span>
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent className="max-h-80">
+            {periods.map((period) => (
+              <SelectItem key={period} value={period} className="tabular-nums">
+                <span className="inline-block first-letter:uppercase">
+                  {periodLabel(view, period)}
+                </span>
+                {period === currentStart ? (
+                  <span className="text-xs text-muted-foreground">
+                    {currentLabel}
+                  </span>
+                ) : null}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-full rounded-s-none md:h-full"
+          aria-label={monthly ? "Mes siguiente" : "Semana siguiente"}
+          disabled={start >= currentStart}
+          aria-disabled={pending}
+          onClick={() => navigate(shiftPeriod(view, start, 1))}
+        >
+          <ChevronRightIcon />
+        </Button>
       </div>
+      <SegmentedControl
+        label="Ver por"
+        value={view}
+        options={VIEWS}
+        busy={pending}
+        onChange={(option) => {
+          const anchor = isCurrent ? today : start;
+          navigate(
+            option === "month"
+              ? `${anchor.slice(0, 7)}-01`
+              : dashboardWeek(anchor).start,
+            clubId,
+            option,
+          );
+        }}
+      />
       {clubs ? (
-        <div className="min-w-0 space-y-2 sm:w-52">
-          <label htmlFor={clubSelectId} className="block text-sm font-medium">
-            Club
-          </label>
-          <Select
-            value={clubId ?? "all"}
-            disabled={pending}
-            onValueChange={(value) =>
-              navigate(start, value === "all" ? null : value)
-            }
+        <Select
+          value={clubId ?? "all"}
+          onValueChange={(value) =>
+            navigate(start, value === "all" ? null : value)
+          }
+        >
+          <SelectTrigger
+            aria-label={`Club: ${club?.name ?? "Todos"}`}
+            className="min-w-32 max-w-full grow @lg:max-w-64 @lg:grow-0"
           >
-            <SelectTrigger id={clubSelectId} className="w-full">
-              <SelectValue placeholder="Todos los clubes" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Todos los clubes</SelectItem>
-              {clubs.map((club) => (
-                <SelectItem key={club.id} value={club.id}>
-                  {club.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="text-muted-foreground">Club</span>
+              <SelectValue>
+                <ClubOption name={club?.name} />
+              </SelectValue>
+            </span>
+          </SelectTrigger>
+          <SelectContent align="start">
+            <SelectItem value="all">Todos</SelectItem>
+            {clubs.map((item) => (
+              <SelectItem key={item.id} value={item.id}>
+                <ClubOption name={item.name} />
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       ) : null}
-    </div>
+      {isCurrent ? null : (
+        <Button
+          variant="ghost"
+          className="text-muted-foreground"
+          aria-disabled={pending}
+          onClick={() => {
+            // This button leaves once the current period loads.
+            periodRef.current?.focus();
+            navigate(currentStart);
+          }}
+        >
+          <RotateCcwIcon aria-hidden="true" />
+          {currentLabel}
+        </Button>
+      )}
+    </search>
+  );
+}
+
+function ClubOption({ name }: { name?: string }) {
+  if (!name) return <span className="truncate font-medium">Todos</span>;
+  return (
+    <span className="flex min-w-0 items-center gap-2">
+      <span
+        aria-hidden="true"
+        className={`size-2 shrink-0 rounded-full ${getClubDotColor(name)}`}
+      />
+      <span className="truncate font-medium">{name}</span>
+    </span>
   );
 }

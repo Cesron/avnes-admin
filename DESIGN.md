@@ -2,8 +2,8 @@
 name: "AVNES"
 description: "Existing visual system and shipped admin/coordinator weekly dashboard."
 colors:
-  primary: "oklch(0.685 0.169 237.323)"
-  primary-foreground: "oklch(0.145 0 0)"
+  primary: "oklch(0.51 0.111 237.323)"
+  primary-foreground: "oklch(1 0 0)"
   background: "oklch(1 0 0)"
   foreground: "oklch(0.145 0 0)"
   card: "oklch(1 0 0)"
@@ -15,15 +15,16 @@ colors:
   border: "oklch(0.922 0 0)"
   input: "oklch(0.65 0 0)"
   ring: "oklch(0.62 0.14 237.323)"
-  destructive: "oklch(0.577 0.245 27.325)"
-  amber-subtle: "oklch(0.962 0.059 90)"
-  amber-subtle-foreground: "oklch(0.5 0.15 75)"
-  blue-subtle: "oklch(0.95 0.04 230)"
-  blue-subtle-foreground: "oklch(0.42 0.18 230)"
+  destructive: "oklch(0.53 0.195 25)"
+  amber-subtle: "oklch(0.96 0.027 72)"
+  amber-subtle-foreground: "oklch(0.44 0.084 72)"
+  blue-subtle: "oklch(0.96 0.019 237.323)"
+  blue-subtle-foreground: "oklch(0.44 0.085 237.323)"
   sidebar: "oklch(0.985 0 0)"
   sidebar-foreground: "oklch(0.145 0 0)"
   sidebar-accent: "oklch(0.97 0 0)"
   sidebar-accent-foreground: "oklch(0.205 0 0)"
+  dark-primary: "oklch(0.55 0.12 237.323)"
   dark-background: "oklch(0.145 0 0)"
   dark-foreground: "oklch(0.985 0 0)"
   dark-card: "oklch(0.205 0 0)"
@@ -34,11 +35,11 @@ colors:
   dark-accent-foreground: "oklch(0.985 0 0)"
   dark-border: "oklch(1 0 0 / 10%)"
   dark-input: "oklch(0.52 0 0)"
-  dark-destructive: "oklch(0.704 0.191 22.216)"
-  dark-amber-subtle: "oklch(0.22 0.06 75)"
-  dark-amber-subtle-foreground: "oklch(0.86 0.14 80)"
-  dark-blue-subtle: "oklch(0.2 0.05 230)"
-  dark-blue-subtle-foreground: "oklch(0.85 0.1 230)"
+  dark-destructive: "oklch(0.72 0.15 25)"
+  dark-amber-subtle: "oklch(0.27 0.035 72)"
+  dark-amber-subtle-foreground: "oklch(0.84 0.085 72)"
+  dark-blue-subtle: "oklch(0.27 0.036 237.323)"
+  dark-blue-subtle-foreground: "oklch(0.84 0.077 237.323)"
   dark-sidebar: "oklch(0.205 0 0)"
   dark-sidebar-foreground: "oklch(0.985 0 0)"
   dark-sidebar-accent: "oklch(0.269 0 0)"
@@ -139,7 +140,7 @@ The established blue sits on neutral light or dark surfaces. Frontmatter preserv
 
 ### Primary
 
-AVNES blue supplies actions, focus and attendance measures. Its foreground remains the existing dark text token. Blue text and icons use the blue subtle foreground, because primary on light surfaces falls below 4.5:1; the light ring is a darker step of the same hue. Blue subtle tokens support quieter semantic emphasis.
+AVNES blue supplies actions, focus and attendance measures. Its foreground is always white, so primary stays dark enough for 4.5:1 at rest and on hover: lightness 0.51 in light and 0.55 in dark, where bars and checkboxes also need 3:1 against dark surfaces. Blue text and icons use the blue subtle foreground, because primary on dark surfaces falls below 4.5:1; the ring is a lighter step of the same hue. Blue subtle tokens support quieter semantic emphasis.
 
 ### Neutral
 
@@ -147,7 +148,9 @@ Background is the page canvas; card and sidebar distinguish contained surfaces. 
 
 ### Status
 
-Amber subtle tokens express incomplete registration. Destructive retains its error role. The other existing chart and subtle colors remain in the stylesheet; this scoped record does not redefine them. Sidecar tonal ramps are panel visualization samples, not additional application palette tokens.
+Six hues (blue, green, purple, pink, red, amber) share one four-step recipe per theme: subtle fills a surface, subtle-border draws its hairline, subtle-foreground carries text and icons, and solid paints dots and bars at 3:1 or more. Every hue uses the same lightness per step, so no color outweighs another, and all values stay inside sRGB.
+
+Color carries meaning, never decoration. Blue is the brand and the default for metric icons; green, amber and red report status; purple and pink identify clubs, alongside blue and green. Attributes such as gender, role and activity type stay neutral, except Administrador and Recurrente in blue. Amber also marks incomplete registration. Destructive retains its error role. Sidecar tonal ramps are panel visualization samples, not additional application palette tokens.
 
 **The Semantic Theme Rule.** Use existing semantic CSS variables so light and dark treatments switch together.
 
@@ -161,7 +164,7 @@ Geist is loaded through next/font/google and exposed as --font-geist-sans. Front
 
 The existing authenticated shell centers content at a maximum of 72rem, with horizontal padding of 16px / 24px / 32px at base / medium / large sizes. The inset sidebar uses 16rem expanded, 3rem collapsed and 18rem in the mobile sheet. Safe-area padding remains on the stable app wrapper.
 
-Dashboard-specific composition: title and activity action, weekly/club filters, summary strip, conditional registration notice, one dominant comparison container, pending work, then calculation disclosure. The section rhythm is 28px. The summary becomes three columns at 640px. Comparison rows use a 1 : 1.2 : 1 grid at 1024px with 32px gaps; below that width each entity becomes a labelled stacked record. Container padding grows from 20px to 24px at 640px. Search and sort controls stack on small screens. This composition is scoped to .impeccable/surfaces/dashboard.md.
+Dashboard-specific composition: title and activity action, one filter row, summary card, comparison, pending work, then calculation disclosure. The section rhythm is 32px; the filters sit 24px above their results. The filter row holds the period stepper, the week/month segment, the club select and, away from the current period, a return action; it stays mounted while only the results reload. The summary card becomes three columns at a 576px container. Comparison rows use a 1 : 1.2 : 1 grid from a 672px container with 32px gaps; below that each entity becomes a labelled stacked record. Every bar ends in its figure at the trailing edge. A period without expected records replaces summary and comparison with one empty state. This composition is scoped to .impeccable/surfaces/dashboard.md.
 
 Implementation evidence: .impeccable/review/dashboard/desktop-dark.png, mobile-dark.png and desktop-light.png. These are implementation captures, not an approved image composition.
 
@@ -181,7 +184,7 @@ Shared primary, outline and ghost variants retain medium corners, medium-weight 
 
 ### Inputs / Fields
 
-Fields use the input stroke, muted placeholder, medium corners and extra-small shadow. Heights change from 44px to 36px at the medium breakpoint. Dark fields use input color at 12% opacity. Focus changes the border and adds the shared ring; invalid fields use destructive styling. Dashboard controls retain visible labels.
+Fields use the input stroke, muted placeholder, medium corners and extra-small shadow. Heights change from 44px to 36px at the medium breakpoint. Dark fields use input color at 12% opacity. Focus changes the border and adds the shared ring; invalid fields use destructive styling. Dashboard filters show their scope inside the control ("Club · Todos") and keep a full accessible name.
 
 ### Navigation
 
@@ -189,7 +192,7 @@ The existing role-aware sidebar retains the AVNES logo, labelled links, active a
 
 ### Chips
 
-The existing badge is compact, fully rounded and medium-weight, with primary and subtle semantic variants. Clubes/Grupos is a pressed-button group rather than a badge filter: the selected control uses the canvas background and small shadow within a muted track.
+The existing badge is compact, fully rounded and medium-weight, with primary and subtle semantic variants. Subtle badges carry a same-hue hairline; club and status badges add a solid dot, always beside their label. Clubes/Grupos and Semana/Mes are pressed-button groups rather than badge filters: the selected control is raised within a muted track, 8px outside and 6px inside.
 
 ### Cards / Containers
 
@@ -197,7 +200,7 @@ Shared cards use semantic card colors, extra-large corners, a border, 20px verti
 
 ### Weekly comparison
 
-Attendance bars are blue and 8px tall; registration bars use muted foreground and are 6px tall. Both share full-width tracks. Explicit percentages, denominators and pending labels communicate meaning independently of color. Missing results display Sin datos, and disclosure exposes exact counts. Club links preserve the week. Search, ordering and club/group switching operate on one surface. Bars have no entrance animation; controls retain state transitions. Empty weeks explain the absence of expected records and offer the previous week.
+Attendance bars are blue and registration bars muted foreground; both are 8px tall with full-width tracks. Explicit percentages, counts and pending labels communicate meaning independently of color. Missing results display Sin datos. Counts of present, absent and excused sit under each bar. Club links preserve the period, and a club selection opens on its groups. Search appears only above six rows. Bars have no entrance animation; controls retain state transitions.
 
 ## Do's and Don'ts
 
