@@ -15,40 +15,40 @@ const TONE_STYLES: Record<
   { iconBg: string; iconFg: string; bar: string; track: string }
 > = {
   blue: {
-    iconBg: "bg-blue-subtle",
+    iconBg: "border-blue-subtle-border bg-blue-subtle",
     iconFg: "text-blue-subtle-foreground",
-    bar: "bg-blue-subtle-foreground/70",
-    track: "bg-blue-subtle/50",
+    bar: "bg-blue-solid",
+    track: "bg-blue-subtle",
   },
   green: {
-    iconBg: "bg-green-subtle",
+    iconBg: "border-green-subtle-border bg-green-subtle",
     iconFg: "text-green-subtle-foreground",
-    bar: "bg-green-subtle-foreground/70",
-    track: "bg-green-subtle/50",
+    bar: "bg-green-solid",
+    track: "bg-green-subtle",
   },
   red: {
-    iconBg: "bg-red-subtle",
+    iconBg: "border-red-subtle-border bg-red-subtle",
     iconFg: "text-red-subtle-foreground",
-    bar: "bg-red-subtle-foreground/70",
-    track: "bg-red-subtle/50",
+    bar: "bg-red-solid",
+    track: "bg-red-subtle",
   },
   amber: {
-    iconBg: "bg-amber-subtle",
+    iconBg: "border-amber-subtle-border bg-amber-subtle",
     iconFg: "text-amber-subtle-foreground",
-    bar: "bg-amber-subtle-foreground/70",
-    track: "bg-amber-subtle/50",
+    bar: "bg-amber-solid",
+    track: "bg-amber-subtle",
   },
   purple: {
-    iconBg: "bg-purple-subtle",
+    iconBg: "border-purple-subtle-border bg-purple-subtle",
     iconFg: "text-purple-subtle-foreground",
-    bar: "bg-purple-subtle-foreground/70",
-    track: "bg-purple-subtle/50",
+    bar: "bg-purple-solid",
+    track: "bg-purple-subtle",
   },
   pink: {
-    iconBg: "bg-pink-subtle",
+    iconBg: "border-pink-subtle-border bg-pink-subtle",
     iconFg: "text-pink-subtle-foreground",
-    bar: "bg-pink-subtle-foreground/70",
-    track: "bg-pink-subtle/50",
+    bar: "bg-pink-solid",
+    track: "bg-pink-subtle",
   },
 };
 
@@ -107,7 +107,7 @@ export function KpiCard({
         </CardDescription>
         <div
           className={cn(
-            "flex size-10 shrink-0 items-center justify-center rounded-full",
+            "flex size-10 shrink-0 items-center justify-center rounded-full border",
             t.iconBg,
           )}
           aria-hidden="true"

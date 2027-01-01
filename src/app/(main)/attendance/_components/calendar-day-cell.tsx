@@ -26,7 +26,7 @@ export function CalendarDayCell({
         !isCurrentMonth
           ? "bg-muted/30"
           : isToday
-            ? "border-primary bg-primary/5"
+            ? "border-primary bg-blue-subtle/50"
             : "bg-card",
       )}
     >

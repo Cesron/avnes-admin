@@ -53,7 +53,6 @@ export async function MentorDashboard({ groupIds }: MentorDashboardProps) {
           value={overview.childrenCount}
           description="Niños asignados a mis grupos"
           icon={BabyIcon}
-          iconClassName="bg-blue-subtle text-blue-subtle-foreground"
         />
         <KpiCard
           title="Asistencia del mes"
@@ -68,14 +67,12 @@ export async function MentorDashboard({ groupIds }: MentorDashboardProps) {
               : "Sin registros este mes"
           }
           icon={CalendarCheckIcon}
-          iconClassName="bg-green-subtle text-green-subtle-foreground"
         />
         <KpiCard
           title="Próximas actividades"
           value={overview.upcomingActivities}
           description="En los siguientes 7 días"
           icon={CalendarClockIcon}
-          iconClassName="bg-amber-subtle text-amber-subtle-foreground"
         />
       </div>
 

@@ -90,7 +90,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
               )}
             </>
           ) : (
-            <Badge variant="purple-subtle">Única</Badge>
+            <Badge variant="secondary">Única</Badge>
           )}
         </div>
 

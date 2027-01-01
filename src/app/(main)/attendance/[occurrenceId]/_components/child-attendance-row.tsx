@@ -13,21 +13,21 @@ const options = [
     label: "Presente",
     icon: CheckIcon,
     selected:
-      "bg-green-subtle text-green-subtle-foreground border-green-subtle-foreground hover:bg-green-subtle hover:text-green-subtle-foreground",
+      "border-green-solid bg-green-subtle text-green-subtle-foreground hover:bg-green-subtle hover:text-green-subtle-foreground dark:border-green-solid dark:bg-green-subtle dark:hover:bg-green-subtle",
   },
   {
     status: "absent",
     label: "Ausente",
     icon: XIcon,
     selected:
-      "bg-red-subtle text-red-subtle-foreground border-red-subtle-foreground hover:bg-red-subtle hover:text-red-subtle-foreground",
+      "border-red-solid bg-red-subtle text-red-subtle-foreground hover:bg-red-subtle hover:text-red-subtle-foreground dark:border-red-solid dark:bg-red-subtle dark:hover:bg-red-subtle",
   },
   {
     status: "excused",
     label: "Permiso",
     icon: HelpCircleIcon,
     selected:
-      "bg-amber-subtle text-amber-subtle-foreground border-amber-subtle-foreground hover:bg-amber-subtle hover:text-amber-subtle-foreground",
+      "border-amber-solid bg-amber-subtle text-amber-subtle-foreground hover:bg-amber-subtle hover:text-amber-subtle-foreground dark:border-amber-solid dark:bg-amber-subtle dark:hover:bg-amber-subtle",
   },
 ] as const;
 export function ChildAttendanceRow({

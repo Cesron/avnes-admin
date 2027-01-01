@@ -165,7 +165,7 @@ export default async function ChildAttendanceHistoryPage({
                           </time>
                         </p>
                       </div>
-                      <Badge variant={variants[item.status] ?? "secondary"}>
+                      <Badge variant={variants[item.status] ?? "secondary"} dot>
                         {labels[item.status] ?? item.status}
                       </Badge>
                     </div>

@@ -52,6 +52,7 @@ export function GroupDetailHeader({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Badge
               variant={getClubBadgeVariant(group.club_name)}
+              dot
               className="max-w-full whitespace-normal"
             >
               {group.club_name}

@@ -72,7 +72,7 @@ export function AttendanceAgendaView({
             {/* Day header */}
             <div
               className={`flex items-center gap-3 px-3 py-2 border-b ${
-                isToday ? "bg-primary/5" : "bg-muted/30"
+                isToday ? "bg-blue-subtle/50" : "bg-muted/30"
               }`}
             >
               <div className="flex items-center gap-2">

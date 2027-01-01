@@ -109,11 +109,7 @@ export function ChildCard({
                 {age} {age === 1 ? "año" : "años"}
               </span>
             )}
-            <Badge
-              variant={child.gender === "M" ? "blue-subtle" : "purple-subtle"}
-            >
-              {getGenderLabel(child.gender)}
-            </Badge>
+            <Badge variant="secondary">{getGenderLabel(child.gender)}</Badge>
           </div>
         </CardHeader>
         <CardContent className="flex flex-1 flex-col gap-5 px-5 pt-6 sm:px-6">

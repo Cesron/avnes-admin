@@ -96,7 +96,7 @@ export function OccurrenceHeader({
           {visibleGroups.map((group) => (
             <span
               key={group.id}
-              className="inline-flex max-w-full items-center rounded-full wrap-anywhere bg-blue-subtle px-2.5 py-0.5 text-xs font-medium text-blue-subtle-foreground"
+              className="inline-flex max-w-full items-center rounded-full border border-blue-subtle-border wrap-anywhere bg-blue-subtle px-2.5 py-0.5 text-xs font-medium text-blue-subtle-foreground"
             >
               {group.name} ({group.club_name})
             </span>

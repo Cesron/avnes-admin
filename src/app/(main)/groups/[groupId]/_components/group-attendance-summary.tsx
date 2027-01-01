@@ -109,7 +109,7 @@ export function GroupAttendanceSummary({
           semana o un mes anterior.
         </p>
       ) : s.pending > 0 ? (
-        <div className="flex items-start gap-2 border-t bg-amber-subtle px-5 py-3 text-sm text-amber-subtle-foreground sm:px-6">
+        <div className="flex items-start gap-2 border-t border-amber-subtle-border bg-amber-subtle px-5 py-3 text-sm text-amber-subtle-foreground sm:px-6">
           <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           <p>
             Hay {s.pending}{" "}

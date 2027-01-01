@@ -12,17 +12,21 @@ const CLUB_BADGE_MAP: Record<string, BadgeVariant> = {
 };
 
 const CLUB_DOT_COLOR_MAP: Record<string, string> = {
-  Jouse: "bg-blue-500",
-  Samuel: "bg-green-500",
-  "Moises Parvulos": "bg-purple-500",
-  "Moises Maternal": "bg-pink-500",
+  Jouse: "bg-blue-solid",
+  Samuel: "bg-green-solid",
+  "Moises Parvulos": "bg-purple-solid",
+  "Moises Maternal": "bg-pink-solid",
 };
 
-const CLUB_TEXT_COLOR_MAP: Record<string, string> = {
-  Jouse: "text-blue-500",
-  Samuel: "text-green-500",
-  "Moises Parvulos": "text-purple-500",
-  "Moises Maternal": "text-pink-500",
+const CLUB_AVATAR_COLOR_MAP: Record<string, string> = {
+  Jouse:
+    "border-blue-subtle-border bg-blue-subtle text-blue-subtle-foreground",
+  Samuel:
+    "border-green-subtle-border bg-green-subtle text-green-subtle-foreground",
+  "Moises Parvulos":
+    "border-purple-subtle-border bg-purple-subtle text-purple-subtle-foreground",
+  "Moises Maternal":
+    "border-pink-subtle-border bg-pink-subtle text-pink-subtle-foreground",
 };
 
 export function getClubBadgeVariant(clubName: string): BadgeVariant {
@@ -30,9 +34,9 @@ export function getClubBadgeVariant(clubName: string): BadgeVariant {
 }
 
 export function getClubDotColor(clubName: string): string {
-  return CLUB_DOT_COLOR_MAP[clubName] ?? "bg-blue-500";
+  return CLUB_DOT_COLOR_MAP[clubName] ?? "bg-blue-solid";
 }
 
-export function getClubTextColor(clubName: string): string {
-  return CLUB_TEXT_COLOR_MAP[clubName] ?? "text-blue-500";
+export function getClubAvatarColor(clubName: string): string {
+  return CLUB_AVATAR_COLOR_MAP[clubName] ?? CLUB_AVATAR_COLOR_MAP.Jouse;
 }

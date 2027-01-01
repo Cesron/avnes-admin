@@ -29,7 +29,7 @@ export async function HomeKpiCards() {
         value={overview.activitiesCount}
         description="Actividades programadas"
         icon={CalendarDaysIcon}
-        tone="purple"
+        tone="blue"
         index={1}
       />
       <KpiCard
@@ -45,7 +45,7 @@ export async function HomeKpiCards() {
             : "Sin registros este mes"
         }
         icon={CalendarCheckIcon}
-        tone="green"
+        tone="blue"
         progress={
           overview.attendanceTotal > 0 ? overview.attendancePct : undefined
         }

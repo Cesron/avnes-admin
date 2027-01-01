@@ -19,9 +19,11 @@ function getInitials(name: string): string {
 
 function attendanceColor(pct: number, hasData: boolean): string {
   if (!hasData) return "bg-muted text-muted-foreground";
-  if (pct >= 85) return "bg-green-subtle text-green-subtle-foreground";
-  if (pct >= 70) return "bg-amber-subtle text-amber-subtle-foreground";
-  return "bg-red-subtle text-red-subtle-foreground";
+  if (pct >= 85)
+    return "border-green-subtle-border bg-green-subtle text-green-subtle-foreground";
+  if (pct >= 70)
+    return "border-amber-subtle-border bg-amber-subtle text-amber-subtle-foreground";
+  return "border-red-subtle-border bg-red-subtle text-red-subtle-foreground";
 }
 
 export function MentorChildrenList({ items }: MentorChildrenListProps) {

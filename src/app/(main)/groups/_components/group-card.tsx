@@ -63,6 +63,7 @@ export function GroupCard({ group }: GroupCardProps) {
 
             <Badge
               variant={getClubBadgeVariant(group.club_name)}
+              dot
               className="w-fit"
             >
               {group.club_name}

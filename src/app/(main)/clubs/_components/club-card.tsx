@@ -12,7 +12,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { cn } from "@/lib/cn";
 import type { Club } from "@/types/club";
+import { getClubAvatarColor } from "@/utils/club-colors";
 import { useEditClub } from "../_context/edit-club-context";
 
 interface ClubCardProps {
@@ -40,7 +42,12 @@ export function ClubCard({ club }: ClubCardProps) {
       <CardHeader>
         <div className="flex items-start gap-3 min-w-0">
           <Avatar className="size-12 shrink-0">
-            <AvatarFallback className="text-sm font-semibold bg-blue-subtle text-blue-subtle-foreground">
+            <AvatarFallback
+              className={cn(
+                "border text-sm font-semibold",
+                getClubAvatarColor(club.name),
+              )}
+            >
               {getInitials(club.name)}
             </AvatarFallback>
           </Avatar>

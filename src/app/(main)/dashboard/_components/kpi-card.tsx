@@ -32,8 +32,9 @@ export function KpiCard({
         </CardTitle>
         <div
           className={cn(
-            "flex size-9 items-center justify-center rounded-lg",
-            iconClassName ?? "bg-blue-subtle text-blue-subtle-foreground",
+            "flex size-9 items-center justify-center rounded-lg border",
+            iconClassName ??
+              "border-blue-subtle-border bg-blue-subtle text-blue-subtle-foreground",
           )}
         >
           <Icon className="size-5" />

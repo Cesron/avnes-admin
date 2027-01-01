@@ -18,5 +18,9 @@ const variants: Record<
 };
 
 export function StatusBadge({ status }: { status: UniversityStudentStatus }) {
-  return <Badge variant={variants[status]}>{STATUS_LABELS[status]}</Badge>;
+  return (
+    <Badge variant={variants[status]} dot>
+      {STATUS_LABELS[status]}
+    </Badge>
+  );
 }
