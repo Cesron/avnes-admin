@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { AppLoadingSkeleton } from "@/components/app-loading-skeleton";
 import { AppSidebar } from "@/components/layout/app-sidebar";
+import { MobileNav } from "@/components/layout/mobile-nav";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { verifySession } from "@/lib/auth-utils";
 import type { UserRole } from "@/types/user";
@@ -27,6 +28,7 @@ async function AuthenticatedLayout({
           <div className="w-full max-w-6xl mx-auto">{children}</div>
         </div>
       </SidebarInset>
+      <MobileNav userRole={userRole} />
     </SidebarProvider>
   );
 }

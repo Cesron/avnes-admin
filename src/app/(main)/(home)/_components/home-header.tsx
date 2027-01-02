@@ -13,7 +13,7 @@ export function HomeHeader() {
       <SidebarTrigger className="-ms-1" />
       <Separator
         orientation="vertical"
-        className="me-2 data-[orientation=vertical]:h-4"
+        className="me-2 data-[orientation=vertical]:h-4 max-md:hidden"
       />
       <Breadcrumb>
         <BreadcrumbList>

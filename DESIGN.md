@@ -162,7 +162,7 @@ Geist is loaded through next/font/google and exposed as --font-geist-sans. Front
 
 ## Layout
 
-The existing authenticated shell centers content at a maximum of 72rem, with horizontal padding of 16px / 24px / 32px at base / medium / large sizes. The inset sidebar uses 16rem expanded, 3rem collapsed and 18rem in the mobile sheet. Safe-area padding remains on the stable app wrapper.
+The existing authenticated shell centers content at a maximum of 72rem, with horizontal padding of 16px / 24px / 32px at base / medium / large sizes. The inset sidebar uses 16rem expanded and 3rem collapsed. Safe-area padding, plus the height of the mobile bottom bar, remains on the stable app wrapper.
 
 Dashboard-specific composition: title and activity action, one filter row, summary card, comparison, pending work, then calculation disclosure. The section rhythm is 32px; the filters sit 24px above their results. The filter row holds the period stepper, the week/month segment, the club select and, away from the current period, a return action; it stays mounted while only the results reload. The summary card becomes three columns at a 576px container. Comparison rows use a 1 : 1.2 : 1 grid from a 672px container with 32px gaps; below that each entity becomes a labelled stacked record. Every bar ends in its figure at the trailing edge. A period without expected records replaces summary and comparison with one empty state. This composition is scoped to .impeccable/surfaces/dashboard.md.
 
@@ -188,7 +188,9 @@ Fields use the input stroke, muted placeholder, medium corners and extra-small s
 
 ### Navigation
 
-The existing role-aware sidebar retains the AVNES logo, labelled links, active accent background and blue active icon. It collapses to icons on desktop and a sheet on mobile. Route changes close the mobile sheet. This is an existing shell, not a navigation redesign.
+The existing role-aware sidebar retains the AVNES logo, labelled links, active accent background and blue active icon. Its sections are Dashboard (no visible heading), Programa infantil, Educación superior and Configuración, and the mobile panel reuses them. It collapses to icons from 768px up; below that it is not rendered and its toggle is hidden.
+
+Phones use a fixed 64px bottom bar plus the bottom safe area. Dashboard, Familias and Niños hold the same place for every role; the fourth place is Universitarios for administrators and Asistencia for coordinators and mentors, who cannot open the university module. Tab widths follow their labels. The fifth button opens a bottom panel. It reads "Más" when the role has further sections and "Cuenta" when it only holds the account. The panel leads with the logo, which links to Inicio, and ends with profile, theme, installation and sign-out. The current tab pairs a blue subtle pill with a heavier icon and label; pages reached from the panel mark its button. Sections live in src/components/layout/navigation.ts, and a test checks that phones and sidebar offer the same ones per role. Anything that must clear the bar reads --mobile-nav-height, which is 0 where there is no bar.
 
 ### Chips
 

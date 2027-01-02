@@ -301,11 +301,29 @@
   scrollbar-gutter: stable;
 }
 
+/* Phones get a fixed bottom bar. Everything that has to clear it (page padding,
+   focus scrolling, toasts) reads this height, which is 0 where there is no bar. */
+:root {
+  --mobile-nav-height: 0px;
+}
+@media (width < 48rem) {
+  :root:has([data-slot="mobile-nav"]) {
+    --mobile-nav-height: 4rem;
+  }
+}
+html {
+  scroll-padding-bottom: calc(
+    var(--mobile-nav-height) +
+    env(safe-area-inset-bottom)
+  );
+}
+
 /* Radix scroll locking rewrites body padding. Keep safe areas on a stable
    content wrapper so opening a modal or mobile sidebar cannot resize the page. */
 .app-safe-area {
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
-    env(safe-area-inset-bottom) env(safe-area-inset-left);
+    calc(env(safe-area-inset-bottom) + var(--mobile-nav-height))
+    env(safe-area-inset-left);
 }
 
 /* Keep fixed navigation clear of the notch and home indicator in installed apps. */
@@ -313,7 +331,8 @@
   min-height: calc(
     100svh -
     env(safe-area-inset-top) -
-    env(safe-area-inset-bottom)
+    env(safe-area-inset-bottom) -
+    var(--mobile-nav-height)
   );
 }
 

@@ -52,7 +52,7 @@ export function OccurrenceHeader({
     <header className="flex flex-col gap-4 min-h-20 py-4 shrink-0 border-b">
       <div className="flex flex-wrap gap-3 items-center">
         <SidebarTrigger className="-ms-1" />
-        <Button asChild variant="ghost" className="lg:hidden">
+        <Button asChild variant="ghost" className="max-md:-ms-3 lg:hidden">
           <Link href="/attendance">
             <ArrowLeftIcon aria-hidden="true" />
             Actividades

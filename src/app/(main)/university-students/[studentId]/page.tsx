@@ -48,7 +48,7 @@ export default async function UniversityStudentProfilePage({
     >
       <header className="flex min-h-20 items-center gap-2 border-b py-4">
         <SidebarTrigger className="-ms-1" />
-        <Button asChild variant="ghost" className="min-h-11">
+        <Button asChild variant="ghost" className="min-h-11 max-md:-ms-3">
           <Link href="/university-students">
             <ArrowLeftIcon aria-hidden="true" />
             Volver a universitarios

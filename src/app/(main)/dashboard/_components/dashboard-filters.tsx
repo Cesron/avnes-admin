@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useTransition } from "react";
+import { SegmentedControl } from "@/components/segmented-control";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -24,7 +25,6 @@ import {
 } from "@/lib/dashboard-period";
 import { dashboardWeek } from "@/lib/dashboard-week";
 import { getClubDotColor } from "@/utils/club-colors";
-import { SegmentedControl } from "./segmented-control";
 
 const RECENT_PERIODS = 12;
 const VIEWS = [

@@ -2,10 +2,6 @@
 
 import { LogOutIcon, MoreHorizontalIcon, UserRoundIcon } from "lucide-react";
 import Link from "next/link";
-import { unstable_rethrow } from "next/navigation";
-import { toast } from "sonner";
-
-import { logoutAction } from "@/actions/logout";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -17,34 +13,11 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  useSidebar,
 } from "@/components/ui/sidebar";
-import { authClient } from "@/lib/auth-client";
+import { useAccount } from "./use-account";
 
 export function NavUser() {
-  const session = authClient.useSession();
-  const user = session.data?.user;
-
-  const { isMobile, setOpenMobile } = useSidebar();
-
-  const fallbackName =
-    user?.name
-      .split(" ")
-      .slice(0, 2)
-      .map((n) => n.charAt(0).toUpperCase())
-      .join("") ?? "U";
-
-  async function handleLogout() {
-    try {
-      const result = await logoutAction();
-      if (!result?.serverError) return;
-    } catch (error) {
-      unstable_rethrow(error);
-    }
-    toast.error("No se pudo cerrar la sesión. Inténtalo de nuevo.", {
-      duration: Number.POSITIVE_INFINITY,
-    });
-  }
+  const { user, initials, logout } = useAccount();
 
   return (
     <SidebarMenu>
@@ -62,7 +35,7 @@ export function NavUser() {
                   referrerPolicy="no-referrer"
                   className="object-cover"
                 />
-                <AvatarFallback>{fallbackName}</AvatarFallback>
+                <AvatarFallback>{initials}</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight ms-1">
                 <span className="truncate font-medium">{user?.name}</span>
@@ -74,15 +47,12 @@ export function NavUser() {
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-            side={isMobile ? "bottom" : "right"}
+            side="right"
             align="end"
             sideOffset={4}
           >
             <DropdownMenuItem asChild className="gap-3 px-1">
-              <Link
-                href="/profile"
-                onClick={() => isMobile && setOpenMobile(false)}
-              >
+              <Link href="/profile">
                 <UserRoundIcon
                   size={20}
                   className="text-muted-foreground/70"
@@ -91,7 +61,7 @@ export function NavUser() {
                 <span>Mi perfil</span>
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuItem className="gap-3 px-1" onClick={handleLogout}>
+            <DropdownMenuItem className="gap-3 px-1" onClick={logout}>
               <LogOutIcon
                 size={20}
                 className="text-muted-foreground/70"

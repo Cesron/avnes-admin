@@ -10,6 +10,9 @@ import {
 import { useTheme } from "next-themes";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 
+const aboveMobileNav = (gap: string) =>
+  `calc(${gap} + var(--mobile-nav-height) + env(safe-area-inset-bottom))`;
+
 const Toaster = ({ ...props }: ToasterProps) => {
   const { resolvedTheme } = useTheme();
   return (
@@ -37,6 +40,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
       containerAriaLabel="Notificaciones"
       toastOptions={{ closeButtonAriaLabel: "Cerrar notificación" }}
       position="bottom-center"
+      offset={{ bottom: aboveMobileNav("24px") }}
+      mobileOffset={{ bottom: aboveMobileNav("16px") }}
       {...props}
     />
   );

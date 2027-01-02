@@ -23,7 +23,8 @@ sobrescriba al abrirse.
 
 Publicar el panel en **HTTPS**. Los archivos del manifiesto e iconos deben ser
 públicos, sin redirecciones al login. El botón **Instalar aplicación** aparece en
-el login y en el menú lateral y se oculta al abrir AVNES en modo aplicación.
+el login, en el menú lateral y, en teléfonos, en el panel **Más** o **Cuenta** de la
+barra inferior, y se oculta al abrir AVNES en modo aplicación.
 
 - **Android (Chrome):** tocar el botón y confirmar el diálogo nativo cuando esté
   disponible. Como alternativa, menú ⋮ → Instalar aplicación / Agregar a pantalla

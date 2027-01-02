@@ -15,7 +15,7 @@ type DashboardHeaderProps = {
 export function DashboardHeader({ userName, subtitle }: DashboardHeaderProps) {
   return (
     <header className="flex flex-wrap gap-3 min-h-20 py-4 shrink-0 items-center border-b">
-      <div className="flex flex-1 items-center gap-2">
+      <div className="flex flex-1 items-center gap-2 max-md:hidden">
         <SidebarTrigger className="-ms-1" />
         <div className="max-lg:hidden lg:contents">
           <Separator
@@ -32,7 +32,7 @@ export function DashboardHeader({ userName, subtitle }: DashboardHeaderProps) {
         </div>
       </div>
 
-      <div className="text-right">
+      <div className="md:text-right">
         <p className="text-sm font-medium leading-tight">Hola, {userName}</p>
         {subtitle && (
           <p className="text-xs text-muted-foreground">{subtitle}</p>

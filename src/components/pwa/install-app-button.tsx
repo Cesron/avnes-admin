@@ -1,6 +1,7 @@
 "use client";
 
 import { DownloadIcon } from "lucide-react";
+import type React from "react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,9 +12,18 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
+import { cn } from "@/lib/cn";
 import { usePwa } from "./pwa-provider";
 
-export function InstallAppButton({ sidebar = false }: { sidebar?: boolean }) {
+export function InstallAppButton({
+  sidebar = false,
+  variant = "outline",
+  className,
+}: {
+  sidebar?: boolean;
+  variant?: React.ComponentProps<typeof Button>["variant"];
+  className?: string;
+}) {
   const { available, isIOS, install } = usePwa();
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
@@ -50,8 +60,8 @@ export function InstallAppButton({ sidebar = false }: { sidebar?: boolean }) {
       ) : (
         <Button
           type="button"
-          variant="outline"
-          className="w-full"
+          variant={variant}
+          className={cn("w-full", className)}
           onClick={handleInstall}
           disabled={pending}
         >

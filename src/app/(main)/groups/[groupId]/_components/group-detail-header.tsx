@@ -28,7 +28,7 @@ export function GroupDetailHeader({
         <SidebarTrigger className="-ms-1" />
         <Separator
           orientation="vertical"
-          className="me-2 data-[orientation=vertical]:h-4"
+          className="me-2 data-[orientation=vertical]:h-4 max-md:hidden"
         />
         <Breadcrumb className="min-w-0">
           <BreadcrumbList className="flex-nowrap">

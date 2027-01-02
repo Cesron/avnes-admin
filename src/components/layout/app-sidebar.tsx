@@ -1,22 +1,7 @@
 "use client";
 
-import {
-  BabyIcon,
-  BlocksIcon,
-  BookMarkedIcon,
-  CalendarDaysIcon,
-  ClipboardCheckIcon,
-  GaugeIcon,
-  GraduationCapIcon,
-  HomeIcon,
-  UniversityIcon,
-  UserRoundCogIcon,
-  UsersRoundIcon,
-} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
 import { ModeToggle } from "@/components/layout/mode-toggle";
 import { NavUser } from "@/components/layout/nav-user";
 import { InstallAppButton } from "@/components/pwa/install-app-button";
@@ -32,79 +17,10 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { hasAccess } from "@/lib/permissions";
+import { cn } from "@/lib/cn";
 import type { UserRole } from "@/types/user";
 import { ActiveSidebarMenuItem } from "./active-sidebar-menu-button";
-
-const data = {
-  navMain: [
-    {
-      title: "General",
-      items: [
-        {
-          title: "Dashboard",
-          url: "/dashboard",
-          icon: GaugeIcon,
-        },
-        {
-          title: "Familias",
-          url: "/families",
-          icon: HomeIcon,
-        },
-        {
-          title: "Niños",
-          url: "/children",
-          icon: BabyIcon,
-        },
-        {
-          title: "Grupos",
-          url: "/groups",
-          icon: UsersRoundIcon,
-        },
-        {
-          title: "Actividades",
-          url: "/activities",
-          icon: CalendarDaysIcon,
-        },
-        {
-          title: "Asistencia",
-          url: "/attendance",
-          icon: ClipboardCheckIcon,
-        },
-        {
-          title: "Mentoras",
-          url: "/mentors",
-          icon: BookMarkedIcon,
-        },
-        {
-          title: "Clubes",
-          url: "/clubs",
-          icon: BlocksIcon,
-        },
-        {
-          title: "Usuarios",
-          url: "/users",
-          icon: UserRoundCogIcon,
-        },
-      ],
-    },
-    {
-      title: "Educación superior",
-      items: [
-        {
-          title: "Universitarios",
-          url: "/university-students",
-          icon: GraduationCapIcon,
-        },
-        {
-          title: "Universidades",
-          url: "/universities",
-          icon: UniversityIcon,
-        },
-      ],
-    },
-  ],
-};
+import { getSidebarNav } from "./navigation";
 
 function SidebarLogo() {
   return (
@@ -138,39 +54,26 @@ type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
 };
 
 export function AppSidebar({ userRole, ...props }: AppSidebarProps) {
-  const pathname = usePathname();
-  const { isMobile, setOpenMobile } = useSidebar();
-  const isFirstRender = useRef(true);
+  const { isMobile } = useSidebar();
 
-  // Cerrar el sidebar móvil al cambiar de ruta
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname triggers closing the mobile menu after navigation.
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-    if (isMobile) {
-      setOpenMobile(false);
-    }
-  }, [pathname, isMobile, setOpenMobile]);
-
-  const filteredNav = data.navMain
-    .map((group) => ({
-      ...group,
-      items: group.items.filter((item) => hasAccess(userRole, item.url)),
-    }))
-    .filter((group) => group.items.length > 0);
+  // Phones navigate with the bottom bar instead (see MobileNav).
+  if (isMobile) return null;
 
   return (
     <Sidebar collapsible="icon" variant="inset" {...props}>
-      <SidebarHeader className="h-16 max-md:mt-2 mb-2 justify-center">
+      <SidebarHeader className="h-16 mb-2 justify-center">
         <SidebarLogo />
       </SidebarHeader>
       <SidebarContent className="-mt-2">
-        <nav aria-label="Secciones" className="flex flex-col gap-2">
-          {filteredNav.map((item) => (
+        <nav aria-label="Secciones" className="flex flex-col">
+          {getSidebarNav(userRole).map((item) => (
             <SidebarGroup key={item.title}>
-              <SidebarGroupLabel className="uppercase tracking-wider text-muted-foreground">
+              <SidebarGroupLabel
+                className={cn(
+                  "uppercase tracking-wider text-muted-foreground",
+                  item.hideTitle && "sr-only",
+                )}
+              >
                 {item.title}
               </SidebarGroupLabel>
               <SidebarGroupContent>

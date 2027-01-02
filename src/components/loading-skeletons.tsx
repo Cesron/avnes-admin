@@ -203,6 +203,20 @@ export function AppShellSkeleton({ children }: { children: ReactNode }) {
       <main className="@container min-w-0 flex-1 bg-background px-4 md:my-2 md:mr-2 md:rounded-xl md:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">{children}</div>
       </main>
+      {/* Same slot as the real bar, so the page does not shift when it loads. */}
+      <div
+        data-slot="mobile-nav"
+        aria-hidden="true"
+        className="fixed inset-x-0 bottom-0 z-40 h-[calc(var(--mobile-nav-height)+env(safe-area-inset-bottom))] border-t bg-sidebar pb-[env(safe-area-inset-bottom)] md:hidden"
+      >
+        <div className="mx-auto flex h-full max-w-lg items-center">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="flex flex-1 justify-center">
+              <Skeleton className="h-10 w-12" />
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import { ArrowUpDownIcon, ArrowUpRightIcon, SearchIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { SegmentedControl } from "@/components/segmented-control";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -18,7 +19,6 @@ import type { AttendanceBreakdown } from "@/services/dashboard/get-weekly-dashbo
 import { getClubDotColor } from "@/utils/club-colors";
 import { normalizeString } from "@/utils/normalize-string";
 import { Measure } from "./measure";
-import { SegmentedControl } from "./segmented-control";
 
 export type ComparisonRow = AttendanceBreakdown & { percentage: number | null };
 type Order = "name" | "attendance" | "pending";

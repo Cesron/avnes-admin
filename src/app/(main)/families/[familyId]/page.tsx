@@ -33,7 +33,7 @@ export default async function FamilyDetailPage({
     <>
       <header className="flex min-h-20 items-center gap-2 border-b py-4">
         <SidebarTrigger className="-ms-1" />
-        <Button asChild variant="ghost" className="min-h-11">
+        <Button asChild variant="ghost" className="min-h-11 max-md:-ms-3">
           <Link href="/families">
             <ArrowLeftIcon aria-hidden="true" />
             Volver a familias

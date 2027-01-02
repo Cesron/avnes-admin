@@ -31,7 +31,7 @@ export default async function ProfilePage() {
         <SidebarTrigger className="-ms-1" />
         <Separator
           orientation="vertical"
-          className="data-[orientation=vertical]:h-4"
+          className="data-[orientation=vertical]:h-4 max-md:hidden"
         />
         <h1 className="text-xl font-semibold tracking-tight">Mi perfil</h1>
       </header>
