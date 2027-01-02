@@ -1,7 +1,7 @@
 # Skeletons de carga
 
 Cada página tiene un `loading.tsx`, incluyendo Inicio, Dashboard, las listas,
-Asistencia, el detalle de una actividad, Login y Registro. El layout protegido
+Asistencia, el detalle de una actividad y Login. El layout protegido
 también muestra un espejo de la ruta mientras verifica la sesión.
 
 Los bloques reutilizables viven en `src/components/loading-skeletons.tsx`.

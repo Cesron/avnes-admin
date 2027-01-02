@@ -47,6 +47,8 @@ export const auth = betterAuth({
   trustedOrigins: trustedAccountOrigins,
   emailAndPassword: {
     enabled: true,
+    // Accounts are created only by administrators, from /users.
+    disableSignUp: true,
     resetPasswordTokenExpiresIn: 30 * 60,
     revokeSessionsOnPasswordReset: true,
     sendResetPassword({ user, url }) {

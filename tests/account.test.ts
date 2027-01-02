@@ -296,3 +296,22 @@ test("changing the password checks the current password and revokes other sessio
     email,
   );
 });
+
+test("public sign-up is closed and administrators can still create accounts", async () => {
+  const { authForTest, post, signIn } = createTestAccount();
+  const response = await post("/sign-up/email", {
+    name: "Persona externa",
+    email: "externa@example.test",
+    password,
+  });
+
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).code, "EMAIL_PASSWORD_SIGN_UP_DISABLED");
+  const { internalAdapter } = await authForTest.$context;
+  assert.equal(
+    await internalAdapter.findUserByEmail("externa@example.test"),
+    null,
+  );
+
+  assert.ok(await signIn());
+});
